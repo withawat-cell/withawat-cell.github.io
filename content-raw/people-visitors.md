@@ -15,7 +15,6 @@ section. After editing, run: python scripts/build_all.py
 Grid: wide
 
 ## Visiting academics
-Intro: Positions and affiliations shown reflect each visitor's status at the time of their visit, not necessarily their current one. This list excludes brief visits that did not involve any lab activities.
 
 ### Dr. Mallika Irene Suresh
 - Photo: v-suresh.webp
