@@ -22,7 +22,6 @@ Grid: wide
 - Info: Thesis: [Enabling Polarisation and Frequency Control in Silicon-based Terahertz Integration](/assets/theses/linxi-chen-2026.pdf)
 - Awards: 5th Australian Microwave Symposium Best Student Paper
 - Info: Now: ARC-Funded Postdoctoral Researcher (see [Researchers](/people/researchers.html))
-- Scholar: https://scholar.google.com/citations?user=tB2qhNoAAAAJ&hl=en
 - LinkedIn: https://www.linkedin.com/in/linxi-chen-715521232/
 
 ### Dr. Sakib Quader
@@ -32,7 +31,6 @@ Grid: wide
 - Info: Thesis: [Terahertz Metasurfaces for Wave Manipulation, Detection, and Spectral Analysis](/assets/theses/quader-2026.pdf)
 - Awards: 2024 IEEE AP-S Fellowship; PVC Commendation for Doctoral Thesis Excellence
 - Info: Now: Postdoctoral Researcher (see [Researchers](/people/researchers.html))
-- Scholar: https://scholar.google.com/citations?user=u2dJdLcAAAAJ&hl=en
 - LinkedIn: https://www.linkedin.com/in/sakib-quader-a563331b7/
 
 ### Dr. Bryce Chung
@@ -41,7 +39,6 @@ Grid: wide
 - Info: Supervisors: Withawat, [Wenle Weng](https://researchers.adelaide.edu.au/profile/wenle.weng), [Daniel Headland](https://researchers.adelaide.edu.au/profile/daniel.headland)
 - Info: Thesis: [3D-Printed Quasi-Optical Systems for Terahertz Non-Destructive Testing](/assets/theses/bryce-chung-2026.pdf)
 - Info: Now: Postdoctoral Researcher (see [Researchers](/people/researchers.html))
-- Scholar: https://scholar.google.com/citations?user=zt77krsAAAAJ&hl=en
 - LinkedIn: https://au.linkedin.com/in/bryceachung
 
 ### Dr. Harrison Lees

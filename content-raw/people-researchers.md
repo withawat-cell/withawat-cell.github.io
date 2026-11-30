@@ -52,6 +52,7 @@ Grid: wide
 - Info: Research area: Silicon microphotonics
 - Awards: 5th Australian Microwave Symposium Best Student Paper
 - Email: linxi.chen@adelaide.edu.au
+- Scholar: https://scholar.google.com/citations?user=tB2qhNoAAAAJ&hl=en
 - LinkedIn: https://www.linkedin.com/in/linxi-chen-715521232/
 
 ### Dr. Sakib Quader
@@ -62,6 +63,7 @@ Grid: wide
 - Info: Research area: Metasurfaces
 - Awards: 2024 IEEE AP-S Fellowship; PVC Commendation for Doctoral Thesis Excellence
 - Email: sakib.quader@adelaide.edu.au
+- Scholar: https://scholar.google.com/citations?user=u2dJdLcAAAAJ&hl=en
 - LinkedIn: https://www.linkedin.com/in/sakib-quader-a563331b7/
 
 ### Dr. Bryce Chung
@@ -71,6 +73,7 @@ Grid: wide
 - Info: PhD 2022–2026
 - Info: Research area: Optical combs & beamforming
 - Email: bryce.chung@adelaide.edu.au
+- Scholar: https://scholar.google.com/citations?user=zt77krsAAAAJ&hl=en
 - LinkedIn: https://au.linkedin.com/in/bryceachung
 
 ## PhD candidates
