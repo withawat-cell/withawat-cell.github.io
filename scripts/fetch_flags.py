@@ -3,8 +3,8 @@
     python scripts/fetch_flags.py            fetch any flag that is missing
     python scripts/fetch_flags.py --force    fetch them all again
 
-Which flags are needed comes from content-raw/site-config.json: every country in
-"coauthor_countries" and every code in "country_iso". Each country gets a 16x12 file
+Which flags are needed comes from content-raw/site-config.json ("country_iso") and from the
+collaborator countries (content-raw/collaborators-cache.json and collaborators.md). Each country gets a 16x12 file
 (code.png) and a 32x24 file for sharp high-density screens (code@2x.png), taken from
 flagcdn.com. Run this after adding a country, then run scripts/build_all.py.
 Needs network.
@@ -22,7 +22,8 @@ UA = "Mozilla/5.0 (compatible; thz-el-build/1.0; +https://thz-el.org)"
 def needed_codes():
     with open(os.path.join(ROOT, "content-raw", "site-config.json"), encoding="utf-8") as f:
         config = json.load(f)
-    codes = [c for c, _name in config["coauthor_countries"]] + list(config["country_iso"].values())
+    import collabdata
+    codes = [cc.lower() for cc in collabdata.load().countries] + list(config["country_iso"].values())
     return sorted(set(codes))
 
 

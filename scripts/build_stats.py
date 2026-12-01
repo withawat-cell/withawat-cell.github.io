@@ -139,15 +139,14 @@ for filename in ("people-researchers.md", "people-alumni.md"):
 arc_fellow_count = len(arc_fellows)
 
 # ---------- international collaborator countries ----------
-# Unlike the stats above, country-of-affiliation for journal co-authors
-# isn't data that lives anywhere on the site -- it only exists in DOI/
-# publisher metadata, which isn't something worth fetching at build time
-# (adds a network dependency that could break the build). So this one is
-# a hand-maintained list: update it on the rare occasion a paper is
-# published with a collaborator country not already listed here.
-# (ISO 3166-1 alpha-2 code, country name) -- flag images are kept in assets/img/flags/
+# Worked out from the co-authors' affiliations (content-raw/collaborators-cache.json, refreshed by
+# scripts/fetch_collaborators.py) plus the hand-added rows in content-raw/collaborators.md: the same
+# data that draws the map on people/collaborators.html. Flag images are kept in assets/img/flags/
 # (scripts/fetch_flags.py downloads them).
-INTL_COLLAB_COUNTRIES = [tuple(c) for c in CONFIG["coauthor_countries"]]
+import collabdata
+
+_collab = collabdata.load()
+INTL_COLLAB_COUNTRIES = [(cc.lower(), _collab.names.get(cc, cc)) for cc in _collab.abroad]
 
 def flags_html(countries):
     return "".join(
@@ -228,7 +227,7 @@ stats_html = f"""      <div class="stats-row">
           <span class="stat-num">{arc_fellow_count}</span>
           <span class="stat-label">ARC Fellows</span>
         </a>
-        <a class="stat" href="/publications/journal-articles.html">
+        <a class="stat" href="/people/collaborators.html">
           <span class="stat-num">{len(INTL_COLLAB_COUNTRIES)}</span>
           <span class="stat-label">Coauthor Countries</span>
           <span class="stat-flags">{intl_collab_flags}</span>

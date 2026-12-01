@@ -20,6 +20,7 @@ STEPS = [
     "build_publications.py",
     "build_coursework.py",
     "build_people.py",
+    "build_collaborators.py",
     "build_research.py",
     "build_home.py",
     "build_stats.py",

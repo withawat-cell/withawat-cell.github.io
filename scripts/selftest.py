@@ -322,6 +322,13 @@ def scenarios(sb, quick):
     must_fail("a missing flag image", lambda: os.remove(os.path.join(sb.root, "assets", "img", "flags", "jp.png")), "is missing")
     must_fail("a file name with the wrong upper/lower case (fine on Windows, broken on the live Linux site)", lambda: _upper_logo(sb), "does not exist")
     must_fail("an unknown research field", lambda: sb.write("content-raw/research-clusters.md", sb.read("content-raw/research-clusters.md").replace("- Alt:", "- Alt text:", 1)), "unknown field")
+    COLLAB = "content-raw/collaborators.md"
+    must_fail("a hand-added collaborator in a city that is not on the map and has no position",
+              lambda: sb.edit(COLLAB, "| University of Otago |", "| Test University | Nowhereville | JP | 1 |  |  |  |\n| University of Otago |"), "is not on the map yet")
+    must_fail("a hand-added collaborator from a country the site does not know",
+              lambda: sb.edit(COLLAB, "| University of Otago |", "| Test University | Testville | XX | 1 | 10 | 10 |  |\n| University of Otago |"), "is not in site-config")
+    must_fail("a fold rule pointing to a place that is not in the data",
+              lambda: sb.edit(COLLAB, "| Virginia Diodes (United States) |", "| RMIT University | Some Parent | Nowhere Institute |\n| Virginia Diodes (United States) |"), "is not an institution in the data")
 
     # ---------------------------------------------------------- edits you would make by hand
     sb.reset()
@@ -369,6 +376,23 @@ def scenarios(sb, quick):
     sb.write("content-raw/research-gallery.md", gallery_md.replace("\n### ", f"\n### A new gallery photo\n- Image: {gallery_image}\n- Alt: A test photo\n\n### ", 1))
     code, out = sb.build()
     check("a new logo and a new gallery photo appear on the home and research pages", code == 0 and 'title="Test Funder"' in sb.read("index.html") and "A new gallery photo" in sb.read("research.html"), out[-200:])
+    sb.reset()
+
+    # collaborators map: a hand-added institution, and a fold rule
+    code, out = sb.build()
+    b4 = sb.read("people/collaborators.html")
+    n_inst, n_city, n_ctry = stat(b4, "Collaborating Institutions"), stat(b4, "Cities"), stat(b4, "Coauthor Countries")
+    sb.edit(COLLAB, "| University of Otago |", "| Test University | Testville | JP | 2 | 35.0 | 135.0 | A test note |\n| University of Otago |")
+    code, out = sb.build()
+    af = sb.read("people/collaborators.html")
+    check("a hand-added collaborator adds an institution and a city, appears in the Japan list and its pop-up, and leaves the country count alone",
+          code == 0 and (stat(af, "Collaborating Institutions"), stat(af, "Cities"), stat(af, "Coauthor Countries")) == (n_inst + 1, n_city + 1, n_ctry)
+          and "Test University" in af and "A test note" in af and stat(sb.read("index.html"), "Coauthor Countries") == n_ctry, out[-300:])
+    sb.reset()
+    sb.edit(COLLAB, "| Virginia Diodes (United States) |", "| RMIT University |  |  |\n| Virginia Diodes (United States) |")
+    code, out = sb.build()
+    check("a fold rule with no parent drops an institution from the map and the count",
+          code == 0 and stat(sb.read("people/collaborators.html"), "Collaborating Institutions") == n_inst - 1 and "RMIT University" not in sb.read("people/collaborators.html"), out[-300:])
     sb.reset()
 
 

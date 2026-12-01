@@ -33,6 +33,7 @@ NAV = [
         ("Alumni", "/people/alumni.html"),
         ("Coursework Students", "/people/coursework.html"),
         ("Visitors", "/people/visitors.html"),
+        ("Collaborators", "/people/collaborators.html"),
     ]),
     ("Opportunities", "/opportunities.html"),
     ("Contact", "/contact.html"),

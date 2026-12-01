@@ -431,6 +431,11 @@ journal_hero_stats = f'''
           <span class="stat-num">{journal_invited}</span>
           <span class="stat-label">Invited Papers</span>
         </div>
+        <a class="stat" href="/people/collaborators.html">
+          <span class="stat-num">{len(build_stats.INTL_COLLAB_COUNTRIES)}</span>
+          <span class="stat-label">Coauthor Countries</span>
+          <span class="stat-flags">{build_stats.intl_collab_flags}</span>
+        </a>
       </div>'''
 journal_body = f'''      <div class="topic-filter" role="group" aria-label="Filter articles">
 {topic_filter_buttons}

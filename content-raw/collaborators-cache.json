@@ -1,0 +1,1520 @@
+{
+"_about": "Institutions of the co-authors of each journal article, from OpenAlex, written by scripts/fetch_collaborators.py. Keyed by DOI; null = OpenAlex did not know the paper yet. Do not edit by hand.",
+"papers": {
+"10.1002/admt.202000117": [
+{
+"name": "Beijing Jiaotong University",
+"cc": "CN",
+"city": "Beijing",
+"lat": 39.9075,
+"lon": 116.3972
+},
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Sydney",
+"cc": "AU",
+"city": "Sydney",
+"lat": -33.8678,
+"lon": 151.2073
+},
+{
+"name": "UNSW Sydney",
+"cc": "AU",
+"city": "Sydney",
+"lat": -33.8678,
+"lon": 151.2073
+}
+],
+"10.1002/adom.201700852": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1002/adom.201800401": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+}
+],
+"10.1002/adom.201900750": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1002/adom.201900791": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1002/adpr.202500247": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1002/adpr.202500314": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Osaka Research Institute of Industrial Science and Technology",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "ROHM",
+"cc": "JP",
+"city": "Kyoto",
+"lat": 35.0211,
+"lon": 135.7538
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Tokyo",
+"cc": "JP",
+"city": "Tokyo",
+"lat": 35.6895,
+"lon": 139.6917
+}
+],
+"10.1002/lpor.202200305": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1002/lpor.202400270": [
+{
+"name": "Osaka Research Institute of Industrial Science and Technology",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+},
+{
+"name": "The University of Tokyo",
+"cc": "JP",
+"city": "Tokyo",
+"lat": 35.6895,
+"lon": 139.6917
+}
+],
+"10.1002/lpor.202401011": [
+{
+"name": "ARC Centre of Excellence for Transformative Meta-Optical Systems",
+"cc": "AU",
+"city": "Canberra",
+"lat": -35.2795,
+"lon": 149.1283
+},
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1007/s10762-023-00940-3": [
+{
+"name": "Flinders University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "UNSW Sydney",
+"cc": "AU",
+"city": "Sydney",
+"lat": -33.8678,
+"lon": 151.2073
+}
+],
+"10.1007/s10762-025-01074-4": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1007/s10762-026-01173-w": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "University of Duisburg-Essen",
+"cc": "DE",
+"city": "Essen",
+"lat": 51.4566,
+"lon": 7.0123
+}
+],
+"10.1007/s10921-021-00767-9": [
+{
+"name": "Defence Science and Technology Group",
+"cc": "AU",
+"city": "Canberra",
+"lat": -35.2835,
+"lon": 149.1281
+},
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "UNSW Sydney",
+"cc": "AU",
+"city": "Sydney",
+"lat": -33.8678,
+"lon": 151.2073
+}
+],
+"10.1038/s41377-022-00845-1": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1063/1.5011063": [
+{
+"name": "Keio University",
+"cc": "JP",
+"city": "Tokyo",
+"lat": 35.6895,
+"lon": 139.6917
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "University of Wuppertal",
+"cc": "DE",
+"city": "Wuppertal",
+"lat": 51.2563,
+"lon": 7.1482
+}
+],
+"10.1063/1.5023787": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+}
+],
+"10.1063/1.5060631": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "University of Wuppertal",
+"cc": "DE",
+"city": "Wuppertal",
+"lat": 51.2563,
+"lon": 7.1482
+}
+],
+"10.1063/1.5116149": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1063/1.5144115": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "UNSW Sydney",
+"cc": "AU",
+"city": "Sydney",
+"lat": -33.8678,
+"lon": 151.2073
+}
+],
+"10.1063/5.0017830": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1063/5.0051310": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1063/5.0077652": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1063/5.0158350": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1063/5.0180941": [
+{
+"name": "Osaka Research Institute of Industrial Science and Technology",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1063/5.0218694": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1063/5.0310117": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1063/5.0322259": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Centre National de la Recherche Scientifique",
+"cc": "FR",
+"city": "Paris",
+"lat": 48.8534,
+"lon": 2.3488
+},
+{
+"name": "Charles de Gaulle Université de Lille III",
+"cc": "FR",
+"city": "Lille",
+"lat": 50.633,
+"lon": 3.0586
+},
+{
+"name": "Institut d'Electronique, de Microélectronique et de Nanotechnologie",
+"cc": "FR",
+"city": "Villeneuve-d'Ascq",
+"lat": 50.6167,
+"lon": 3.1666
+},
+{
+"name": "Laboratoire de Physique des Lasers, Atomes et Molécules",
+"cc": "FR",
+"city": "Villeneuve-d'Ascq",
+"lat": 50.6167,
+"lon": 3.1666
+},
+{
+"name": "Osaka Research Institute of Industrial Science and Technology",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "Université de Lille",
+"cc": "FR",
+"city": "Lille",
+"lat": 50.6339,
+"lon": 3.0551
+}
+],
+"10.1063/5.0335962": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "École Polytechnique Fédérale de Lausanne",
+"cc": "CH",
+"city": "Lausanne",
+"lat": 46.516,
+"lon": 6.6328
+}
+],
+"10.1088/2515-7647/adb81e": [
+{
+"name": "Defence Science and Technology Group",
+"cc": "AU",
+"city": "Canberra",
+"lat": -35.2835,
+"lon": 149.1281
+},
+{
+"name": "Department of Defence",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1109/jlt.2020.3021681": [
+{
+"name": "Laboratory for Future Interdisciplinary Research of Science and Technology",
+"cc": "JP",
+"city": "Yokohama",
+"lat": 35.4333,
+"lon": 139.65
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "Tokyo Institute of Technology",
+"cc": "JP",
+"city": "Tokyo",
+"lat": 35.6895,
+"lon": 139.6917
+}
+],
+"10.1109/jlt.2021.3113310": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+}
+],
+"10.1109/jlt.2021.3121814": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+}
+],
+"10.1109/jmw.2022.3228118": [
+{
+"name": "Philipps University of Marburg",
+"cc": "DE",
+"city": "Marburg",
+"lat": 50.809,
+"lon": 8.7707
+},
+{
+"name": "Ruhr University Bochum",
+"cc": "DE",
+"city": "Bochum",
+"lat": 51.4817,
+"lon": 7.2165
+},
+{
+"name": "Technische Universität Braunschweig",
+"cc": "DE",
+"city": "Braunschweig",
+"lat": 52.2659,
+"lon": 10.5267
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "University of Duisburg-Essen",
+"cc": "DE",
+"city": "Essen",
+"lat": 51.4566,
+"lon": 7.0123
+},
+{
+"name": "University of Wuppertal",
+"cc": "DE",
+"city": "Wuppertal",
+"lat": 51.2563,
+"lon": 7.1482
+}
+],
+"10.1109/jmw.2026.3653411": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "University of Potsdam",
+"cc": "DE",
+"city": "Potsdam",
+"lat": 52.3989,
+"lon": 13.0657
+},
+{
+"name": "Virginia Diodes (United States)",
+"cc": "US",
+"city": "Charlottesville",
+"lat": 38.0241,
+"lon": -78.4837
+}
+],
+"10.1109/jstqe.2023.3294875": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/jstqe.2023.3316886": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/lawp.2021.3094310": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/lawp.2025.3580752": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/lawp.2025.3592920": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1109/lawp.2026.3681952": [
+{
+"name": "National Electronics and Computer Technology Center",
+"cc": "TH",
+"city": "Pathum Thani",
+"lat": 14.0135,
+"lon": 100.5305
+},
+{
+"name": "National Science and Technology Development Agency",
+"cc": "TH",
+"city": "Pathum Thani",
+"lat": 14.0135,
+"lon": 100.5305
+},
+{
+"name": "Shanghai Jiao Tong University",
+"cc": "CN",
+"city": "Shanghai",
+"lat": 31.2222,
+"lon": 121.4581
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/lmwt.2025.3628705": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1109/ojcoms.2026.3748483": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "University of Duisburg-Essen",
+"cc": "DE",
+"city": "Essen",
+"lat": 51.4566,
+"lon": 7.0123
+}
+],
+"10.1109/tmtt.2024.3503517": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+},
+{
+"name": "University of Duisburg-Essen",
+"cc": "DE",
+"city": "Essen",
+"lat": 51.4566,
+"lon": 7.0123
+}
+],
+"10.1109/tthz.2020.2964812": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/tthz.2020.3023917": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+}
+],
+"10.1109/tthz.2022.3148816": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/tthz.2023.3239809": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Tokyo Institute of Technology",
+"cc": "JP",
+"city": "Tokyo",
+"lat": 35.6895,
+"lon": 139.6917
+}
+],
+"10.1109/tthz.2023.3338463": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/tthz.2024.3358735": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1109/tthz.2024.3387654": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1109/tthz.2024.3404642": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1109/tthz.2024.3417234": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1109/tthz.2024.3518083": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1109/tthz.2025.3647725": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+},
+{
+"name": "Virginia Diodes (United States)",
+"cc": "US",
+"city": "Charlottesville",
+"lat": 38.0241,
+"lon": -78.4837
+}
+],
+"10.1109/tthz.2026.3685981": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1109/tthz.2026.3708770": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "Shanghai Jiao Tong University",
+"cc": "CN",
+"city": "Shanghai",
+"lat": 31.2222,
+"lon": 121.4581
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/tthz.2026.3718777": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Kumamoto University",
+"cc": "JP",
+"city": "Kumamoto",
+"lat": 32.8059,
+"lon": 130.6918
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1109/tthz.2026.3725841": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Delft University of Technology",
+"cc": "NL",
+"city": "Delft",
+"lat": 52.0067,
+"lon": 4.3556
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Tokyo",
+"cc": "JP",
+"city": "Tokyo",
+"lat": 35.6895,
+"lon": 139.6917
+}
+],
+"10.1109/tthz.2026.3739055": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1364/oe.26.014392": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1364/oe.382181": [],
+"10.1364/oe.404618": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1364/oe.541925": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+}
+],
+"10.1364/ol.382458": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Wuhan University of Science and Technology",
+"cc": "CN",
+"city": "Wuhan",
+"lat": 30.5833,
+"lon": 114.2667
+}
+],
+"10.1364/ol.431285": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Melbourne",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+}
+],
+"10.1364/ol.436039": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1364/ol.487468": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+}
+],
+"10.1364/ol.499957": [
+{
+"name": "RMIT University",
+"cc": "AU",
+"city": "Melbourne",
+"lat": -37.814,
+"lon": 144.9633
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+}
+],
+"10.1364/ol.516561": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+],
+"10.1364/optica.420715": [
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The University of Osaka",
+"cc": "JP",
+"city": "Osaka",
+"lat": 34.6938,
+"lon": 135.5011
+}
+],
+"10.1364/optica.502034": [
+{
+"name": "The University of Queensland",
+"cc": "AU",
+"city": "Brisbane",
+"lat": -27.4679,
+"lon": 153.0281
+},
+{
+"name": "Universidad Carlos III de Madrid",
+"cc": "ES",
+"city": "Madrid",
+"lat": 40.4165,
+"lon": -3.7026
+}
+]
+}
+}

@@ -191,10 +191,38 @@ for dirpath, _dirs, files in os.walk(os.path.join(ROOT, "assets", "img")):
 import json
 with open(os.path.join(ROOT, "content-raw", "site-config.json"), encoding="utf-8") as f:
     config = json.load(f)
-for code, name in config["coauthor_countries"]:
+for name, code in config["country_iso"].items():
     if not re.fullmatch(r"[a-z]{2}", code):
         err(f"site-config.json: bad country code {code!r} for {name}")
-for code in sorted({c for c, _n in config["coauthor_countries"]} | set(config["country_iso"].values())):
+
+# ---------------------------------------------------------------- collaborators map
+import collabdata
+collab = collabdata.load()
+for msg in collab.bad_folds:
+    err(f"collaborators.md (Fold into parent): {msg}")
+for msg in collab.bad_manual:
+    err(f"collaborators.md (Add by hand): {msg}")
+for msg in collab.bad_overrides:
+    err(f"collaborators.md (Position overrides): {msg}")
+for name in collab.unused_overrides:
+    warn(f"collaborators.md (Position overrides): {name!r} is not an institution in the data, so the override does nothing")
+if collab.missing_dois:
+    warn(f"collaborators: {len(collab.missing_dois)} journal article(s) are not in the affiliation lookup yet, so their "
+         f"co-authors are missing from the map (run: python scripts/fetch_collaborators.py)")
+for cc in collab.countries:
+    if cc not in collab.names:
+        err(f"collaborators: country code {cc} has no name in site-config.json country_iso")
+with open(os.path.join(ROOT, "content-raw", "map-outlines.json"), encoding="utf-8") as f:
+    outlines = json.load(f)
+city_names = {p["city"] for p in collab.places}
+for panel, cities in collab.panel_labels.items():
+    if panel not in outlines["panels"]:
+        err(f"collaborators.md (Zoom labels): there is no zoom panel called {panel!r} (panels: {', '.join(outlines['panels'])})")
+    for city in cities:
+        if city not in city_names:
+            warn(f"collaborators.md (Zoom labels): {city!r} is not a city on the map")
+
+for code in sorted({cc.lower() for cc in collab.countries} | set(config["country_iso"].values())):
     for fname in (f"{code}.png", f"{code}@2x.png"):
         if not exists("assets/img/flags/" + fname):
             err(f"flag assets/img/flags/{fname} is missing (run: python scripts/fetch_flags.py)")

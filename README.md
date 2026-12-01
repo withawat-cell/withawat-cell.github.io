@@ -14,9 +14,10 @@ Static site for the Terahertz Engineering Laboratory (Adelaide University), rebu
 | A coursework student | `content-raw/people-coursework.md` | One row in the right year's table. **Awards** become gold chips (and are counted by the home-page award stats), **Notes** are plain text; separate several items with `;`. |
 | A research cluster card | `content-raw/research-clusters.md` | `## Heading` is a cluster, `### Title` a card (Image, Alt, Text, Tags). |
 | A photo in "Gallery of experiments" | `content-raw/research-gallery.md` | `### Caption` with Image and Alt. |
+| The Collaborators map (`people/collaborators.html`) | `content-raw/collaborators.md` | Mostly automatic: after adding journal articles (with a DOI) run `python scripts/fetch_collaborators.py` to look up their co-authors' institutions. The file holds what is decided by hand: the lab's position, **Fold into parent** rules (only top-level institutions are listed, so a laboratory or centre is folded into its university or dropped), **Add by hand** rows (a paper without a DOI, a very new paper: Institution, City, Country, Papers, and Latitude/Longitude for a new city), and which cities are labelled in the zoom panels (and on which side). The home-page "Coauthor Countries" chip comes from the same data. |
 | A partner or patron logo on the home page | `content-raw/home-logos.md` | One table row (Name, Link, Logo file in `assets/img/logos/`) under `association` or `patrons`. |
 | The menu or footer | `scripts/shell.py` (`NAV`, `FOOTER_*`) | Applied to every page by the build. The sitemap follows the menu. |
-| Numbers that can't be worked out from the data | `content-raw/site-config.json` | Coauthor countries (flags), the pre-2018 journal count, the country-to-flag map for visitors, and the Cloudflare analytics token (empty = analytics off). |
+| Numbers that can't be worked out from the data | `content-raw/site-config.json` | The pre-2018 journal count, the country-name-to-flag map (visitors and collaborators), and the Cloudflare analytics token (empty = analytics off). |
 | Page text on Home, Research, Opportunities, Contact, or the intro of any page; the Contact address cards; the team photos | the `.html` file itself | Leave the generated regions alone: between the `PEOPLE`, `CLUSTERS`, `GALLERY`, `LOGOS` and `STATS` `:START`/`:END` markers, and everything in `publications/` and `people/coursework.html`. |
 | A new image | `python scripts/add_image.py source.png publications/name.webp --width 320` | Resizes, converts to WebP and saves it under `assets/img/`. Add `--crop 5:6` for portraits. Then name the file in the data. |
 
@@ -27,7 +28,7 @@ python scripts/build_all.py            # rebuild everything and check it
 python scripts/build_all.py --serve    # ...and then preview at http://localhost:8090/
 ```
 
-`build_all.py` runs these steps in order and stops at the first failure: `build_publications.py`, `build_coursework.py`, `build_people.py`, `build_research.py`, `build_home.py`, `build_stats.py`, `build_legacy_redirects.py`, `build_sitemap.py`, `stamp_pages.py`, `validate.py`. Each generator produces complete pages on its own (including the stat boxes), so the order is not fragile; it just keeps the stamping and checking last.
+`build_all.py` runs these steps in order and stops at the first failure: `build_publications.py`, `build_coursework.py`, `build_people.py`, `build_collaborators.py`, `build_research.py`, `build_home.py`, `build_stats.py`, `build_legacy_redirects.py`, `build_sitemap.py`, `stamp_pages.py`, `validate.py`. Each generator produces complete pages on its own (including the stat boxes), so the order is not fragile; it just keeps the stamping and checking last.
 
 Every build also gives each local image its `width` and `height` (read from the file, so they follow when you replace it), adds the "Skip to content" link and the share-image size tags, and the validator keeps headings in order and every image described. None of this needs editing by hand.
 
@@ -79,6 +80,7 @@ scripts/
   build_publications.py       Journal, conference, theses and codes pages
   build_coursework.py         people/coursework.html
   build_people.py             The cards on Researchers, Alumni and Visitors
+  build_collaborators.py      The world map, zoom panels, list and numbers on the Collaborators page
   build_research.py           The cluster cards and gallery on research.html
   build_home.py               The partner and patron logo rows on index.html
   build_stats.py              The stat strips (home, theses, visitors); also imported by build_publications
@@ -90,12 +92,15 @@ scripts/
   stage_site.py               Copies only the publishable files to a folder (used by the deploy)
   shell.py                    The menu, footer, analytics tag and cache-busting (edit NAV here)
   pubdata.py, peopledata.py, carddata.py, textutil.py   Readers and helpers shared by the build scripts
+  collabdata.py, mapgeom.py   The collaborators data (cache + collaborators.md) and the map projection/polygon helpers
+  fetch_collaborators.py      Looks up each journal article's co-author institutions from OpenAlex (needs network; run after adding papers)
+  make_map_outlines.py        One-off: makes content-raw/map-outlines.json from two Natural Earth coastline files (only to change the zoom panels)
   check_links.py              Internal link check (needs the preview server running)
   check_external.py           External link check
   add_image.py                Resize and convert a local image to WebP (Pillow)
   fetch_images.py             Downloads + resizes images from a JSON manifest (Pillow)
   fetch_fonts.py              Downloads the fonts into assets/fonts/ and writes their @font-face rules into style.css
-  fetch_flags.py              Downloads the flag icons for the countries in site-config.json into assets/img/flags/
+  fetch_flags.py              Downloads the flag icons for the countries in site-config.json and the collaborator map into assets/img/flags/
 .github/workflows/
   deploy-pages.yml            On every push: rebuild, check, self-test, then publish only the site files
   check-links.yml             Weekly external link check
