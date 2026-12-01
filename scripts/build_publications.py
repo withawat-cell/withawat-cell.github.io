@@ -439,6 +439,7 @@ journal_body = f'''      <div class="topic-filter" role="group" aria-label="Filt
 {year_filter_options}
         </select>
         <input type="search" id="journal-search" class="pub-search" placeholder="Search articles" aria-label="Search journal articles by title, author, venue or abstract" autocomplete="off">
+        <button type="button" id="journal-reset" class="filter-reset" hidden>Reset filters</button>
         <span id="journal-search-status" class="search-status" aria-live="polite"></span>
       </div>
       <p id="journal-no-results" class="no-results" hidden>No articles match. Try fewer words or clear a filter.</p>

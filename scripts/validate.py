@@ -101,6 +101,29 @@ for row in pubdata.read_flat_table("publications-theses.md"):
         err(f"theses: file assets/theses/{row['file']} does not exist ({row['author']})")
 
 # ---------------------------------------------------------------- people
+# text of every journal article as the Journal page search sees it (accent-free, lower case)
+import unicodedata
+
+def journal_text_plain(text):
+    return unicodedata.normalize("NFD", text).encode("ascii", "ignore").decode().lower()
+
+def journal_search_matches(query, text):
+    """The Journal page search: plain words must all appear; "quoted phrases" must appear
+    exactly, not run on into another letter ("M. Li" does not match "M. Liang")."""
+    q = journal_text_plain(query)
+    for m in re.finditer(r'"([^"]+)"|(\S+)', q):
+        if m.group(1) is not None:
+            phrase = re.sub(r"\s+", " ", m.group(1)).strip()
+            if phrase and not re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", text):
+                return False
+        elif m.group(2) not in text:
+            return False
+    return True
+
+JOURNAL_TEXTS = [
+    re.sub(r"\s+", " ", journal_text_plain(re.sub(r"[*\[\]]", "", r["citation"]) + " " + r["abstract"]))
+    for _y, _rows in pubdata.read_tables("publications-journal-articles.md") for r in _rows
+]
 for md in ("people-researchers.md", "people-alumni.md", "people-visitors.md"):
     page = peopledata.read_people(md)
     for section in page["sections"]:
@@ -111,6 +134,9 @@ for md in ("people-researchers.md", "people-alumni.md", "people-visitors.md"):
             for key in ("profile", "scholar", "linkedin"):
                 if p.get(key) and not p[key].startswith("http"):
                     err(f"{where}: {key.title()} must be a full https:// address")
+            if p.get("papers"):
+                if not any(journal_search_matches('"' + p["papers"].replace('"', "") + '"', t) for t in JOURNAL_TEXTS):
+                    warn(f"{where}: Papers {p['papers']!r} matches no journal article, so its icon would open an empty list")
             if p.get("email") and "@" not in p["email"]:
                 err(f"{where}: Email should be an address like name@adelaide.edu.au")
             for kind, value in p["lines"]:

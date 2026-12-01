@@ -8,6 +8,7 @@
   var yearBlocks = document.querySelectorAll(".year-block");
   var entries = document.querySelectorAll(".pub-entry");
   var topicButtons = document.querySelectorAll(".topic-filter-btn");
+  var resetBtn = document.getElementById("journal-reset");
   var activeTopics = [];
 
   // lower-case, accent-free text of every entry (citation and abstract), for the search box
@@ -15,11 +16,42 @@
     return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   }
   var haystack = new Map();
-  entries.forEach(function (entry) { haystack.set(entry, plain(entry.textContent)); });
+  entries.forEach(function (entry) {
+    // the page shows the hyphen in S.-L. as a non-breaking one (U+2011), so treat it as a plain hyphen
+    haystack.set(entry, plain(entry.textContent).replace(/\s+/g, " ").replace(/\u2011/g, "-"));
+  });
+
+  // The search box takes plain words (every word must appear somewhere in the entry) and
+  // "quoted phrases" (the exact phrase, not run on into another letter, so "M. Li" finds
+  // M. Li but not M. Liang). Names in the citations are exact, so a quoted name is precise.
+  function searchTerms(value) {
+    var terms = [], re = /"([^"]+)"|(\S+)/g, m, text = plain(value);
+    while ((m = re.exec(text))) {
+      if (m[1] !== undefined) {
+        var phrase = m[1].replace(/\s+/g, " ").trim();
+        if (phrase) terms.push({ phrase: phrase });
+      } else {
+        var word = m[2].replace(/"/g, "");   // a lone quote (typing in progress) is ignored
+        if (word) terms.push({ word: word });
+      }
+    }
+    return terms;
+  }
+  function termMatches(text, term) {
+    if (term.word !== undefined) return text.indexOf(term.word) !== -1;
+    var at = text.indexOf(term.phrase);
+    while (at !== -1) {
+      var before = at === 0 ? " " : text.charAt(at - 1);
+      var after = text.charAt(at + term.phrase.length);
+      if (!/[a-z]/.test(before) && !/[a-z]/.test(after)) return true;
+      at = text.indexOf(term.phrase, at + 1);
+    }
+    return false;
+  }
 
   function applyFilters() {
     var year = yearFilter.value;
-    var words = searchBox ? plain(searchBox.value).split(/\s+/).filter(Boolean) : [];
+    var terms = searchBox ? searchTerms(searchBox.value) : [];
     yearFilter.classList.toggle("active", year !== "all");
     var shown = 0;
     yearBlocks.forEach(function (block) {
@@ -31,7 +63,7 @@
           return entryTopics.indexOf(t) !== -1;
         });
         var text = haystack.get(entry);
-        var searchMatches = words.every(function (w) { return text.indexOf(w) !== -1; });
+        var searchMatches = terms.every(function (t) { return termMatches(text, t); });
         var show = yearMatches && topicMatches && searchMatches;
         entry.hidden = !show;
         if (show) visibleEntries++;
@@ -39,8 +71,9 @@
       block.hidden = visibleEntries === 0;
       shown += visibleEntries;
     });
-    var filtered = words.length || activeTopics.length || year !== "all";
+    var filtered = terms.length || activeTopics.length || year !== "all";
     if (status) status.textContent = filtered ? shown + " of " + entries.length + " articles" : "";
+    if (resetBtn) resetBtn.hidden = !filtered;
     if (noResults) noResults.hidden = shown !== 0;
     syncUrl();
   }
@@ -75,6 +108,16 @@
   }
 
   yearFilter.addEventListener("change", applyFilters);
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      if (searchBox) searchBox.value = "";
+      activeTopics = [];
+      topicButtons.forEach(function (btn) { btn.setAttribute("aria-pressed", "false"); });
+      yearFilter.value = "all";
+      yearFilter.dispatchEvent(new Event("change"));   // applies the filters and refreshes the year menu
+      if (searchBox) searchBox.focus();
+    });
+  }
   if (searchBox) searchBox.addEventListener("input", applyFilters);
   topicButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -191,6 +234,7 @@
     wrap.addEventListener("focusout", function (e) {
       if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false);
     });
+    yearFilter.addEventListener("change", refresh);
     refresh();
   })();
 })();

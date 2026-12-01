@@ -15,6 +15,9 @@ Format (one file per page; see the comment at the top of each file):
     - Awards: IEEE Fellow; Optica Fellow                    (gold chips, separated by ;)
     - Email: name@adelaide.edu.au   (optional)
     - Scholar: https://scholar.google.com/...               (optional)
+    - Papers: L. Chen               (optional: the name as written in the journal citations; adds an
+                                     icon that opens the Journal articles page, searched for exactly
+                                     that name)
     - LinkedIn: https://www.linkedin.com/in/...             (optional)
 
 Info and Awards lines appear on the card in the order written. Everything the
@@ -23,20 +26,25 @@ award stats count (build_stats.py) is read from the same data.
 import html
 import os
 import re
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# the Journal articles page opens with its search box filled in from ?q=
+JOURNAL_SEARCH_URL = "/publications/journal-articles.html?q="
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
 KEYS = {
     "photo": "photo", "profile": "profile", "role": "role", "info": "info",
-    "awards": "awards", "email": "email", "scholar": "scholar", "linkedin": "linkedin",
+    "awards": "awards", "email": "email", "scholar": "scholar", "papers": "papers", "linkedin": "linkedin",
 }
 
 ICON_ATTRS = 'viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 ICONS = {
     "email": ("Email", f'<svg {ICON_ATTRS}><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m2 7 10 7 10-7"></path></svg>'),
     "scholar": ("Google Scholar", f'<svg {ICON_ATTRS}><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg>'),
+    "papers": ("Journal articles", f'<svg {ICON_ATTRS}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h8"></path><path d="M8 9h2"></path></svg>'),
     "linkedin": ("LinkedIn", f'<svg {ICON_ATTRS}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>'),
 }
 
@@ -135,11 +143,25 @@ def card_html(p):
             notes = [f'<span class="tag-note">{inline_html(a.strip())}</span>' for a in value.split(";") if a.strip()]
             rows.append('          <p class="person-meta">' + ' <span class="note-sep">&bull;</span> '.join(notes) + "</p>")
     links = []
-    for key in ("email", "scholar", "linkedin"):
+    for key in ("email", "scholar", "papers", "linkedin"):
         if p.get(key):
             label, svg = ICONS[key]
-            href = ("mailto:" + p[key]) if key == "email" else p[key]
-            links.append(f'<a href="{html.escape(href, quote=True)}" aria-label="{label}" title="{label}">{svg}</a>')
+            if key == "email":
+                href = "mailto:" + p[key]
+                tip = "Email: " + p[key]
+            elif key == "papers":
+                name = p[key].replace('"', "").strip()
+                # an exact-phrase search ("L. Chen"), so a short name does not also pull in
+                # articles that merely contain the same letters (S. Chen, Cheng, ...)
+                href = JOURNAL_SEARCH_URL + urllib.parse.quote_plus('"' + name + '"')
+                tip = "Journal articles by " + name
+            else:
+                href = p[key]
+                tip = label + " profile"
+            # data-tip is drawn by the stylesheet as a popup (the browser's own title tooltip is slow
+            # and does not appear on touch screens); aria-label gives screen readers the same text
+            tip = html.escape(tip, quote=True)
+            links.append(f'<a href="{html.escape(href, quote=True)}" aria-label="{tip}" data-tip="{tip}">{svg}</a>')
     if links:
         rows.append('          <div class="person-links">' + "".join(links) + "</div>")
     rows.append("        </div>")

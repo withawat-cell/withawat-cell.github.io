@@ -8,6 +8,8 @@ How to edit: one "### Name" block per person, with "- Field: value" lines under 
   Info      a line of text; [label](https://...) makes a link. Repeat for more lines.
   Awards    gold chips separated by ;  (counted by the home-page award stats)
   Email / Scholar / LinkedIn   optional icon links (Email takes just the address)
+  Papers    name as written in the journal citations, e.g. L. Chen; adds an icon that opens
+            the Journal articles page, searched for exactly that name (optional).
 Info and Awards lines show in the order you write them. A "## Heading" starts a new
 section. After editing, run: python scripts/build_all.py
 -->
@@ -22,6 +24,7 @@ Grid: wide
 - Info: Thesis: [Enabling Polarisation and Frequency Control in Silicon-based Terahertz Integration](/assets/theses/linxi-chen-2026.pdf)
 - Awards: 5th Australian Microwave Symposium Best Student Paper
 - Info: Now: ARC-Funded Postdoctoral Researcher (see [Researchers](/people/researchers.html))
+- Papers: L. Chen
 - LinkedIn: https://www.linkedin.com/in/linxi-chen-715521232/
 
 ### Dr. Sakib Quader
@@ -31,6 +34,7 @@ Grid: wide
 - Info: Thesis: [Terahertz Metasurfaces for Wave Manipulation, Detection, and Spectral Analysis](/assets/theses/quader-2026.pdf)
 - Awards: 2024 IEEE AP-S Fellowship; PVC Commendation for Doctoral Thesis Excellence
 - Info: Now: Postdoctoral Researcher (see [Researchers](/people/researchers.html))
+- Papers: S. Quader
 - LinkedIn: https://www.linkedin.com/in/sakib-quader-a563331b7/
 
 ### Dr. Bryce Chung
@@ -39,6 +43,7 @@ Grid: wide
 - Info: Supervisors: Withawat, [Wenle Weng](https://researchers.adelaide.edu.au/profile/wenle.weng), [Daniel Headland](https://researchers.adelaide.edu.au/profile/daniel.headland)
 - Info: Thesis: [3D-Printed Quasi-Optical Systems for Terahertz Non-Destructive Testing](/assets/theses/bryce-chung-2026.pdf)
 - Info: Now: Postdoctoral Researcher (see [Researchers](/people/researchers.html))
+- Papers: B. Chung
 - LinkedIn: https://au.linkedin.com/in/bryceachung
 
 ### Dr. Harrison Lees
@@ -48,6 +53,7 @@ Grid: wide
 - Info: Thesis: [All-dielectric Terahertz Waveguides, Devices, and Techniques](/assets/theses/harrison-lees-2025.pdf)
 - Awards: 2026 Humboldt Research Fellowship; 2025 University Doctoral Research Medal; 2025 Dean's Commendation for Doctoral Thesis Excellence; 2023 IRMMW-THz Outstanding Student Paper Runner Up; 2023 NMI Measurement Award Finalist; 2022 IEEE MTT Graduate Fellowship; 2022 Australian Wine Industry Technical Conference People's Choice & Judge's Choice Awards
 - Info: Now: Humboldt Postdoctoral Fellow, [University of Duisburg-Essen](https://www.uni-due.org/en/)
+- Papers: H. Lees
 - LinkedIn: https://au.linkedin.com/in/harrison-lees-7ba57b225
 
 ### Dr. Stephen Li
@@ -57,6 +63,7 @@ Grid: wide
 - Info: Thesis: [Planar Antennas and Lenses for Terahertz Source Integration](/assets/theses/stephen-li-2024.pdf)
 - Awards: Adelaide Graduate Research Scholarship; 2023 IEEE AP-S Fellowship; 2023 IEEE ComSoc Student Competition Honorary Mention; Dean's Commendation for Doctoral Thesis Excellence
 - Info: Now: Postdoctoral Researcher, Shanghai Jiao Tong University
+- Papers: M. Li
 - LinkedIn: https://www.linkedin.com/in/mingxiang-stephen-li-203167202/
 
 ### Dr. Panisa Dechwechprasit
@@ -66,6 +73,7 @@ Grid: wide
 - Info: Thesis: [Tunable Terahertz Components on Substrateless Silicon Platform](/assets/theses/panisa-dechwechprasit-2024.pdf)
 - Awards: Frank Perry Travel Scholarship
 - Info: Now: [Research Fellow, RMIT University](https://www.rmit.edu.au/profiles/d/panisa-dechwechprasit)
+- Papers: P. Dechwechprasit
 - LinkedIn: https://www.linkedin.com/in/panisadechwechprasit/
 
 ### Dr. Mohamed Shehata
@@ -74,6 +82,7 @@ Grid: wide
 - Info: Supervisors: Withawat, [Ke Wang](https://www.rmit.edu.au/contact/staff-contacts/academic-staff/w/wang-associate-professor-ke)
 - Info: Thesis: [Pulse Shaping for Terahertz Communications](/assets/theses/mohamed-shehata-2023.pdf)
 - Awards: [SmartSat CRC PhD Scholarship](https://smartsatcrc.com/students/mohamed-shehata/)
+- Papers: M. Shehata
 
 ### Dr. Weijie (Jack) Gao
 - Photo: weijie-gao.webp
@@ -82,6 +91,7 @@ Grid: wide
 - Info: Thesis: [Effective-Medium-Clad Dielectric Components Towards Terahertz Integrated Platform](/assets/theses/weijie-gao-2022.pdf)
 - Awards: APMC 2021 Student Prize; Dean's Commendation for Doctoral Thesis Excellence; University Doctoral Research Medal 2022; Gertrude Rohan Memorial Prize 2022; 2025 IEEE AP-S Fellowship
 - Info: Now: Assistant Professor, Tohoku University
+- Papers: W. Gao
 - LinkedIn: https://www.linkedin.com/in/weijie-gao-999703117/
 
 ### Dr. Xiaolong You
@@ -91,6 +101,7 @@ Grid: wide
 - Info: Thesis: [Broadband Terahertz Metasurfaces](/assets/theses/xiaolong-you-2021.pdf)
 - Awards: CSC Scholarship
 - Info: Now: Research Fellow (see [Researchers](/people/researchers.html))
+- Papers: X. You
 - LinkedIn: https://www.linkedin.com/in/xiaolong-you-438b18132/
 
 ### Dr. Wendy S.-L. Lee
@@ -99,6 +110,7 @@ Grid: wide
 - Info: Thesis: [Terahertz Metasurfaces for Wideband Polarisation Control](/assets/theses/wendy-lee-2018.pdf)
 - Awards: Dean's Commendation for Doctoral Thesis Excellence
 - Info: Now: [Senior Lecturer (Level C), UNSW](https://research.unsw.edu.au/people/dr-wendy-lee)
+- Papers: W. S.-L. Lee
 - LinkedIn: https://www.linkedin.com/in/wendysllee/
 
 ### Dr. Daniel Headland
@@ -107,4 +119,5 @@ Grid: wide
 - Info: Thesis: [Efficient Terahertz-Range Beam Control Using Flat Optics](/assets/theses/daniel-headland-2017.pdf)
 - Awards: University Doctoral Research Medal; Dean's Commendation for Doctoral Thesis Excellence; Endeavour Postdoctoral Fellowship; CONEX-Plus Marie Curie Fellow (UC3M); ARC DECRA 2024; IEEE APS Young Professional Ambassador 2025
 - Info: Now: ARC DECRA Fellow & Lecturer (see [Researchers](/people/researchers.html))
+- Papers: D. Headland
 - LinkedIn: https://www.linkedin.com/in/daniel-headland-4a7821105/

@@ -33,6 +33,7 @@ Grid: wide
 - Awards: ARC DECRA Fellow; IEEE Antennas and Propagation Society Young Professional Ambassador 2025
 - Email: daniel.headland@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=72iwY2IAAAAJ&hl=en
+- Papers: D. Headland
 - LinkedIn: https://www.linkedin.com/in/daniel-headland-4a7821105/
 
 ### Dr. Xiaolong You
@@ -43,6 +44,7 @@ Grid: wide
 - Awards: 2023 IEEE AP-S Fellowship
 - Email: xiaolong.you@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=kFASehoAAAAJ&hl=en
+- Papers: X. You
 - LinkedIn: https://www.linkedin.com/in/xiaolong-you-438b18132/
 
 ### Dr. Linxi Chen
@@ -53,6 +55,7 @@ Grid: wide
 - Awards: 5th Australian Microwave Symposium Best Student Paper
 - Email: linxi.chen@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=tB2qhNoAAAAJ&hl=en
+- Papers: L. Chen
 - LinkedIn: https://www.linkedin.com/in/linxi-chen-715521232/
 
 ### Dr. Sakib Quader
@@ -64,6 +67,7 @@ Grid: wide
 - Awards: 2024 IEEE AP-S Fellowship; PVC Commendation for Doctoral Thesis Excellence
 - Email: sakib.quader@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=u2dJdLcAAAAJ&hl=en
+- Papers: S. Quader
 - LinkedIn: https://www.linkedin.com/in/sakib-quader-a563331b7/
 
 ### Dr. Bryce Chung
@@ -74,6 +78,7 @@ Grid: wide
 - Info: Research area: Optical combs & beamforming
 - Email: bryce.chung@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=zt77krsAAAAJ&hl=en
+- Papers: B. Chung
 - LinkedIn: https://au.linkedin.com/in/bryceachung
 
 ## PhD candidates

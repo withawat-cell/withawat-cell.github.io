@@ -579,6 +579,32 @@ section.block .year-heading:first-child { margin-top: 0; }
   border-bottom: none;
 }
 .person-links a:hover { color: var(--link); }
+/* popup that names each icon: shown on hover and keyboard focus. The first two icons open to the
+   right, the rest to the left, so a long popup stays inside the card and the screen. */
+.person-links a { position: relative; }
+.person-links a::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 2px);
+  z-index: 10;
+  padding: 4px 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  line-height: 1.3;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 160px));   /* long addresses wrap instead of leaving the screen */
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.person-links a:nth-child(n+3)::after { left: auto; right: 0; }
+.person-links a:hover::after, .person-links a:focus-visible::after { opacity: 1; transform: none; }
 /* researcher cards: portrait to the left of the text, two cards across on desktop */
 .people-grid-wide { grid-template-columns: 1fr; }
 @media (min-width: 521px) {
@@ -815,7 +841,7 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
 .note-sep { color: var(--text-faint); margin: 0 8px; }
 
 .topic-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.topic-filter-btn, .year-filter, .pub-search {
+.topic-filter-btn, .year-filter, .pub-search, .filter-reset {
   font-family: var(--sans);
   font-size: 0.78rem;
   color: var(--text-dim);
@@ -871,7 +897,11 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
 .year-menu-list li:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
 .year-menu-list li[aria-selected="true"] { color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
 @media (pointer: coarse) { .year-menu-list li { padding: 11px 12px; } }
-.year-filter:hover, .topic-filter-btn:hover, .pub-search:hover { border-color: var(--text-faint); }
+.year-filter:hover, .topic-filter-btn:hover, .pub-search:hover, .filter-reset:hover { border-color: var(--text-faint); }
+.filter-reset { padding: 0 12px; }
+.filter-reset::before { content: "\00d7"; margin-right: 6px; font-size: 1.05em; }
+.filter-reset:hover { color: var(--text); }
+.filter-reset[hidden] { display: none; }
 /* the search box is the last chip in the row: same height, border and type size */
 .pub-search { padding: 0 14px; width: 210px; cursor: text; color: var(--text); -webkit-appearance: none; appearance: none; }
 .pub-search::placeholder { color: var(--text-dim); opacity: 1; }
