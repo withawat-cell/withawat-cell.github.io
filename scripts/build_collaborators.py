@@ -26,7 +26,7 @@ with open(os.path.join(ROOT, "content-raw", "map-outlines.json"), encoding="utf-
 P = mapgeom.project
 VB = mapgeom.world_viewbox()
 HUB = P(c.lab_lon, c.lab_lat)
-LAB = c.lab_index                                        # collaborators in the lab's own city are shown on the gold marker
+LAB = c.lab_index                                        # collaborators in the lab's own city are shown on the lab's own marker
 
 
 def rings(flat_rings):
@@ -34,7 +34,7 @@ def rings(flat_rings):
 
 
 def radius(papers):
-    return 3.4 + 2.3 * math.sqrt(papers)
+    return 2.8 + 1.5 * math.sqrt(papers)         # solid, fairly small dots; the biggest is about twice the smallest
 
 
 def country(cc):
@@ -53,12 +53,6 @@ def hub_attrs():
     return f'data-i="{LAB}" tabindex="0" role="img" aria-label="{label}"'
 
 
-def graticule():
-    d = "".join("M" + "L".join(f"{P(lo, la)[0]:.1f},{P(lo, la)[1]:.1f}" for la in range(-60, 85, 5)) for lo in range(-180, 181, 30))
-    d += "".join("M" + "L".join(f"{P(lo, la)[0]:.1f},{P(lo, la)[1]:.1f}" for lo in range(-180, 181, 10)) for la in range(-60, 90, 30))
-    return d
-
-
 def world_svg():
     dots = []
     for i, p in enumerate(c.places):
@@ -66,9 +60,9 @@ def world_svg():
             continue
         x, y = P(p["lon"], p["lat"])
         dots.append(f'<circle class="dot" data-i="{i}" cx="{x:.1f}" cy="{y:.1f}" r="{radius(p["papers"]):.1f}" tabindex="0" role="img" aria-label="{dot_label(p)}"/>')
-    hub = f'<circle class="hub-ring" cx="{HUB[0]:.1f}" cy="{HUB[1]:.1f}" r="9"/><circle class="hub" {hub_attrs()} cx="{HUB[0]:.1f}" cy="{HUB[1]:.1f}" r="5.2"/>'
+    hub = f'<circle class="hub" {hub_attrs()} cx="{HUB[0]:.1f}" cy="{HUB[1]:.1f}" r="5.5"/>'
     return (f'<svg class="map" viewBox="{VB[0]:.0f} {VB[1]:.0f} {VB[2]:.0f} {VB[3]:.0f}" role="group" aria-label="World map of collaborating institutions">'
-            f'<path class="grat" d="{graticule()}"/><path class="land" d="{mapgeom.rings_to_path(rings(OUTLINES["world"]), 1)}"/>'
+            f'<path class="land" d="{mapgeom.rings_to_path(rings(OUTLINES["world"]), 1)}"/>'
             f'<g>{"".join(dots)}</g>{hub}</svg>')
 
 
@@ -104,12 +98,10 @@ def panel_svg(name, panel):
                 at = f'x="{x + r + pad:.1f}" y="{y + mid:.1f}"'
             body += f'<text class="lbl" {at} font-size="{fs:.1f}">{text}</text>'
     if xa <= HUB[0] <= xa + w and ya <= HUB[1] <= ya + h:
-        body += (f'<circle class="hub-ring" cx="{HUB[0]:.1f}" cy="{HUB[1]:.1f}" r="{9 * scale:.1f}"/>'
-                 f'<circle class="hub" {hub_attrs()} cx="{HUB[0]:.1f}" cy="{HUB[1]:.1f}" r="{5.2 * scale:.1f}"/>'
-                 f'<text class="lbl hubl" x="{HUB[0] + 11 * scale:.1f}" y="{HUB[1] + fs * 0.35:.1f}" font-size="{fs:.1f}">{html.escape(c.lab_city)} (lab)</text>')
-    label = f"{name} (zoom)"
-    return (f'<figure class="inset"><figcaption>{label}</figcaption>'
-            f'<svg class="map" viewBox="{xa:.1f} {ya:.1f} {w:.1f} {h:.1f}" role="group" aria-label="{label}">'
+        body += (f'<circle class="hub" {hub_attrs()} cx="{HUB[0]:.1f}" cy="{HUB[1]:.1f}" r="{5.5 * scale:.1f}"/>'
+                 f'<text class="lbl hubl" x="{HUB[0] + 12 * scale:.1f}" y="{HUB[1] + fs * 0.35:.1f}" font-size="{fs:.1f}">{html.escape(c.lab_city)}</text>')
+    return (f'<figure class="inset"><figcaption>{html.escape(name)}</figcaption>'
+            f'<svg class="map" viewBox="{xa:.1f} {ya:.1f} {w:.1f} {h:.1f}" role="group" aria-label="{html.escape(name)}, enlarged">'
             f'<path class="land" d="{mapgeom.rings_to_path(rings(panel["rings"]), 2)}"/>{body}</svg></figure>')
 
 
@@ -138,14 +130,14 @@ def map_region():
       <div class="worldmap">
         <div class="map-main">
           {world_svg()}
-          <div class="legend"><span><i class="lg-hub"></i> {html.escape(c.lab_city)}: the laboratory</span><span><i class="lg-dot"></i> Collaborating city (size = joint papers)</span></div>
+          <p class="small map-note">Dot size shows the number of joint papers. The ring marks the laboratory in {html.escape(c.lab_city)}.</p>
         </div>
         <div id="collab-tip" role="tooltip" hidden></div>
         <aside class="map-side">
           {panels}
         </aside>
       </div>
-      <h2>By country</h2>
+      <h2>Institutions by country</h2>
       <ul class="country-list">
           {country_list()}
       </ul>

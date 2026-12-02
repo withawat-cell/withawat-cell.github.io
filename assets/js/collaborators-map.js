@@ -12,15 +12,20 @@
     return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  // "A", "A and B", "A, B, and C"
+  function join(names) {
+    if (names.length < 2) return names.join("");
+    if (names.length === 2) return names[0] + " and " + names[1];
+    return names.slice(0, -1).join(", ") + ", and " + names[names.length - 1];
+  }
+
   function show(el, i) {
     var p = DATA[i];
     if (!p) return;
-    var list = p.insts.map(function (x) {
-      return "<li>" + esc(x[0]) + (x[1] > 1 ? " <em>(" + x[1] + ")</em>" : "") + "</li>";
-    }).join("");
+    var who = join(p.insts.map(function (x) { return esc(x[0]); }));
     tip.innerHTML = "<b>" + esc(p.city) + ", " + esc(p.country) + "</b>" +
-      "<span class='t-n'>" + p.papers + " joint paper" + (p.papers > 1 ? "s" : "") + "</span>" +
-      "<ul>" + list + "</ul>" + (p.note ? "<ul><li><em>" + esc(p.note) + "</em></li></ul>" : "");
+      "<p>" + p.papers + " paper" + (p.papers > 1 ? "s" : "") + " with " + who + ".</p>" +
+      (p.note ? "<em>" + esc(p.note) + "</em>" : "");
     tip.hidden = false;
     var r = el.getBoundingClientRect(), m = wrap.getBoundingClientRect();
     var x = r.left - m.left + r.width / 2 + 14, y = r.top - m.top + r.height / 2 + 14;

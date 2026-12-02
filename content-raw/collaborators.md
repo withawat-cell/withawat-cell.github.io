@@ -65,5 +65,5 @@ After editing, run: python scripts/build_all.py
 | Panel | Cities |
 |---|---|
 | Australia | Melbourne, Sydney, Canberra, Brisbane |
-| Europe | Madrid, Lille (left), Delft (left), Lausanne, Duisburg (below), Marburg, Braunschweig (above), Potsdam |
+| Europe | Madrid, Lille (left), Delft (left), Lausanne, Marburg, Braunschweig (above), Potsdam |
 | Japan | Osaka, Tokyo, Kumamoto |
