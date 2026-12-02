@@ -319,6 +319,8 @@ def scenarios(sb, quick):
     must_fail("a coursework note linking to a missing page", lambda: set_cell(sb, COURSE, "Notes", "See [x](/nowhere.html)"), "doesn't exist")
     must_fail("a missing research card image", lambda: sb.write("content-raw/research-clusters.md", re.sub(r"- Image: \S+", "- Image: no-such.webp", sb.read("content-raw/research-clusters.md"), count=1)), "does not exist")
     must_fail("a missing home logo file", lambda: set_cell(sb, "content-raw/home-logos.md", "Logo", "no-such.svg"), "does not exist")
+    must_fail("a patron logo in a group that does not exist", lambda: sb.edit("content-raw/home-logos.md", "| Funding |", "| Fundng |"), "Group must be one of")
+    must_fail("a patron logo with no group", lambda: sb.edit("content-raw/home-logos.md", "| arc.svg | Funding |", "| arc.svg |"), "expected Name | Link | Logo | Group")
     must_fail("a missing flag image", lambda: os.remove(os.path.join(sb.root, "assets", "img", "flags", "jp.png")), "is missing")
     must_fail("a file name with the wrong upper/lower case (fine on Windows, broken on the live Linux site)", lambda: _upper_logo(sb), "does not exist")
     must_fail("an unknown research field", lambda: sb.write("content-raw/research-clusters.md", sb.read("content-raw/research-clusters.md").replace("- Alt:", "- Alt text:", 1)), "unknown field")
@@ -370,12 +372,17 @@ def scenarios(sb, quick):
           code == 0 and '<span class="tag-note">2026 IEEE AP-S Fellowship</span> <span class="note-sep">&bull;</span> Also a visitor, see <a href="/people/visitors.html">Visitors</a>' in cw and stat(sb.read("index.html"), "IEEE AP") == n_ieee + 1, out[-200:])
     sb.reset()
 
-    sb.edit("content-raw/home-logos.md", "| Australian Research Council", "| Test Funder | https://example.org/ | csiro.svg |\n| Australian Research Council")
+    sb.edit("content-raw/home-logos.md", "| Australian Research Council", "| Test Funder | https://example.org/ | csiro.svg | Equipment, facilities and services |\n| Australian Research Council")
     gallery_md = sb.read("content-raw/research-gallery.md")
     gallery_image = re.search(r"- Image: (\S+)", gallery_md).group(1)
     sb.write("content-raw/research-gallery.md", gallery_md.replace("\n### ", f"\n### A new gallery photo\n- Image: {gallery_image}\n- Alt: A test photo\n\n### ", 1))
     code, out = sb.build()
-    check("a new logo and a new gallery photo appear on the home and research pages", code == 0 and 'title="Test Funder"' in sb.read("index.html") and "A new gallery photo" in sb.read("research.html"), out[-200:])
+    idx = sb.read("index.html")
+    equipment = idx.split("<h3>Equipment, facilities and services</h3>")[-1] if "<h3>Equipment, facilities and services</h3>" in idx else ""
+    check("a new logo and a new gallery photo appear on the home and research pages", code == 0 and 'title="Test Funder"' in idx and "A new gallery photo" in sb.read("research.html"), out[-200:])
+    check("patron logos sit under their group's heading (a new one in Equipment, facilities and services shows there, not under Funding)",
+          [h for h in re.findall(r"<h3>([^<]*)</h3>", idx.split("Patrons")[-1])] == ["Funding", "Industry and government partners", "Equipment, facilities and services"]
+          and 'title="Test Funder"' in equipment and 'title="Test Funder"' not in idx.split("<h3>Industry and government partners</h3>")[0], out[-200:])
     sb.reset()
 
     # collaborators map: a hand-added institution, and a fold rule

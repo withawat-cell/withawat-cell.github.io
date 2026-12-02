@@ -792,7 +792,17 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
 .logo-row a:hover img {
   filter: drop-shadow(0 0 6px var(--accent)) drop-shadow(0 0 16px var(--accent));
 }
-.logo-row-patrons { margin-top: 28px; }
+/* the patron logos, in one row per kind of support: the group's name on the left, its logos beside it */
+.logo-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+.logo-group h3 { margin: 0; font-size: 0.9rem; font-weight: 500; color: var(--text-dim); }
+.logo-group .logo-row { margin-top: 10px; max-width: none; }
+@media (min-width: 761px) {
+  .logo-group { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 24px; align-items: center; margin-top: 0; padding: 14px 0; }
+  .logo-group:first-of-type { margin-top: 24px; }
+  .logo-group:last-of-type { border-bottom: 1px solid var(--line-soft); }
+  .logo-group .logo-row { display: grid; grid-template-columns: repeat(4, 112px); gap: 6px 14px; justify-items: center; align-items: center; margin-top: 0; }
+  .logo-group .logo-row img { max-height: 68px; }
+}
 
 /* tags / pillboxes */
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }

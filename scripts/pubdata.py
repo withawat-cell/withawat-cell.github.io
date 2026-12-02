@@ -95,6 +95,8 @@ def read_flat_table(filename):
 
 
 GROUPS = ("association", "patrons")
+# the rows the patron logos are sorted into on the home page, in the order they are shown
+PATRON_GROUPS = ("Funding", "Industry and government partners", "Equipment, facilities and services")
 
 
 def read_logo_groups():
@@ -121,14 +123,19 @@ def read_logo_groups():
             g = groups[current]
             if g["header"] is None:
                 g["header"] = [c.lower() for c in cells]
-                if g["header"] != ["name", "link", "logo"]:
-                    raise SystemExit(f"home-logos.md:{n}: the table header must be: Name | Link | Logo")
+                want = ["name", "link", "logo"] + (["group"] if current == "patrons" else [])
+                if g["header"] != want:
+                    raise SystemExit(f"home-logos.md:{n}: the table header must be: " + " | ".join(w.title() for w in want))
             elif re.fullmatch(r"[-| ]+", line.strip("|")) or set(line) <= set("|- "):
                 continue
             else:
-                if len(cells) != 3 or not all(cells):
-                    raise SystemExit(f"home-logos.md:{n}: expected Name | Link | Logo, got: {line[:70]}")
-                g["rows"].append(dict(zip(("name", "link", "logo"), cells)))
+                want = len(g["header"])
+                if len(cells) != want or not all(cells):
+                    raise SystemExit(f"home-logos.md:{n}: expected " + " | ".join(h.title() for h in g["header"]) + f", got: {line[:70]}")
+                row = dict(zip(g["header"], cells))
+                if current == "patrons" and row["group"] not in PATRON_GROUPS:
+                    raise SystemExit(f"home-logos.md:{n}: Group must be one of: " + "; ".join(PATRON_GROUPS) + f" (got {row['group']!r})")
+                g["rows"].append(row)
     for g in GROUPS:
         if g not in groups or not groups[g]["rows"]:
             raise SystemExit(f"home-logos.md: no logos found under '## {g}'")
