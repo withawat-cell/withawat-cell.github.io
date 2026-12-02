@@ -1136,6 +1136,6 @@ section.block .cluster-group > h2 { margin-bottom: 20px; }
 .country-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px 24px; }
 .country-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
 .country-list img { display: inline-block; vertical-align: -1px; margin-right: 8px; }
-.country-list .c-name { color: var(--text); font-weight: 600; font-size: 0.92rem; }
+.country-list .c-name { color: var(--text); font-weight: 600; font-size: 1rem; }
 .country-list .c-n { font-size: 0.85rem; color: var(--text-dim); }
-.country-list .c-sub { grid-column: 1 / 3; font-size: 0.78rem; color: var(--text-dim); }
+.country-list .c-sub { grid-column: 1 / 3; font-size: 0.85rem; color: var(--text-dim); }

@@ -41,6 +41,19 @@
     wrap.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); });
   }
 
+  // Place names stay one size on screen (12.5 px, like the small text elsewhere on the site) however wide the
+  // panel is; without this they would grow and shrink with the map.
+  function sizeLabels() {
+    wrap.querySelectorAll("svg.map").forEach(function (svg) {
+      var w = svg.getBoundingClientRect().width;
+      if (!w) return;
+      var unit = svg.viewBox.baseVal.width / w;          // map units per screen pixel
+      svg.querySelectorAll("text.lbl").forEach(function (t) { t.setAttribute("font-size", (12.5 * unit).toFixed(2)); });
+    });
+  }
+  sizeLabels();
+  window.addEventListener("resize", sizeLabels);
+
   wrap.querySelectorAll(".dot, .hub[data-i]").forEach(function (node) {
     var i = +node.getAttribute("data-i");
     node.addEventListener("mouseenter", function () { show(node, i); });
