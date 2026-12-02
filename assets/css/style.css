@@ -76,6 +76,7 @@
   --bg-raised: #121316;
   --line: #26282c;
   --line-soft: #1b1c1f;
+  --line-strong: #34373c;
   --text: #e7e5e0;
   --text-dim: #a3a19b;
   --text-faint: #85837d;
@@ -382,7 +383,7 @@ section.block h2 {
   margin-top: 28px;
   max-width: 68ch;
 }
-.stat { display: block; min-height: 120px; border: 1px solid var(--line); padding: 12px 8px; text-align: center; transition: border-color 0.15s ease; }
+.stat { display: block; min-height: 120px; border: 1px solid var(--line-strong); padding: 12px 8px; text-align: center; transition: border-color 0.15s ease; }
 a.stat:hover { border-color: var(--accent); }
 a.stat:hover .stat-num { color: var(--link); }
 .stat-num sup { font-size: 0.65em; line-height: 0; vertical-align: super; }
@@ -803,7 +804,7 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--text-dim);
-  border: 1px solid #34373c;
+  border: 1px solid var(--line-strong);
   padding: 2px 8px;
   border-radius: 999px;
   white-space: nowrap;
