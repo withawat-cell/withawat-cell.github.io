@@ -778,15 +778,14 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.88;
-  transition: opacity 0.15s ease;
 }
-.logo-row a:hover { opacity: 1; }
 .logo-row img {
   max-height: 84px;
   max-width: 220px;
   width: auto;
   height: auto;
+  /* thin strokes in small logos are drawn grey by anti-aliasing; brightening lifts them without touching solid black or white */
+  filter: brightness(1.7);
   transition: filter 0.2s ease;
 }
 .logo-row a:hover img {
