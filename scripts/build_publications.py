@@ -267,7 +267,7 @@ def build_journal():
             total_count += 1
             if has_recognition(row):
                 recognitions_count += 1
-            if any(p["short"] == "Invited" for p in pills):
+            if any(p["short"].lower().startswith("invited") for p in pills):
                 invited_count += 1
             plain_citation = citation.replace("*", "") + status_suffix
             img = f"/assets/img/publications/{row['image']}" if row["image"] else None
@@ -427,10 +427,10 @@ journal_hero_stats = f'''
           <span class="stat-label">Journal Articles</span>
           <span class="stat-sub">{journal_recognitions} Recognitions</span>
         </div>
-        <div class="stat">
+        <a class="stat" href="/publications/journal-articles.html?q=invited">
           <span class="stat-num">{journal_invited}</span>
           <span class="stat-label">Invited Papers</span>
-        </div>
+        </a>
         <a class="stat" href="/people/collaborators.html">
           <span class="stat-num">{len(build_stats.INTL_COLLAB_COUNTRIES)}</span>
           <span class="stat-label">Coauthor Countries</span>
