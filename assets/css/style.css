@@ -785,7 +785,7 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
   width: auto;
   height: auto;
   /* thin strokes in small logos are drawn grey by anti-aliasing; brightening lifts them without touching solid black or white */
-  filter: brightness(1.7);
+  filter: brightness(2.5);
   transition: filter 0.2s ease;
 }
 .logo-row a:hover img {
