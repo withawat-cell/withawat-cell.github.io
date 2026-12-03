@@ -75,6 +75,7 @@
     if (status) status.textContent = filtered ? shown + " of " + entries.length + " articles" : "";
     if (resetBtn) resetBtn.hidden = !filtered;
     if (noResults) noResults.hidden = shown !== 0;
+    if (chipInvited) chipInvited.classList.toggle("on", invitedOn());
     syncUrl();
   }
 
@@ -108,14 +109,44 @@
   }
 
   yearFilter.addEventListener("change", applyFilters);
+  function resetAll() {
+    if (searchBox) searchBox.value = "";
+    activeTopics = [];
+    topicButtons.forEach(function (btn) { btn.setAttribute("aria-pressed", "false"); });
+    yearFilter.value = "all";
+    yearFilter.dispatchEvent(new Event("change"));   // applies the filters and refreshes the year menu
+  }
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      if (searchBox) searchBox.value = "";
-      activeTopics = [];
-      topicButtons.forEach(function (btn) { btn.setAttribute("aria-pressed", "false"); });
-      yearFilter.value = "all";
-      yearFilter.dispatchEvent(new Event("change"));   // applies the filters and refreshes the year menu
+      resetAll();
       if (searchBox) searchBox.focus();
+    });
+  }
+
+  // The first two number chips at the top of the page work as filters too: the first shows everything,
+  // the second shows the invited papers and, while it is on, switches them off again when clicked.
+  var chipAll = document.querySelector('.stat[data-chip="all"]');
+  var chipInvited = document.querySelector('.stat[data-chip="invited"]');
+  function invitedOn() {
+    return !!searchBox && searchBox.value.trim().toLowerCase() === "invited" &&
+      activeTopics.length === 0 && yearFilter.value === "all";
+  }
+  function plainClick(e) { return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey; }
+  if (chipAll) {
+    chipAll.addEventListener("click", function (e) {
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      resetAll();
+    });
+  }
+  if (chipInvited && searchBox) {
+    chipInvited.addEventListener("click", function (e) {
+      if (!plainClick(e)) return;
+      e.preventDefault();
+      if (invitedOn()) { resetAll(); return; }
+      resetAll();
+      searchBox.value = "invited";
+      yearFilter.dispatchEvent(new Event("change"));
     });
   }
   if (searchBox) searchBox.addEventListener("input", applyFilters);

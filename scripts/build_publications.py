@@ -422,12 +422,12 @@ topic_filter_buttons = "\n".join(
 journal_hero_stats = f'''
       <p class="small">Most recent first. Excludes journal publications prior to the lab's establishment and those in the microwave and optics domains outside terahertz.</p>
       <div class="stats-row">
-        <div class="stat">
+        <a class="stat" href="/publications/journal-articles.html" data-chip="all">
           <span class="stat-num">{journal_total}</span>
           <span class="stat-label">Journal Articles</span>
           <span class="stat-sub">{journal_recognitions} Recognitions</span>
-        </div>
-        <a class="stat" href="/publications/journal-articles.html?q=invited">
+        </a>
+        <a class="stat" href="/publications/journal-articles.html?q=invited" data-chip="invited">
           <span class="stat-num">{journal_invited}</span>
           <span class="stat-label">Invited Papers</span>
         </a>
