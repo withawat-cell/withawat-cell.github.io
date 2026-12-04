@@ -384,8 +384,11 @@ section.block h2 {
   max-width: 68ch;
 }
 .stat { display: block; min-height: 120px; border: 1px solid var(--line-strong); padding: 12px 8px; text-align: center; transition: border-color 0.15s ease; }
-a.stat:hover { border-color: var(--accent); }
-a.stat:hover .stat-num { color: var(--link); }
+/* hover only where there is a pointer; on a touch screen :hover sticks to the last chip tapped and looks like it is still on */
+@media (hover: hover) {
+  a.stat:hover { border-color: var(--accent); }
+  a.stat:hover .stat-num { color: var(--link); }
+}
 a.stat.on { border-color: var(--accent); }
 a.stat.on .stat-num { color: var(--link); }
 .stat-num sup { font-size: 0.65em; line-height: 0; vertical-align: super; }
