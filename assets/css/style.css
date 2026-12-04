@@ -384,12 +384,13 @@ section.block h2 {
   max-width: 68ch;
 }
 .stat { display: block; min-height: 120px; border: 1px solid var(--line-strong); padding: 12px 8px; text-align: center; transition: border-color 0.15s ease; }
-/* hover only where there is a pointer; on a touch screen :hover sticks to the last chip tapped and looks like it is still on */
-@media (hover: hover) {
-  a.stat:hover { border-color: var(--accent); }
-  a.stat:hover .stat-num { color: var(--link); }
-}
-a.stat.on { border-color: var(--accent); }
+/* The global a:hover colours the bottom line of every link; a chip has a full border, so keep that line as it was unless
+   the chip is really highlighted. The hover highlight is switched off after a touch (main.js sets data-input="touch"
+   on <html>): on a touch screen :hover sticks to the last chip tapped and looks like it is still on. */
+a.stat:hover { border-bottom-color: var(--line-strong); }
+html:not([data-input="touch"]) a.stat:hover { border-color: var(--accent); }
+html:not([data-input="touch"]) a.stat:hover .stat-num { color: var(--link); }
+a.stat.on, a.stat.on:hover { border-color: var(--accent); }
 a.stat.on .stat-num { color: var(--link); }
 .stat-num sup { font-size: 0.65em; line-height: 0; vertical-align: super; }
 .stat-num {
@@ -785,7 +786,7 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
   justify-content: center;
 }
 .logo-row img {
-  max-height: 84px;
+  max-height: 76px;
   max-width: 220px;
   width: auto;
   height: auto;
@@ -804,8 +805,9 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
   .logo-group { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 24px; align-items: center; margin-top: 0; padding: 14px 0; }
   .logo-group:first-of-type { margin-top: 24px; }
   .logo-group:last-of-type { border-bottom: 1px solid var(--line-soft); }
-  .logo-group .logo-row { display: grid; grid-template-columns: repeat(4, 112px); gap: 6px 14px; justify-items: center; align-items: center; margin-top: 0; }
-  .logo-group .logo-row img { max-height: 68px; }
+  .logo-group .logo-row { display: grid; grid-template-columns: repeat(4, minmax(0, 112px)); grid-auto-rows: 68px; gap: 6px 14px; justify-items: center; align-items: center; margin-top: 0; }
+  /* each logo is drawn with empty margin inside its picture; let the picture spill into the gaps so the logo fills its cell, while the cell itself stays 112 x 68 (picture 101 x 76) */
+  .logo-group .logo-row img { max-height: 76px; max-width: 100%; }
 }
 
 /* tags / pillboxes */

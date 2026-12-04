@@ -1,6 +1,12 @@
 (function () {
   "use strict";
 
+  // Remember whether the last input was a touch: the CSS drops hover highlights after one, because on a touch
+  // screen :hover stays on the last element tapped. A mouse or pen switches them back on.
+  document.addEventListener("pointerdown", function (e) {
+    document.documentElement.setAttribute("data-input", e.pointerType === "touch" ? "touch" : "mouse");
+  }, true);
+
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
 
