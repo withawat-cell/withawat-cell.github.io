@@ -78,7 +78,7 @@ def header_html(current):
 {nav}
       </ul>
     </nav>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+    <button class="nav-toggle" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
   </div>
 </header>'''
 
