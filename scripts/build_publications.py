@@ -537,7 +537,7 @@ for row in read_flat_table("publications-news.md"):
     ]))
 news_html = NL.join(
     f'    <div class="year-block">{NL}      <h2 class="year-heading">{y}</h2>{NL}'
-    f'      <div class="card-grid card-grid-compact card-grid-rows">{NL}' + NL.join(cards) + f'{NL}      </div>{NL}    </div>'
+    f'      <div class="card-grid card-grid-compact card-grid-rows card-grid-whole-img">{NL}' + NL.join(cards) + f'{NL}      </div>{NL}    </div>'
     for y, cards in news_years.items()
 )
 out = page(

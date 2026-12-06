@@ -1171,3 +1171,8 @@ a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); c
 
 /* a plot or diagram in a row card is shown whole, not cropped to the photo box */
 .card-grid.card-grid-rows .card img.img-natural { height: auto; min-height: 0; max-height: none; }
+
+/* On a phone the row cards stack: show each picture whole at its own proportions instead of a 160px strip */
+@media (max-width: 760px) {
+  .card-grid.card-grid-whole-img .card img { height: auto; max-height: none; min-height: 0; }
+}
