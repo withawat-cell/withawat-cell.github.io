@@ -22,7 +22,7 @@ Grid: wide
 - Role: PhD 2022–2026
 - Info: Supervisors: Withawat, [Christophe Fumeaux](https://eecs.uq.edu.au/profile/9475/christophe-fumeaux), Weijie Gao
 - Info: Thesis: [Enabling Polarisation and Frequency Control in Silicon-based Terahertz Integration](/assets/theses/linxi-chen-2026.pdf)
-- Awards: 5th Australian Microwave Symposium Best Student Paper
+- Awards: 2023 Australian Microwave Symposium Best Student Paper
 - Info: Now: ARC-Funded Postdoctoral Researcher (see [Researchers](/people/researchers.html))
 - Papers: L. Chen
 - LinkedIn: https://www.linkedin.com/in/linxi-chen-715521232/
@@ -56,7 +56,7 @@ Grid: wide
 - Papers: H. Lees
 - LinkedIn: https://au.linkedin.com/in/harrison-lees-7ba57b225
 
-### Dr. Stephen Li
+### Dr. Mingxiang (Stephen) Li
 - Photo: stephen-li.webp
 - Role: PhD 2020–2024
 - Info: Supervisors: Withawat, [Christophe Fumeaux](https://eecs.uq.edu.au/profile/9475/christophe-fumeaux)
@@ -89,7 +89,7 @@ Grid: wide
 - Role: PhD 2018–2021 · Founding member
 - Info: Supervisors: Withawat, [Christophe Fumeaux](https://eecs.uq.edu.au/profile/9475/christophe-fumeaux)
 - Info: Thesis: [Effective-Medium-Clad Dielectric Components Towards Terahertz Integrated Platform](/assets/theses/weijie-gao-2022.pdf)
-- Awards: APMC 2021 Student Prize; Dean's Commendation for Doctoral Thesis Excellence; University Doctoral Research Medal 2022; Gertrude Rohan Memorial Prize 2022; 2025 IEEE AP-S Fellowship
+- Awards: 2021 APMC Student Prize; Dean's Commendation for Doctoral Thesis Excellence; 2022 University Doctoral Research Medal; 2022 Gertrude Rohan Memorial Prize; 2025 IEEE AP-S Fellowship
 - Info: Now: Assistant Professor, Tohoku University
 - Papers: W. Gao
 - LinkedIn: https://www.linkedin.com/in/weijie-gao-999703117/
@@ -117,7 +117,7 @@ Grid: wide
 - Photo: headland-alumni.webp
 - Role: Postdoctoral Researcher, 2017
 - Info: Thesis: [Efficient Terahertz-Range Beam Control Using Flat Optics](/assets/theses/daniel-headland-2017.pdf)
-- Awards: University Doctoral Research Medal; Dean's Commendation for Doctoral Thesis Excellence; Endeavour Postdoctoral Fellowship; CONEX-Plus Marie Curie Fellow (UC3M); ARC DECRA 2024; IEEE APS Young Professional Ambassador 2025
+- Awards: University Doctoral Research Medal; Dean's Commendation for Doctoral Thesis Excellence; Endeavour Postdoctoral Fellowship; CONEX-Plus Marie Curie Fellow (UC3M); 2024 ARC DECRA; 2025 IEEE APS Young Professional Ambassador
 - Info: Now: ARC DECRA Fellow & Lecturer (see [Researchers](/people/researchers.html))
 - Papers: D. Headland
 - LinkedIn: https://www.linkedin.com/in/daniel-headland-4a7821105/

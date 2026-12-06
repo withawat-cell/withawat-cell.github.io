@@ -30,7 +30,7 @@ Grid: wide
 - Photo: headland.webp
 - Profile: https://researchers.adelaide.edu.au/profile/daniel.headland
 - Role: Lecturer (Level B)
-- Awards: ARC DECRA Fellow; IEEE Antennas and Propagation Society Young Professional Ambassador 2025
+- Awards: ARC DECRA Fellow; 2025 IEEE Antennas and Propagation Society Young Professional Ambassador
 - Email: daniel.headland@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=72iwY2IAAAAJ&hl=en
 - Papers: D. Headland
@@ -52,7 +52,7 @@ Grid: wide
 - Role: ARC-Funded Postdoctoral Researcher
 - Info: PhD 2022–2026
 - Info: Research area: Silicon microphotonics
-- Awards: 5th Australian Microwave Symposium Best Student Paper
+- Awards: 2023 Australian Microwave Symposium Best Student Paper
 - Email: linxi.chen@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=tB2qhNoAAAAJ&hl=en
 - Papers: L. Chen
@@ -89,7 +89,7 @@ Grid: wide
 - Info: Supervisors: Withawat, [Ke (Desmond) Wang](https://academics.rmit.edu.au/ke-wang), [Jiayuan (Estrid) He](https://www.rmit.edu.au/contact/staff-contacts/academic-staff/h/he-dr-estrid), Mohamed Shehata
 - Info: Research area: Communications
 - Info: Industry internship: [Telstra, Australia](https://www.telstra.com.au/)
-- Awards: IEEE ComSoc Student Competition Honorary Mention; 2024 Women in STEM Careers and Entrepreneurship Masterclass Travel Grant; 2024 APR Intern Hackathon: Maximising Research Outcomes of Women in STEM; Frank Perry Travel Scholarship
+- Awards: 2023 IEEE ComSoc Student Competition Honorary Mention; 2024 Women in STEM Careers and Entrepreneurship Masterclass Travel Grant; 2024 APR Intern Hackathon: Maximising Research Outcomes of Women in STEM; Frank Perry Travel Scholarship
 - Email: mariam.abdullah@adelaide.edu.au
 - LinkedIn: https://www.linkedin.com/in/mariam-abdullah-b19786141/
 

@@ -9,7 +9,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Scott Gillespie | 2026 | Components |  |  |
 | Edward Spanner | 2026 | Radar | 2026 Defence and Security Institute Ingenuity Prize |  |
 | Peter Jackson | 2026 | Radar | 2026 Defence and Security Institute Ingenuity Prize |  |
-| Ashleigh Preiss | 2026 | Radar | IEEE Microwave Theory and Technology Society Undergraduate/Pre-graduate Scholarship – 2026; 2026 Defence and Security Institute Ingenuity Prize |  |
+| Ashleigh Preiss | 2026 | Radar | 2026 IEEE Microwave Theory and Technology Society Undergraduate/Pre-graduate Scholarship; 2026 Defence and Security Institute Ingenuity Prize |  |
 | Dimmy Martincic | 2026 | Electronics |  |  |
 | Chongkai Huang | 2026– | Biomedical |  |  |
 | Yilin Zhao | 2026 | Imaging |  |  |
@@ -30,7 +30,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Ryan Rutherford | 2025 | Imaging |  |  |
 | Vy Huynh | 2025 | Sensing |  |  |
 | Mariam Abd-Alghany | 2025 | Sensing |  |  |
-| Ingrid Sansanee Asenstorfer | 2025–2026 | NDE, radar | [IEEE Antennas and Propagation Society Eugene F. Knott Memorial Pre-Doctoral Research Grant](https://ieeeaps.org/awards/ap-s-student-awards/ap-s-doctoral-and-pre-doctoral-research-grant-recipients); 2026 Defence and Security Institute Ingenuity Prize |  |
+| Ingrid Sansanee Asenstorfer | 2025–2026 | NDE, radar | [2025 IEEE Antennas and Propagation Society Eugene F. Knott Memorial Pre-Doctoral Research Grant](https://ieeeaps.org/awards/ap-s-student-awards/ap-s-doctoral-and-pre-doctoral-research-grant-recipients); 2026 Defence and Security Institute Ingenuity Prize |  |
 | Charles Newbold | 2025 | Optimisation |  |  |
 
 ## 2024
@@ -42,7 +42,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Taine Murray | 2024–2025 | Transformation optics |  |  |
 | Matthew Larsson | 2024–2025 | Antennas |  |  |
 | Tin Chu Ng | 2024 | Antennas |  |  |
-| Junwei Liang | 2024 | Antennas | 2024 IEEE Antennas and Propagation Society (APS) Undergraduate Summer Research Scholarship; First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2026.3681952)) |  |
+| Junwei Liang | 2024 | Antennas | 2024 IEEE Antennas and Propagation Society (APS) Undergraduate Summer Research Scholarship; 2026 First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2026.3681952)) |  |
 | Seung Hyun Lee | 2024 | Antennas |  |  |
 | Sebastian James Cox | 2024 | Imaging |  |  |
 | Darcy Joseph | 2024 | Radar |  |  |
@@ -71,7 +71,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Adam Rice | 2022 | FPGA |  |  |
 | Hugh Holfeld | 2022 | (no area listed) |  |  |
 | Chenchu Ma | 2022–2023 | Components |  |  |
-| Jade Carter | 2022–2023 | Spectroscopy | First author of a journal paper in *Journal of Infrared, Millimeter, and Terahertz Waves* ([DOI](https://doi.org/10.1007/s10762-023-00940-3)) |  |
+| Jade Carter | 2022–2023 | Spectroscopy | 2023 First author of a journal paper in *Journal of Infrared, Millimeter, and Terahertz Waves* ([DOI](https://doi.org/10.1007/s10762-023-00940-3)) |  |
 | Ruiqi Nie | 2022 | Non-destructive evaluation |  |  |
 | Haotian Zhang | 2022 | Non-destructive evaluation |  |  |
 | Chung Yin Tam (James) | 2022 | Components |  | Current PhD student, see [Researchers](/people/researchers.html) |
@@ -113,12 +113,12 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Yingzhe Guo | 2019–2020 | 3D printing |  |  |
 | Fan Zhang | 2019–2020 | 3D printing |  |  |
 | Stephen Li | 2019 | Flat optics |  | PhD alumnus, see [Alumni](/people/alumni.html) |
-| Jie Liang | 2019–2020 | Antennas | Summer Research Scholarship; 2020 Ingenuity Best Sensing and Security Exhibit; First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2021.3094310)) |  |
+| Jie Liang | 2019–2020 | Antennas | Summer Research Scholarship; 2020 Ingenuity Best Sensing and Security Exhibit; 2021 First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2021.3094310)) |  |
 
 ## 2018
 | Name | Year(s) | Area | Awards | Notes |
 |---|---|---|---|---|
-| Harrison Lees | 2018–2020 | Spectroscopy, waveguides | Summer Research Scholarships; 2020 Ingenuity Best Sensing and Security Exhibit; 2020 DSTG Surveillance Systems Undergraduate Prize; First author of a journal paper in *Optics Letters* ([DOI](https://doi.org/10.1364/OL.436039)) | PhD graduate, see [Alumni](/people/alumni.html) |
+| Harrison Lees | 2018–2020 | Spectroscopy, waveguides | Summer Research Scholarships; 2020 Ingenuity Best Sensing and Security Exhibit; 2020 DSTG Surveillance Systems Undergraduate Prize; 2021 First author of a journal paper in *Optics Letters* ([DOI](https://doi.org/10.1364/OL.436039)) | PhD graduate, see [Alumni](/people/alumni.html) |
 | Jorge Lopez Fernandez | 2018–2019 | Imaging, radar | Summer Research Scholarship; 2019 DSTG Surveillance Systems Undergraduate Prize |  |
 | Phillip Panek | 2018–2019 | Imaging |  |  |
 
