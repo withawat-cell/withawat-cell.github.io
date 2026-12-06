@@ -500,6 +500,56 @@ out = page(
 with open(os.path.join(pub_dir, "phd-theses.html"), "w", encoding="utf-8", newline="\n") as f:
     f.write(out)
 
+# In the news
+NL = chr(10)
+LINK_RE = re.compile(r"^(.*?)\s*\((https?://[^()\s]+)\)$")
+
+def news_link(item):
+    m = LINK_RE.match(item.strip())
+    if not m:
+        raise SystemExit(f"publications-news.md: expected 'Label (https://link)' but found: {item[:70]}")
+    label = re.sub(r"[*]([^*]+)[*]", lambda e: "<em>" + e.group(1) + "</em>", html.escape(m.group(1)))
+    return label, m.group(2).replace("&", "&amp;")
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+news_years = {}
+for row in read_flat_table("publications-news.md"):
+    y, m, _d = row["date"].split("-")
+    when = MONTHS[int(m) - 1]
+    img = row["image"] if row["image"].startswith("/") else "/assets/img/news/" + row["image"]
+    paper = ""
+    if row["paper"]:
+        label, href = news_link(row["paper"])
+        paper = f' &middot; Paper: <a href="{href}">{label}</a>'
+    outlets = "".join(
+        f'<a class="tag" href="{href}">{label}</a>'
+        for label, href in (news_link(c) for c in row["coverage"].split(";") if c.strip())
+    )
+    news_years.setdefault(y, []).append(NL.join([
+        '          <div class="card">',
+        f'            <img src="{img}" alt="{html.escape(row["alt"], quote=True)}" loading="lazy">',
+        f'            <h3>{html.escape(row["headline"])}</h3>',
+        f'            <p>{html.escape(row["summary"])}</p>',
+        f'            <p class="small">{when}{paper}</p>',
+        f'            <div class="tag-row">{outlets}</div>',
+        '          </div>',
+    ]))
+news_html = NL.join(
+    f'    <div class="year-block">{NL}      <h2 class="year-heading">{y}</h2>{NL}'
+    f'      <div class="card-grid card-grid-compact card-grid-rows">{NL}' + NL.join(cards) + f'{NL}      </div>{NL}    </div>'
+    for y, cards in news_years.items()
+)
+out = page(
+    "in-the-news", "In the News",
+    "Media coverage of terahertz research from the Terahertz Engineering Laboratory, Adelaide University: university releases and news stories on chips, 6G communications, and sensing.",
+    "Publications", "In the news",
+    "How the laboratory's research has been reported by universities and the media.",
+    news_html,
+)
+with open(os.path.join(pub_dir, "in-the-news.html"), "w", encoding="utf-8", newline=NL) as f:
+    f.write(out)
+
 # Codes
 out = page(
     "codes", "Codes",

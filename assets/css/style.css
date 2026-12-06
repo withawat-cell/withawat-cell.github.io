@@ -1164,3 +1164,10 @@ section.block .cluster-group > h2 { margin-bottom: 20px; }
 .country-list .c-name { color: var(--text); font-weight: 600; font-size: 1rem; }
 .country-list .c-n { font-size: 0.85rem; color: var(--text-dim); }
 .country-list .c-sub { grid-column: 1 / 3; font-size: 0.85rem; color: var(--text-dim); }
+
+/* In the news: outlet chips are links */
+a.tag { border-bottom-color: var(--line-strong); }
+a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); color: var(--link); }
+
+/* a plot or diagram in a row card is shown whole, not cropped to the photo box */
+.card-grid.card-grid-rows .card img.img-natural { height: auto; min-height: 0; max-height: none; }

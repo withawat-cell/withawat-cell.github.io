@@ -26,6 +26,7 @@ NAV = [
         ("Journal Articles", "/publications/journal-articles.html"),
         ("Conference Presentations", "/publications/conference-presentations.html"),
         ("PhD Theses", "/publications/phd-theses.html"),
+        ("In the News", "/publications/in-the-news.html"),
         ("Codes", "/publications/codes.html"),
     ]),
     ("People", [
