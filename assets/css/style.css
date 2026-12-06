@@ -488,6 +488,8 @@ a.stat.on .stat-num { color: var(--link); }
   border-top: 1px solid var(--line-soft);
 }
 .pub-abstract[hidden] { display: none; }
+.thesis-abstract p { margin: 0; }
+.thesis-abstract p + p { margin-top: 0.7em; }
 
 section.block .year-heading {
   font-family: var(--mono);

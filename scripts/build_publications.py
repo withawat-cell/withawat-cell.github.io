@@ -337,12 +337,24 @@ year_filter_options = "\n".join(
 )
 
 theses_rows = []
-for row in read_flat_table("publications-theses.md"):
+for n, row in enumerate(read_flat_table("publications-theses.md"), 1):
     title = html.escape(row["title"], quote=False)
     if row["file"]:
         title = f'<a href="/assets/theses/{html.escape(row["file"], quote=True)}">{title}</a>'
+    abstract_btn = abstract_html = ""
+    if row["abstract"]:
+        abs_id = f"thesis-abs-{n}"
+        paragraphs = "".join(f"<p>{html.escape(p.strip(), quote=False)}</p>" for p in row["abstract"].split("¶") if p.strip())
+        abstract_btn = (
+            f' <span class="entry-tools"><button type="button" class="abstract-toggle-btn" aria-expanded="false" '
+            f'aria-controls="{abs_id}" aria-label="Show abstract" title="Show abstract">ABS'
+            f'<svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="3" '
+            f'stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button></span>'
+        )
+        abstract_html = f'<div class="pub-abstract thesis-abstract" id="{abs_id}" hidden>{paragraphs}</div>'
     theses_rows.append(
-        f'          <tr><td>{html.escape(row["year"])}</td><td>{html.escape(row["author"], quote=False)}</td><td>{title}</td></tr>'
+        f'          <tr><td>{html.escape(row["year"])}</td><td>{html.escape(row["author"], quote=False)}</td>'
+        f'<td>{title}{abstract_btn}{abstract_html}</td></tr>'
     )
 theses_html = '''      <div class="table-scroll">
       <table class="data theses stack-sm">
