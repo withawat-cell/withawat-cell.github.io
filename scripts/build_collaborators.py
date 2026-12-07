@@ -29,6 +29,10 @@ HUB = P(c.lab_lon, c.lab_lat)
 LAB = c.lab_index                                        # collaborators in the lab's own city are shown on the lab's own marker
 
 
+# A character that pops up beside a city's dot while it is hovered: city -> (image in assets/img/collab/, name).
+MASCOTS = {"Osaka": ("dr-wani.webp", "Dr. Wani")}
+
+
 def rings(flat_rings):
     return [[(r[i], r[i + 1]) for i in range(0, len(r), 2)] for r in flat_rings]
 
@@ -123,6 +127,12 @@ def tooltip_data():
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
+def mascot_imgs():
+    return "".join(
+        f'<img class="collab-mascot" data-city="{html.escape(city)}" src="/assets/img/collab/{file}" alt="" aria-hidden="true" width="110" height="111" hidden>'
+        for city, (file, _name) in MASCOTS.items())
+
+
 def map_region():
     panels = "\n          ".join(panel_svg(n, p) for n, p in OUTLINES["panels"].items())
     return f'''  <section class="block collab-map">
@@ -133,6 +143,7 @@ def map_region():
           <p class="small map-note">Dot size shows the number of joint papers. The ring marks the laboratory in {html.escape(c.lab_city)}.</p>
         </div>
         <div id="collab-tip" role="tooltip" hidden></div>
+        {mascot_imgs()}
         <aside class="map-side">
           {panels}
         </aside>

@@ -34,10 +34,31 @@
     tip.style.left = x + "px";
     tip.style.top = y + "px";
     wrap.querySelectorAll('[data-i="' + i + '"]').forEach(function (n) { n.classList.add("on"); });
+    showMascot(el, p.city);
+  }
+
+  // A character (e.g. Dr. Wani at Osaka) pops up above the dot, or beside it when there is no room above.
+  function showMascot(el, city) {
+    wrap.querySelectorAll(".collab-mascot").forEach(function (img) {
+      if (img.getAttribute("data-city") !== city) return;
+      img.hidden = false;
+      img.classList.remove("pop");
+      var r = el.getBoundingClientRect(), m = wrap.getBoundingClientRect();
+      var w = img.offsetWidth, h = img.offsetHeight;
+      var x = r.left - m.left + r.width / 2 - w / 2;
+      var y = r.top - m.top - h - 4;
+      if (y < 0) { y = Math.max(0, r.top - m.top + r.height / 2 - h / 2); x = r.left - m.left - w - 6; }
+      x = Math.min(Math.max(0, x), m.width - w);
+      img.style.left = x + "px";
+      img.style.top = y + "px";
+      void img.offsetWidth;                                // restart the animation on each hover
+      img.classList.add("pop");
+    });
   }
 
   function hide() {
     tip.hidden = true;
+    wrap.querySelectorAll(".collab-mascot").forEach(function (img) { img.hidden = true; img.classList.remove("pop"); });
     wrap.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); });
   }
 
