@@ -109,11 +109,25 @@ def panel_svg(name, panel):
             f'<path class="land" d="{mapgeom.rings_to_path(rings(panel["rings"]), 2)}"/>{body}</svg></figure>')
 
 
+# institution -> index of the map place it sits on, so hovering its name in the list lights up that dot
+PLACE_OF = {}
+for _i, _p in enumerate(c.places):
+    for _name, _k in _p["insts"]:
+        PLACE_OF.setdefault(_name, _i)
+
+
+def inst_span(name):
+    i = PLACE_OF.get(name)
+    if i is None:
+        return html.escape(name)
+    return f'<span class="inst" data-place="{i}" tabindex="0">{html.escape(name)}</span>'
+
+
 def country_list():
     items = []
     for cc in c.country_order:
         n = c.country_papers[cc]
-        names = ", ".join(html.escape(x) for x in sorted(c.countries[cc]["insts"]))
+        names = ", ".join(inst_span(x) for x in sorted(c.countries[cc]["insts"]))
         code = cc.lower()
         items.append(
             f'<li><span class="c-name"><img src="/assets/img/flags/{code}.png" srcset="/assets/img/flags/{code}@2x.png 2x" '

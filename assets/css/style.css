@@ -1184,3 +1184,10 @@ a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); c
 @keyframes mascot-pop { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .collab-mascot.pop { animation: none; } }
 @media (max-width: 640px) { .collab-mascot { width: 84px; } }
+
+/* a lit dot (hovered, or its institution hovered in the list) grows a little */
+.collab-map .map .dot, .collab-map .map .hub { transform-box: fill-box; transform-origin: center; transition: transform 0.15s ease-out; }
+.collab-map .map .dot.on, .collab-map .map .hub.on { transform: scale(1.5); }
+.country-list .inst { cursor: default; border-bottom: 1px dotted transparent; outline: none; }
+.country-list .inst:hover, .country-list .inst:focus { color: var(--text); border-bottom-color: var(--text-faint); }
+@media (prefers-reduced-motion: reduce) { .collab-map .map .dot, .collab-map .map .hub { transition: none; } }

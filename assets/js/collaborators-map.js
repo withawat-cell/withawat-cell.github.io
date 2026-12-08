@@ -75,6 +75,20 @@
   sizeLabels();
   window.addEventListener("resize", sizeLabels);
 
+  // Hovering (or focusing) an institution's name in the list lights up its dot and shows the same pop-up.
+  document.querySelectorAll(".country-list .inst").forEach(function (name) {
+    var i = +name.getAttribute("data-place");
+    function on() {
+      // the enlarged panel is nearer the list than the world map, so point the pop-up at its dot when there is one
+      var dot = wrap.querySelector('.map-side [data-i="' + i + '"]') || wrap.querySelector('.map-main [data-i="' + i + '"]');
+      if (dot) show(dot, i);
+    }
+    name.addEventListener("mouseenter", on);
+    name.addEventListener("focus", on);
+    name.addEventListener("mouseleave", hide);
+    name.addEventListener("blur", hide);
+  });
+
   wrap.querySelectorAll(".dot, .hub[data-i]").forEach(function (node) {
     var i = +node.getAttribute("data-i");
     node.addEventListener("mouseenter", function () { show(node, i); });
