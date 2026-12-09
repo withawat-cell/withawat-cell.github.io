@@ -58,7 +58,7 @@ After editing, run: python scripts/build_all.py
 
 | Institution | City | Country | Papers | Latitude | Longitude | Note |
 |---|---|---|---|---|---|---|
-| University of Otago | Dunedin | NZ | 1 | -45.8788 | 170.5028 | Tam et al., APL Photonics (no DOI yet) |
+| University of Otago | Dunedin | NZ | 1 | -45.8788 | 170.5028 | Tam et al., APL Photonics |
 
 ## Zoom labels
 

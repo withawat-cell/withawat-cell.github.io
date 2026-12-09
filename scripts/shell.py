@@ -40,7 +40,7 @@ NAV = [
     ("Contact", "/contact.html"),
 ]
 
-FOOTER_COPYRIGHT = "Terahertz Engineering Laboratory, Adelaide University"
+FOOTER_COPYRIGHT = 'Terahertz Engineering Laboratory, <a href="https://www.adelaide.edu.au/">Adelaide University</a>'
 FOOTER_LINKS = [
     ("Contact", "/contact.html"),
     ("LinkedIn", "https://www.linkedin.com/company/thz-el"),
