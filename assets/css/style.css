@@ -1191,3 +1191,8 @@ a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); c
 .country-list .inst { cursor: default; border-bottom: 1px dotted transparent; outline: none; }
 .country-list .inst:hover, .country-list .inst:focus { color: var(--text); border-bottom-color: var(--text-faint); }
 @media (prefers-reduced-motion: reduce) { .collab-map .map .dot, .collab-map .map .hub { transition: none; } }
+
+/* the year menu picks several years: each row has a tick box, and the list stays open while you pick */
+.year-menu-list li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; vertical-align: -1px; border: 1px solid var(--text-faint); border-radius: 2px; }
+.year-menu-list li[aria-selected="true"]::before { background: var(--accent); border-color: var(--accent); }
+.year-menu-list li[aria-selected="true"] { box-shadow: none; }

@@ -10,6 +10,8 @@
   var topicButtons = document.querySelectorAll(".topic-filter-btn");
   var resetBtn = document.getElementById("journal-reset");
   var activeTopics = [];
+  var selectedYears = [];          // years picked in the Year menu (several allowed); none picked = all years
+  var refreshYearMenu = null;      // set by the year menu below
 
   // lower-case, accent-free text of every entry (citation and abstract), for the search box
   function plain(text) {
@@ -50,12 +52,12 @@
   }
 
   function applyFilters() {
-    var year = yearFilter.value;
     var terms = searchBox ? searchTerms(searchBox.value) : [];
-    yearFilter.classList.toggle("active", year !== "all");
+    yearFilter.classList.toggle("active", selectedYears.length > 0);
+    if (refreshYearMenu) refreshYearMenu();
     var shown = 0;
     yearBlocks.forEach(function (block) {
-      var yearMatches = year === "all" || block.getAttribute("data-year") === year;
+      var yearMatches = selectedYears.length === 0 || selectedYears.indexOf(block.getAttribute("data-year")) !== -1;
       var visibleEntries = 0;
       block.querySelectorAll(".pub-entry").forEach(function (entry) {
         var entryTopics = (entry.getAttribute("data-topics") || "").split(",");
@@ -71,7 +73,7 @@
       block.hidden = visibleEntries === 0;
       shown += visibleEntries;
     });
-    var filtered = terms.length || activeTopics.length || year !== "all";
+    var filtered = terms.length || activeTopics.length || selectedYears.length;
     if (status) status.textContent = filtered ? shown + " of " + entries.length + " articles" : "";
     if (resetBtn) resetBtn.hidden = !filtered;
     if (noResults) noResults.hidden = shown !== 0;
@@ -84,7 +86,7 @@
   function syncUrl() {
     var params = new URLSearchParams();
     if (activeTopics.length) params.set("topic", activeTopics.join(","));
-    if (yearFilter.value !== "all") params.set("year", yearFilter.value);
+    if (selectedYears.length) params.set("year", selectedYears.join(","));
     if (searchBox && searchBox.value.trim()) params.set("q", searchBox.value.trim());
     var query = params.toString().replace(/%2C/g, ",");
     var url = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
@@ -101,20 +103,25 @@
         activeTopics.push(topic);
       }
     });
-    var year = params.get("year");
-    if (year && Array.prototype.some.call(yearFilter.options, function (o) { return o.value === year; })) {
-      yearFilter.value = year;
-    }
+    var years = (params.get("year") || "").split(",");
+    // keep the years the page has, in the order of the menu (newest first)
+    selectedYears = Array.prototype.map.call(yearFilter.options, function (o) { return o.value; })
+      .filter(function (v) { return v !== "all" && years.indexOf(v) !== -1; });
     if (searchBox && params.get("q")) searchBox.value = params.get("q");
   }
 
-  yearFilter.addEventListener("change", applyFilters);
+  // the plain <select> (hidden once the menu below is built) still works on its own
+  yearFilter.addEventListener("change", function () {
+    selectedYears = yearFilter.value === "all" ? [] : [yearFilter.value];
+    applyFilters();
+  });
   function resetAll() {
     if (searchBox) searchBox.value = "";
     activeTopics = [];
     topicButtons.forEach(function (btn) { btn.setAttribute("aria-pressed", "false"); });
+    selectedYears = [];
     yearFilter.value = "all";
-    yearFilter.dispatchEvent(new Event("change"));   // applies the filters and refreshes the year menu
+    applyFilters();                                   // also refreshes the year menu
   }
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
@@ -129,7 +136,7 @@
   var chipInvited = document.querySelector('.stat[data-chip="invited"]');
   function invitedOn() {
     return !!searchBox && searchBox.value.trim().toLowerCase() === "invited" &&
-      activeTopics.length === 0 && yearFilter.value === "all";
+      activeTopics.length === 0 && selectedYears.length === 0;
   }
   function plainClick(e) { return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey; }
   if (chipAll) {
@@ -146,7 +153,7 @@
       if (invitedOn()) { resetAll(); return; }
       resetAll();
       searchBox.value = "invited";
-      yearFilter.dispatchEvent(new Event("change"));
+      applyFilters();
     });
   }
   if (searchBox) searchBox.addEventListener("input", applyFilters);
@@ -165,7 +172,7 @@
   });
 
   restoreFromUrl();
-  if (activeTopics.length || yearFilter.value !== "all" || (searchBox && searchBox.value)) applyFilters();
+  if (activeTopics.length || selectedYears.length || (searchBox && searchBox.value)) applyFilters();
 
   // The browser draws the open year list itself, so the site cannot style it. Replace it with a
   // menu built like the navigation submenus. The native <select> stays in the page as the single
@@ -184,6 +191,7 @@
     list.className = "year-menu-list";
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-label", "Year");
+    list.setAttribute("aria-multiselectable", "true");
     list.hidden = true;
     var items = options.map(function (opt) {
       var li = document.createElement("li");
@@ -199,14 +207,25 @@
     yearFilter.parentNode.insertBefore(wrap, yearFilter);
     yearFilter.hidden = true;
 
-    function selectedIndex() { return Math.max(0, yearFilter.selectedIndex); }
-    function refresh() {
-      var i = selectedIndex();
-      btn.textContent = options[i].text;
-      btn.setAttribute("aria-label", "Year: " + options[i].text);
-      btn.classList.toggle("active", yearFilter.classList.contains("active"));
-      items.forEach(function (li, n) { li.setAttribute("aria-selected", n === i ? "true" : "false"); });
+    function firstSelected() {
+      for (var n = 1; n < items.length; n++) if (selectedYears.indexOf(options[n].value) !== -1) return n;
+      return 0;
     }
+    function label() {
+      if (selectedYears.length === 0) return "All years";
+      if (selectedYears.length <= 2) return selectedYears.join(", ");
+      return selectedYears.length + " years";
+    }
+    function refresh() {
+      btn.textContent = label();
+      btn.setAttribute("aria-label", "Year: " + label());
+      btn.classList.toggle("active", selectedYears.length > 0);
+      items.forEach(function (li, n) {
+        var on = n === 0 ? selectedYears.length === 0 : selectedYears.indexOf(options[n].value) !== -1;
+        li.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    refreshYearMenu = refresh;
     function isOpen() { return !list.hidden; }
     function open(focusIndex) {
       list.hidden = false;
@@ -224,17 +243,23 @@
       btn.setAttribute("aria-expanded", "false");
       if (returnFocus) btn.focus();
     }
+    // each click turns a year on or off and the menu stays open; "All years" clears the choice
     function choose(i) {
-      var changed = yearFilter.selectedIndex !== i;
-      yearFilter.selectedIndex = i;
-      if (changed) yearFilter.dispatchEvent(new Event("change"));
-      refresh();
-      close(true);
+      if (i === 0) {
+        selectedYears = [];
+      } else {
+        var year = options[i].value, at = selectedYears.indexOf(year);
+        if (at === -1) selectedYears.push(year); else selectedYears.splice(at, 1);
+        selectedYears = options.map(function (o) { return o.value; })
+          .filter(function (v) { return selectedYears.indexOf(v) !== -1; });   // newest first
+      }
+      yearFilter.value = selectedYears.length === 1 ? selectedYears[0] : "all";
+      applyFilters();
     }
 
-    btn.addEventListener("click", function () { if (isOpen()) close(false); else open(selectedIndex()); });
+    btn.addEventListener("click", function () { if (isOpen()) close(false); else open(firstSelected()); });
     btn.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(selectedIndex()); }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(firstSelected()); }
     });
     var typed = "", typedAt = 0;
     list.addEventListener("keydown", function (e) {
@@ -265,7 +290,6 @@
     wrap.addEventListener("focusout", function (e) {
       if (isOpen() && e.relatedTarget && !wrap.contains(e.relatedTarget)) close(false);
     });
-    yearFilter.addEventListener("change", refresh);
     refresh();
   })();
 })();
