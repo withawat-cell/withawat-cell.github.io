@@ -40,11 +40,11 @@ for year, rows in year_blocks:
     photos = []
     for name, yrs, area, awards, notes in rows:
         total += 1
-        # "First author" items are journal-paper mentions (styled the same
+        # "First author" / "Co-first author" items are journal-paper mentions (styled the same
         # as awards), not actual IEEE awards, so they're excluded here even
         # though the journal's own name happens to contain "IEEE"
         for item in split_items(awards):
-            if "IEEE" in item and "First author" not in item:
+            if "IEEE" in item and "author of a journal paper" not in item:
                 ieee_award_count += 1
         # one Ingenuity prize is often shared by a team, so count each distinct
         # prize (the year is part of the award text) once, not once per winner
