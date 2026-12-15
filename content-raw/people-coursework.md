@@ -7,9 +7,9 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 |---|---|---|---|---|
 | Menh Le | 2026 | Components |  |  |
 | Scott Gillespie | 2026 | Components |  |  |
-| Edward Spanner | 2026 | Radar | 2026 Defence and Security Institute Ingenuity Prize |  |
-| Peter Jackson | 2026 | Radar | 2026 Defence and Security Institute Ingenuity Prize |  |
-| Ashleigh Preiss | 2026 | Radar | 2026 IEEE Microwave Theory and Technology Society Undergraduate/Pre-graduate Scholarship; 2026 Defence and Security Institute Ingenuity Prize |  |
+| Edward Spanner | 2026 | Radar | 2026 Defence and Security Institute Ingenuity Prize (team) |  |
+| Peter Jackson | 2026 | Radar | 2026 Defence and Security Institute Ingenuity Prize (team) |  |
+| Ashleigh Preiss | 2026 | Radar | 2026 IEEE Microwave Theory and Technology Society Undergraduate/Pre-graduate Scholarship; 2026 Defence and Security Institute Ingenuity Prize (team) |  |
 | Dimmy Martincic | 2026 | Electronics |  |  |
 | Chongkai Huang | 2026– | Biomedical |  |  |
 | Yilin Zhao | 2026 | Imaging |  |  |
@@ -18,10 +18,10 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 ## 2025
 | Name | Year(s) | Area | Awards | Notes |
 |---|---|---|---|---|
-| Oliver Moors | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering |  |
-| Joshua Vidale | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering |  |
-| Jonathan Miteff | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering |  |
-| Jacob Maegraith | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering |  |
+| Oliver Moors | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering (team) |  |
+| Joshua Vidale | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering (team) |  |
+| Jonathan Miteff | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering (team) |  |
+| Jacob Maegraith | 2025 | Imaging | 2025 Ingenuity First Prize in Electrical and Electronic Engineering (team) |  |
 | Sam Heathershaw | 2025 | Imaging |  |  |
 | Penglin Xiong | 2025 | Devices |  |  |
 | Zhijian Zhang | 2025 | Devices |  |  |
@@ -30,7 +30,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Ryan Rutherford | 2025 | Imaging |  |  |
 | Vy Huynh | 2025 | Sensing |  |  |
 | Mariam Abd-Alghany | 2025 | Sensing |  |  |
-| Ingrid Sansanee Asenstorfer | 2025–2026 | NDE, radar | [2025 IEEE Antennas and Propagation Society Eugene F. Knott Memorial Pre-Doctoral Research Grant](https://ieeeaps.org/awards/ap-s-student-awards/ap-s-doctoral-and-pre-doctoral-research-grant-recipients); 2026 Defence and Security Institute Ingenuity Prize |  |
+| Ingrid Sansanee Asenstorfer | 2025–2026 | NDE, radar | [2025 IEEE Antennas and Propagation Society Eugene F. Knott Memorial Pre-Doctoral Research Grant](https://ieeeaps.org/awards/ap-s-student-awards/ap-s-doctoral-and-pre-doctoral-research-grant-recipients); 2026 Defence and Security Institute Ingenuity Prize (team) |  |
 | Charles Newbold | 2025 | Optimisation |  |  |
 
 ## 2024
@@ -56,8 +56,8 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 ## 2023
 | Name | Year(s) | Area | Awards | Notes |
 |---|---|---|---|---|
-| Elijah Schutz | 2023 | 3-Axis Scanning system | [2023 IEEE Antennas and Propagation Society (APS) Undergraduate Summer Research Scholarship](https://www.ieeeaps.org/awards/usrs-finalists#:~:text=20,of%20Terahertz%20Antennas); 2023 Ingenuity Electrical and Electronic Engineering Project Winner 1st Prize |  |
-| Fraser Macphee | 2023 | 3-Axis Scanning system | 2023 Ingenuity Electrical and Electronic Engineering Project Winner 1st Prize |  |
+| Elijah Schutz | 2023 | 3-Axis Scanning system | [2023 IEEE Antennas and Propagation Society (APS) Undergraduate Summer Research Scholarship](https://www.ieeeaps.org/awards/usrs-finalists#:~:text=20,of%20Terahertz%20Antennas); 2023 Ingenuity Electrical and Electronic Engineering Project Winner 1st Prize (team) |  |
+| Fraser Macphee | 2023 | 3-Axis Scanning system | 2023 Ingenuity Electrical and Electronic Engineering Project Winner 1st Prize (team) |  |
 | Wei Huang | 2023 | Detectors |  |  |
 | Junnan Huang | 2023 | Components |  |  |
 | Abrar Zarif | 2023 | Components |  |  |
@@ -113,12 +113,12 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Yingzhe Guo | 2019–2020 | 3D printing |  |  |
 | Fan Zhang | 2019–2020 | 3D printing |  |  |
 | Stephen Li | 2019 | Flat optics |  | PhD alumnus, see [Alumni](/people/alumni.html) |
-| Jie Liang | 2019–2020 | Antennas | Summer Research Scholarship; 2020 Ingenuity Best Sensing and Security Exhibit; 2021 First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2021.3094310)) |  |
+| Jie Liang | 2019–2020 | Antennas | Summer Research Scholarship; 2020 Ingenuity Best Sensing and Security Exhibit (team); 2021 First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2021.3094310)) |  |
 
 ## 2018
 | Name | Year(s) | Area | Awards | Notes |
 |---|---|---|---|---|
-| Harrison Lees | 2018–2020 | Spectroscopy, waveguides | Summer Research Scholarships; 2020 Ingenuity Best Sensing and Security Exhibit; 2020 DSTG Surveillance Systems Undergraduate Prize; 2021 First author of a journal paper in *Optics Letters* ([DOI](https://doi.org/10.1364/OL.436039)) | PhD graduate, see [Alumni](/people/alumni.html) |
+| Harrison Lees | 2018–2020 | Spectroscopy, waveguides | Summer Research Scholarships; 2020 Ingenuity Best Sensing and Security Exhibit (team); 2020 DSTG Surveillance Systems Undergraduate Prize; 2021 First author of a journal paper in *Optics Letters* ([DOI](https://doi.org/10.1364/OL.436039)) | PhD graduate, see [Alumni](/people/alumni.html) |
 | Jorge Lopez Fernandez | 2018–2019 | Imaging, radar | Summer Research Scholarship; 2019 DSTG Surveillance Systems Undergraduate Prize |  |
 | Phillip Panek | 2018–2019 | Imaging |  |  |
 
