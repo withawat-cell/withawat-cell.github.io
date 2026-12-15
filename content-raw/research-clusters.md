@@ -46,13 +46,13 @@ After editing, run: python scripts/build_all.py
 ### Non-destructive evaluation
 - Image: nde.webp
 - Alt: Non-destructive evaluation imaging setup
-- Text: Terahertz waves penetrate dry, non-metallic materials, such as plastics, paper, cloth, and building materials, with millimetre spatial and depth resolution. We apply terahertz imaging techniques for quality control, security screening, gesture recognition, and medical diagnosis, across sectors including agriculture, wine, healthcare, and defence.
+- Text: Terahertz waves penetrate dry, non-metallic materials, such as plastics, paper, cloth, and building materials, with millimetre spatial and depth resolution. We apply terahertz imaging techniques for quality control, security screening, gesture recognition, and medical diagnosis, across sectors including agriculture, wine, healthcare, and defence. Our systems include confocal imaging with chromatic metasurfaces for 3D see-through inspection, dark-field imaging of low-contrast features, and Risley-prism beam steering that replaces raster scanning.
 - Tags: terahertz imaging; dark-field imaging; confocal imaging; coherence tomography; composites; agriculture; semiconductor inspection; security screening
 
 ### Spectroscopy
 - Image: spectroscopy.webp
 - Alt: Terahertz spectroscopy setup
-- Text: The terahertz band hosts rotational, vibrational, lattice, and plasma resonances distinctive of different materials. We combine spectroscopic techniques with precision metrology for high-fidelity material characterisation, sensing, and diagnostics.
+- Text: The terahertz band hosts rotational, vibrational, lattice, and plasma resonances distinctive of different materials. We combine terahertz time-domain spectroscopy with vector network analysis to extract permittivity, loss tangent, and refractive index from 0.1 to 3.5 THz, supplying reference data for component design. The same measurements quantify water status in plant leaves and the composition of liquids in sealed containers, for high-fidelity material characterisation, sensing, and diagnostics.
 - Tags: time-domain spectroscopy; material characterisation; permittivity and loss tangent; refractive index; metrology
 
 ### Astronomy and atmospheric sensing
