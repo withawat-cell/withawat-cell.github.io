@@ -1196,3 +1196,7 @@ a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); c
 .year-menu-list li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 9px; vertical-align: -1px; border: 1px solid var(--text-faint); border-radius: 2px; }
 .year-menu-list li[aria-selected="true"]::before { background: var(--accent); border-color: var(--accent); }
 .year-menu-list li[aria-selected="true"] { box-shadow: none; }
+
+/* inline links inside research cards */
+.card p a { text-decoration: underline; text-underline-offset: 2px; }
+.card p a:hover { color: var(--accent, #fff); }

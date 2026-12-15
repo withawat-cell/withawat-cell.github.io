@@ -16,12 +16,26 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
+LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def rich(s):
+    """Escape text, turning [label](https://url) into an external link."""
+    out, pos = [], 0
+    for m in LINK_RE.finditer(s):
+        out.append(esc(s[pos:m.start()]))
+        out.append(f'<a href="{html.escape(m.group(2), quote=True)}" rel="noopener">{esc(m.group(1))}</a>')
+        pos = m.end()
+    out.append(esc(s[pos:]))
+    return "".join(out)
+
+
 def cluster_card(c):
     rows = [
         '          <div class="card">',
         f'            <img src="/assets/img/research/{html.escape(c["image"], quote=True)}" alt="{html.escape(c["alt"], quote=True)}" loading="lazy">',
         f'            <h3>{esc(c["title"])}</h3>',
-        f'            <p>{esc(c["text"])}</p>',
+        f'            <p>{rich(c["text"])}</p>',
     ]
     tags = [t.strip() for t in c.get("tags", "").split(";") if t.strip()]
     if tags:

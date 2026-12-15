@@ -3,7 +3,7 @@
 <!--
 Research clusters on the Research page. "## Heading" is a cluster; "### Title" is a card in it.
   Image   file inside assets/img/research/        Alt   description of the picture
-  Text    one paragraph on one line               Tags  optional, separated by ;
+  Text    one paragraph on one line, [label](https://url) makes a link               Tags  optional, separated by ;
 After editing, run: python scripts/build_all.py
 -->
 
@@ -19,7 +19,7 @@ After editing, run: python scripts/build_all.py
 - Image: antennas.webp
 - Alt: Broadband terahertz antenna and lens hardware
 - Text: We design beamforming devices to meet demanding requirements in bandwidth, efficiency, directivity, compactness, and fabrication complexity. A key consideration is broadband operation, capitalising on the wide bandwidth available at terahertz frequencies, while mitigating the increasing ohmic losses that limit radiation efficiency. Our research focuses on unconventional antenna and lens designs that enable practical terahertz wireless and imaging applications.
-- Tags: all-dielectric antennas; leaky-wave antennas; broadband; high gain; effective medium; GRIN optics; 3D printing; beam steering; free-form optics
+- Tags: all-dielectric antennas; leaky-wave antennas; leaky-wave radar; broadband; high gain; effective medium; GRIN optics; 3D printing; beam steering; free-form optics
 
 ### Substrateless integrated platform for terahertz frontends
 - Image: substrateless.webp
@@ -29,10 +29,11 @@ After editing, run: python scripts/build_all.py
 
 ## Terahertz systems
 
-### Quadrature homodyne detection
+### Quadrature homodyne radar
 - Image: homodyne.webp
-- Alt: Quadrature homodyne detection system
-- Text: Our terahertz sensing architectures provide robustness, high-sensitivity, and real-time response. Quadrature homodyne detection is central to this approach, suppressing phase noise while recovering both amplitude and phase responses of the target. This capability enables sensitive terahertz measurements ranging from nanoscale vibration to non-contact probing of active semiconductor devices.
+- Alt: Quadrature homodyne radar system
+- Text: Our terahertz sensing architectures provide robustness, high-sensitivity, and real-time response. Quadrature homodyne detection is central to this approach, suppressing phase noise while recovering both amplitude and phase responses of the target. The same coherent radar architecture supports micro-Doppler vibrometry down to the nanometre scale, reflectometry of active semiconductor devices, and stepped-frequency ranging of layered materials and liquids inside containers.
+- Tags: quadrature homodyne; micro-Doppler; vibrometry; reflectometry; SFCW; phase noise suppression
 
 ## Terahertz applications
 
@@ -40,18 +41,22 @@ After editing, run: python scripts/build_all.py
 - Image: 6g.webp
 - Alt: 6G communications research
 - Text: Terahertz spectrum eases congestion at lower microwave and millimetre-wave bands, in theory supporting Tbit/s links over several kilometres. Line-of-sight terahertz propagation aligns well with the fixed, high-capacity links needed for dense urban base stations, last-mile connections, and data centres. We work on both the communications DSP and the hardware to push these links further.
+- Tags: IEEE 802.15.3d; 6G; photonics-based transceivers; resonant tunnelling diode; modulation recognition; nonlinearity compensation; direction-of-arrival estimation; waveform design; timing jitter
 
 ### Non-destructive evaluation
 - Image: nde.webp
 - Alt: Non-destructive evaluation imaging setup
 - Text: Terahertz waves penetrate dry, non-metallic materials, such as plastics, paper, cloth, and building materials, with millimetre spatial and depth resolution. We apply terahertz imaging techniques for quality control, security screening, gesture recognition, and medical diagnosis, across sectors including agriculture, wine, healthcare, and defence.
+- Tags: terahertz imaging; dark-field imaging; confocal imaging; coherence tomography; composites; agriculture; semiconductor inspection; security screening
 
 ### Spectroscopy
 - Image: spectroscopy.webp
 - Alt: Terahertz spectroscopy setup
 - Text: The terahertz band hosts rotational, vibrational, lattice, and plasma resonances distinctive of different materials. We combine spectroscopic techniques with precision metrology for high-fidelity material characterisation, sensing, and diagnostics.
+- Tags: time-domain spectroscopy; material characterisation; permittivity and loss tangent; refractive index; metrology
 
 ### Astronomy and atmospheric sensing
 - Image: astronomy.webp
 - Alt: Illustrative map of the Antarctic ozone hole: low total ozone over the South Pole
-- Text: Water vapour, ozone, carbon monoxide, and complex organics show their strongest rotational transitions in the terahertz band, tracing chemical abundance, temperature, and dynamics in planetary atmospheres and star-forming regions alike. We develop the low-loss beam-control structures and high-responsivity detectors that make this progress possible.
+- Text: Water vapour, ozone, carbon monoxide, and complex organics show their strongest rotational transitions in the terahertz band, tracing chemical abundance, temperature, and dynamics in planetary atmospheres and star-forming regions alike. We develop the low-loss beam-control structures and high-responsivity detectors that make this progress possible. This includes our role in [Tūwhiri](https://tuwhiri.ac.nz/), a New Zealand programme led by the University of Otago that is developing a compact photonic radiometer for space-based monitoring of ozone and related gases.
+- Tags: atmospheric sensing; limb sounding; ozone; stratospheric water vapour; photonic radiometer; electro-optic up-conversion; whispering gallery mode resonators; CubeSat

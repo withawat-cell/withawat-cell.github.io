@@ -31,7 +31,7 @@ One table per year, newest year first: keep each `## YEAR` heading, a blank line
 | Citation | Recognition | Status |
 |---|---|---|
 | S. Quader, X. Lv, X. You, R. T. Ako, M. Bhaskaran, S. Sriram, C. Fumeaux, and W. Withayachumnankul, "Mechanically reconfigurable terahertz quasi-optical components for spectral filtering and polarization control," *IEEE Microwaves, Antennas and Propagation Conference (MAPCON)*, Hyderabad, 2024. | Invited |  |
-| W. Gao, W. Withayachumnankul, T. Nagatsuma, and M. Fujita, "Photonics-inspired terahertz components and systems advancing 6g communications," *International Symposium on Ultrafast Phenomena and Terahertz Waves (ISUPTW)*, Guangzhou, 2024. | Invited |  |
+| W. Gao, W. Withayachumnankul, T. Nagatsuma, and M. Fujita, "Photonics-inspired terahertz components and systems advancing 6G communications," *International Symposium on Ultrafast Phenomena and Terahertz Waves (ISUPTW)*, Guangzhou, 2024. | Invited |  |
 | M. Sun, N. Nguyen-Trong, and W. Withayachumnankul, "All-dielectric terahertz 1D leaky-wave antenna based on vertically asymmetric grating," *29th International Symposium on Antennas and Propagation (ISAP)*, Incheon, 2024. | Invited |  |
 | B. Chung, D. Headland, M. Ibrahim, and W. Withayachumnankul, "3D-printed quasi-optics for sub-terahertz range," *49th International Conference on Infrared, Millimeter and Terahertz Waves (IRMMW-THz)*, Perth, 2024. | Keynote |  |
 | N. H. Ngo, W. Gao, M. (Stephen) Li, W. Withayachumnankul, and M. Fujita, "Terahertz slot waveguide for taperless interfacing," *49th International Conference on Infrared, Millimeter and Terahertz Waves (IRMMW-THz)*, Perth, 2024. | Keynote |  |
