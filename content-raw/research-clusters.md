@@ -47,7 +47,7 @@ After editing, run: python scripts/build_all.py
 - Image: nde.webp
 - Alt: Non-destructive evaluation imaging setup
 - Text: Terahertz waves penetrate dry, non-metallic materials, such as plastics, paper, cloth, and building materials, with millimetre spatial and depth resolution. We apply terahertz imaging techniques for quality control, security screening, gesture recognition, and medical diagnosis, across sectors including agriculture, wine, healthcare, and defence. Our systems include confocal imaging with chromatic metasurfaces for 3D see-through inspection, dark-field imaging of low-contrast features, and Risley-prism beam steering that replaces raster scanning.
-- Tags: terahertz imaging; dark-field imaging; confocal imaging; coherence tomography; composites; agriculture; semiconductor inspection; security screening
+- Tags: terahertz imaging; dark-field imaging; confocal imaging; coherence tomography; composites; agriculture; semiconductor inspection; security screening; synthetic aperture radar
 
 ### Spectroscopy
 - Image: spectroscopy.webp
