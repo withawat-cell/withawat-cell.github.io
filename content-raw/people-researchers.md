@@ -30,7 +30,7 @@ Grid: wide
 - Photo: headland.webp
 - Profile: https://researchers.adelaide.edu.au/profile/daniel.headland
 - Role: Lecturer (Level B)
-- Awards: ARC DECRA Fellow; 2025 IEEE Antennas and Propagation Society Young Professional Ambassador
+- Awards: ARC DECRA Fellow; 2025 IEEE Antennas and Propagation Society Young Professional Ambassador; 2026 YPS-IWFA Best Young Professional Paper Award
 - Email: daniel.headland@adelaide.edu.au
 - Scholar: https://scholar.google.com/citations?user=72iwY2IAAAAJ&hl=en
 - Papers: D. Headland
