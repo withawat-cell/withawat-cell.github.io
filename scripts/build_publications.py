@@ -480,7 +480,7 @@ out = page(
     "conference-presentations", "Conference Presentations",
     "Invited talks, keynotes, and conference presentations by the Terahertz Engineering Laboratory, Adelaide University, on terahertz devices, systems, and applications.",
     "Publications", "Selected conference presentations",
-    "Invited talks, keynotes, and presentations at international conferences and workshops.",
+    "Invited talks, keynotes, and presentations at international conferences and workshops organised by field-specific experts.",
     conference_html,
 )
 with open(os.path.join(pub_dir, "conference-presentations.html"), "w", encoding="utf-8", newline="\n") as f:
