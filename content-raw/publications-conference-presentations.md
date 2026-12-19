@@ -8,6 +8,7 @@ One table per year, newest year first: keep each `## YEAR` heading, a blank line
 
 | Citation | Recognition | Status |
 |---|---|---|
+| W. Withayachumnankul, "3D-printed antennas: Addressing unique challenges in the terahertz band," *Young Professionals Symposium - International Workshop for Future Antennas (YPS-IWFA)*, Auckland, 2026. | Keynote |  |
 | D. Headland, "Compact all-dielectric antennas based on dielectric slot couplers," *Young Professionals Symposium - International Workshop for Future Antennas (YPS-IWFA)*, Sydney, 2026. | Invited; Best Young Professional Paper Award |  |
 | N. Amnuayphol, H. Lees, B. Chung, M. Baumert, and W. Withayachumnankul, "Self-homodyne terahertz systems for vital sign detection," *BrainLink X-Lab Day: Advanced Terahertz Technologies for Biomedical and Pharmaceutical Applications*, Incheon, 2026. | [Keynote](https://www.asiae.co.kr/en/article/2026121509543806693) |  |
 | K. Iqbal, C. Y. Tam, T. Haggren, H. H. Tan, D. Headland, and W. Withayachumnankul, "Optically controlled InGaAs thin-film terahertz-wave modulator," *International Conference on Nanomaterials and Atomaterials Science and Applications (ICNASA)*, Melbourne, 2026. | [Invited](https://icnasac.com/) |  |
