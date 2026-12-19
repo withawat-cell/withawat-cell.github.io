@@ -41,7 +41,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Aaron Hamilton | 2024 | Imaging |  |  |
 | Taine Murray | 2024–2025 | Transformation optics |  |  |
 | Matthew Larsson | 2024–2025 | Antennas | 2026 Co-first author of a journal paper in *IEEE Transactions on Terahertz Science and Technology* ([DOI](https://doi.org/10.1109/TTHZ.2026.3708770)) |  |
-| Tin Chu Ng | 2024 | Antennas |  |  |
+| Tin Chu Ng | 2024 | Antennas | 2026 Co-author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2026.3681952)) |  |
 | Junwei Liang | 2024 | Antennas | 2024 IEEE Antennas and Propagation Society (APS) Undergraduate Summer Research Scholarship; 2026 First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2026.3681952)) |  |
 | Seung Hyun Lee | 2024 | Antennas |  |  |
 | Sebastian James Cox | 2024 | Imaging |  |  |
