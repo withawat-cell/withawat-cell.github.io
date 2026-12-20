@@ -14,6 +14,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Chongkai Huang | 2026– | Biomedical |  |  |
 | Yilin Zhao | 2026 | Imaging |  |  |
 | Xuehang Zhou | 2026 | Imaging | Summer Research Scholarship |  |
+| Mehedi Hasan | 2026 | Optics control | Summer Research Scholarship |  |
 
 ## 2025
 | Name | Year(s) | Area | Awards | Notes |
