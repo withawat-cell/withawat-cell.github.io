@@ -13,6 +13,10 @@ Format (one file per page; see the comment at the top of each file):
     - Role: Group Leader
     - Info: Any line of text, with [links](https://...)     (repeat for more lines)
     - Awards: IEEE Fellow; Optica Fellow                    (gold chips, separated by ;)
+    - Roles: Professor, X (2023-); Editor, Y (2021-)        (optional: current roles, separated by ;
+                                     shown in a "Roles & awards" pop-up opened from the card)
+    - Recognition: 2024 Some Medal; 2022 Another Award      (optional: further awards, separated by ;
+                                     shown in the same pop-up; not counted in the award stats)
     - Email: name@adelaide.edu.au   (optional)
     - Scholar: https://scholar.google.com/...               (optional)
     - Papers: L. Chen               (optional: the name as written in the journal citations; adds an
@@ -37,7 +41,7 @@ LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
 KEYS = {
     "photo": "photo", "profile": "profile", "role": "role", "info": "info",
-    "awards": "awards", "email": "email", "scholar": "scholar", "papers": "papers", "linkedin": "linkedin",
+    "awards": "awards", "roles": "roles", "recognition": "recognition", "email": "email", "scholar": "scholar", "papers": "papers", "linkedin": "linkedin",
 }
 
 ICON_ATTRS = 'viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
@@ -128,13 +132,18 @@ def read_people(filename):
 
 
 def card_html(p):
+    # optional "Roles & awards" pop-up: a text button after the role line, and the dialog itself
+    dlg = "pd-" + re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-")
+    more_button = (f' <span class="note-sep">&middot;</span> <button type="button" class="person-more-btn" '
+                   f'data-person-dialog="{dlg}" aria-haspopup="dialog">Roles &amp; awards</button>'
+                   if p.get("roles") or p.get("recognition") else "")
     name = html.escape(p["name"], quote=False)
     name_html = f'<a href="{html.escape(p["profile"], quote=True)}">{name}</a>' if p.get("profile") else name
     rows = [
         '        <div class="person">',
         f'          <img class="person-photo" src="/assets/img/people/{html.escape(p["photo"], quote=True)}" alt="{html.escape(p["name"], quote=True)}" loading="lazy">',
         f'          <p class="person-name">{name_html}</p>',
-        f'          <p class="person-role">{inline_html(p["role"])}</p>',
+        f'          <p class="person-role">{inline_html(p["role"])}{more_button}</p>',
     ]
     for kind, value in p["lines"]:
         if kind == "info":
@@ -164,6 +173,34 @@ def card_html(p):
             links.append(f'<a href="{html.escape(href, quote=True)}" aria-label="{tip}" data-tip="{tip}">{svg}</a>')
     if links:
         rows.append('          <div class="person-links">' + "".join(links) + "</div>")
+    more = []
+    for key, heading in (("roles", "Current roles"), ("recognition", "Awards (selected)")):
+        items = [i.strip() for i in p.get(key, "").split(";") if i.strip()]
+        if not items:
+            continue
+        more.append(f'            <h4>{heading}</h4>')
+        lis = []
+        for item in items:
+            if item.startswith("# "):  # a "# Heading" item starts a sub-group
+                lis.append(f'<li class="more-group">{inline_html(item[2:].strip())}</li>')
+                continue
+            # the year goes in a left-hand column: a leading "2024 " (awards) or a trailing "(2021-)" (roles)
+            m = re.match(r"(\d{4})\s+(.*)$", item) or re.match(r"(.*?)\s*\((\d{4}[\u2013-][^)]*)\)$", item)
+            if m and m.re.pattern.startswith("(\\d{4})"):
+                when, text = m.group(1), m.group(2)
+            elif m:
+                text, when = m.group(1), m.group(2)
+            else:
+                when, text = "", item
+            lis.append(f'<li><span class="when">{html.escape(when, quote=False)}</span><span>{inline_html(text)}</span></li>')
+        more.append('            <ul class="more-list">' + "".join(lis) + "</ul>")
+    if more:
+        rows.append(f'          <dialog class="person-dialog" id="{dlg}" aria-labelledby="{dlg}-title">')
+        rows.append('            <form method="dialog"><button class="person-dialog-close" aria-label="Close">&times;</button></form>')
+        rows.append(f'            <h3 id="{dlg}-title">{html.escape(p["name"], quote=False)}</h3>')
+        rows.append(f'            <p class="person-dialog-role">{inline_html(p["role"])}</p>')
+        rows.extend(more)
+        rows.append("          </dialog>")
     rows.append("        </div>")
     return "\n".join(rows)
 

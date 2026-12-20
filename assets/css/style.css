@@ -1200,3 +1200,22 @@ a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); c
 /* inline links inside research cards */
 .card p a { text-decoration: underline; text-underline-offset: 2px; }
 .card p a:hover { color: var(--accent, #fff); }
+
+/* "Roles & awards" pop-up on a person card */
+.person-more-btn { padding: 0; font: inherit; color: var(--link); background: none; border: 0; border-bottom: 1px solid var(--link-underline); cursor: pointer; }
+.person-more-btn:hover { color: var(--text); border-bottom-color: var(--text); }
+.person-dialog { width: min(640px, calc(100vw - 32px)); max-height: min(82vh, 760px); padding: 26px 28px 24px; color: var(--text); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6); overflow-y: auto; overscroll-behavior: contain; }
+.person-dialog::backdrop { background: rgba(5, 6, 8, 0.72); }
+.person-dialog h3 { margin: 0 34px 2px 0; font-size: 1.15rem; }
+.person-dialog-role { margin: 0 0 6px; font-size: 0.88rem; color: var(--accent); }
+.person-dialog h4 { margin: 24px 0 8px; padding-bottom: 6px; font-size: 1.02rem; color: var(--text); font-weight: 600; border-bottom: 1px solid var(--line-strong); }
+.person-dialog ul { list-style: none; margin: 0; padding: 0; font-size: 0.88rem; color: var(--text-dim); }
+.person-dialog li { display: grid; grid-template-columns: 4.4em 1fr; gap: 0 12px; margin: 0; padding: 6px 0; border-top: 1px solid var(--line-soft); line-height: 1.4; }
+.person-dialog li:first-child { border-top: 0; }
+.person-dialog li .when { color: var(--text-faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.person-dialog li.more-group { display: block; margin-top: 6px; padding: 10px 0 4px; border-top: 0; font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+.person-dialog li.more-group:first-child { margin-top: 0; padding-top: 0; }
+.person-dialog form { position: absolute; top: 12px; right: 14px; margin: 0; }
+.person-dialog-close { width: 32px; height: 32px; font-size: 1.5rem; line-height: 1; color: var(--text-dim); background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
+.person-dialog-close:hover { color: var(--text); background: var(--line); }
+body:has(dialog[open]) { overflow: hidden; }

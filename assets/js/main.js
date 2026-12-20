@@ -237,4 +237,16 @@
       btn.title = expanded ? "Show abstract" : "Hide abstract";
     });
   });
+
+  // "Roles & awards" pop-up on a person card: a native <dialog> (Escape and keyboard focus come for free);
+  // a click on the dimmed area outside the box closes it too
+  document.addEventListener("click", function (e) {
+    var open = e.target.closest && e.target.closest("[data-person-dialog]");
+    if (open) {
+      var dlg = document.getElementById(open.getAttribute("data-person-dialog"));
+      if (dlg && dlg.showModal) dlg.showModal();
+    } else if (e.target.classList && e.target.classList.contains("person-dialog")) {
+      e.target.close();
+    }
+  });
 })();
