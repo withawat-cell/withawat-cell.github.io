@@ -40,7 +40,7 @@ Grid: wide
 ### Dr. Bryce Chung
 - Photo: bryce-chung.webp
 - Role: PhD 2022–2026
-- Info: Supervisors: Withawat, [Wenle Weng](https://researchers.adelaide.edu.au/profile/wenle.weng), [Daniel Headland](https://researchers.adelaide.edu.au/profile/daniel.headland)
+- Info: Supervisors: Withawat, [Wenle Weng](https://www.monash.edu/engineering/wenleweng), [Daniel Headland](https://researchers.adelaide.edu.au/profile/daniel.headland)
 - Info: Thesis: [3D-Printed Quasi-Optical Systems for Terahertz Non-Destructive Testing](/assets/theses/bryce-chung-2026.pdf)
 - Info: Now: Postdoctoral Researcher (see [Researchers](/people/researchers.html))
 - Papers: B. Chung
@@ -81,7 +81,7 @@ Grid: wide
 - Role: PhD 2018–2023
 - Info: Supervisors: Withawat, [Ke Wang](https://www.rmit.edu.au/contact/staff-contacts/academic-staff/w/wang-associate-professor-ke)
 - Info: Thesis: [Pulse Shaping for Terahertz Communications](/assets/theses/mohamed-shehata-2023.pdf)
-- Awards: [SmartSat CRC PhD Scholarship](https://smartsatcrc.com/students/mohamed-shehata/)
+- Awards: SmartSat CRC PhD Scholarship
 - Papers: M. Shehata
 
 ### Dr. Weijie (Jack) Gao

@@ -325,10 +325,12 @@ def scenarios(sb, quick):
     must_fail("a file name with the wrong upper/lower case (fine on Windows, broken on the live Linux site)", lambda: _upper_logo(sb), "does not exist")
     must_fail("an unknown research field", lambda: sb.write("content-raw/research-clusters.md", sb.read("content-raw/research-clusters.md").replace("- Alt:", "- Alt text:", 1)), "unknown field")
     COLLAB = "content-raw/collaborators.md"
+    # top of the (often empty) "Add by hand" table; test rows go straight under it
+    HAND_TABLE = "| Institution | City | Country | Papers | Latitude | Longitude | Note |\n|---|---|---|---|---|---|---|\n"
     must_fail("a hand-added collaborator in a city that is not on the map and has no position",
-              lambda: sb.edit(COLLAB, "| University of Otago |", "| Test University | Nowhereville | JP | 1 |  |  |  |\n| University of Otago |"), "is not on the map yet")
+              lambda: sb.edit(COLLAB, HAND_TABLE, HAND_TABLE + "| Test University | Nowhereville | JP | 1 |  |  |  |\n"), "is not on the map yet")
     must_fail("a hand-added collaborator from a country the site does not know",
-              lambda: sb.edit(COLLAB, "| University of Otago |", "| Test University | Testville | XX | 1 | 10 | 10 |  |\n| University of Otago |"), "is not in site-config")
+              lambda: sb.edit(COLLAB, HAND_TABLE, HAND_TABLE + "| Test University | Testville | XX | 1 | 10 | 10 |  |\n"), "is not in site-config")
     must_fail("a fold rule pointing to a place that is not in the data",
               lambda: sb.edit(COLLAB, "| Virginia Diodes (United States) |", "| RMIT University | Some Parent | Nowhere Institute |\n| Virginia Diodes (United States) |"), "is not an institution in the data")
 
@@ -389,7 +391,7 @@ def scenarios(sb, quick):
     code, out = sb.build()
     b4 = sb.read("people/collaborators.html")
     n_inst, n_city, n_ctry = stat(b4, "Collaborating Institutions"), stat(b4, "Cities"), stat(b4, "Coauthor Countries")
-    sb.edit(COLLAB, "| University of Otago |", "| Test University | Testville | JP | 2 | 35.0 | 135.0 | A test note |\n| University of Otago |")
+    sb.edit(COLLAB, HAND_TABLE, HAND_TABLE + "| Test University | Testville | JP | 2 | 35.0 | 135.0 | A test note |\n")
     code, out = sb.build()
     af = sb.read("people/collaborators.html")
     check("a hand-added collaborator adds an institution and a city, appears in the Japan list and its pop-up, and leaves the country count alone",

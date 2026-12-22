@@ -661,7 +661,36 @@
 "lon": 6.6328
 }
 ],
-"10.1063/5.0357440": null,
+"10.1063/5.0357440": [
+{
+"name": "Adelaide University",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "The Dodd-Walls Centre for Photonic and Quantum Technologies",
+"cc": "NZ",
+"city": "Dunedin",
+"lat": -45.8742,
+"lon": 170.5036
+},
+{
+"name": "The University of Adelaide",
+"cc": "AU",
+"city": "Adelaide",
+"lat": -34.9287,
+"lon": 138.5986
+},
+{
+"name": "University of Otago",
+"cc": "NZ",
+"city": "Dunedin",
+"lat": -45.8742,
+"lon": 170.5036
+}
+],
 "10.1088/2515-7647/adb81e": [
 {
 "name": "Defence Science and Technology Group",

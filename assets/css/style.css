@@ -617,6 +617,8 @@ section.block .year-heading:first-child { margin-top: 0; }
 }
 .person-links a:nth-child(n+3)::after { left: auto; right: 0; }
 .person-links a:hover::after, .person-links a:focus-visible::after { opacity: 1; transform: none; }
+/* on a phone the hidden labels would stick out past the screen edge, and there is no hover to show them */
+@media (max-width: 480px) { .person-links a::after { display: none; } }
 /* researcher cards: portrait to the left of the text, two cards across on desktop */
 .people-grid-wide { grid-template-columns: 1fr; }
 @media (min-width: 521px) {

@@ -98,7 +98,7 @@ Grid: wide
 ### Miantong Sun
 - Photo: miantong-sun.webp
 - Role: PhD student, 2023– · Area Manager
-- Info: Supervisors: Withawat, [Nghia Nguyen Trong](https://researchers.adelaide.edu.au/profile/nghia.nguyentrong), [Harrison Lees](https://au.linkedin.com/in/harrison-lees-7ba57b225)
+- Info: Supervisors: Withawat, Nghia Nguyen Trong, [Harrison Lees](https://au.linkedin.com/in/harrison-lees-7ba57b225)
 - Info: Research area: Leaky-wave antennas
 - Info: Industry internship: Virginia Diodes, Inc., USA
 - Email: miantong.sun@adelaide.edu.au

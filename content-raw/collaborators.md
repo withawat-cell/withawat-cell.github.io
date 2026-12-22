@@ -39,6 +39,7 @@ After editing, run: python scripts/build_all.py
 | From | Into | Place of |
 |---|---|---|
 | ARC Centre of Excellence for Transformative Meta-Optical Systems |  |  |
+| The Dodd-Walls Centre for Photonic and Quantum Technologies | University of Otago |  |
 | Centre National de la Recherche Scientifique |  |  |
 | National Electronics and Computer Technology Center | National Science and Technology Development Agency |  |
 | Laboratory for Future Interdisciplinary Research of Science and Technology | Tokyo Institute of Technology | Tokyo Institute of Technology |
@@ -58,7 +59,6 @@ After editing, run: python scripts/build_all.py
 
 | Institution | City | Country | Papers | Latitude | Longitude | Note |
 |---|---|---|---|---|---|---|
-| University of Otago | Dunedin | NZ | 1 | -45.8788 | 170.5028 | Tam et al., APL Photonics |
 
 ## Zoom labels
 
