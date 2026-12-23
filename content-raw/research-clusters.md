@@ -61,7 +61,7 @@ After editing, run: python scripts/build_all.py
 - Image: spectroscopy.webp
 - Alt: Terahertz spectroscopy setup
 - Text: The terahertz band hosts rotational, vibrational, lattice, and plasma resonances distinctive of different materials. We combine terahertz time-domain spectroscopy with vector network analysis to extract permittivity, loss tangent, and refractive index from 0.1 to 3.5 THz, supplying reference data for component design. The same measurements quantify water status in plant leaves and the composition of liquids in sealed containers, for high-fidelity material characterisation, sensing, and diagnostics.
-- Tags: time-domain spectroscopy; material characterisation; permittivity and loss tangent; refractive index; metrology
+- Tags: time-domain spectroscopy; material characterisation; permittivity and loss tangent; refractive index; metrology; signal processing
 
 ### Astronomy and atmospheric sensing
 - Image: astronomy.webp
