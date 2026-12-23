@@ -3,6 +3,7 @@
 <!--
 Research clusters on the Research page. "## Heading" is a cluster; "### Title" is a card in it.
   Image   file inside assets/img/research/        Alt   description of the picture
+  Caption optional note under the picture (links allowed); the picture is then shown whole, not cropped
   Text    one paragraph on one line, [label](https://url) makes a link               Tags  optional, separated by ;
 After editing, run: python scripts/build_all.py
 -->
@@ -26,6 +27,13 @@ After editing, run: python scripts/build_all.py
 - Alt: Substrateless silicon terahertz integrated platform
 - Text: Terahertz technology is shifting from free-space optics towards integration, but high losses in metallic and dielectric materials rule out a direct adoption of conventional integrated-circuit technologies. We originated a substrateless platform of high-resistivity silicon based on effective medium theory, reaching arbitrary permittivity values with structural simplicity, near-zero dissipation, and fractional bandwidth exceeding 40%. The platform now spans crossings, couplers, resonators, filters, switches, modulators, and polarisation multiplexers, with extreme skin-depth waveguides for dense circuits.
 - Tags: terahertz integration; dielectric waveguides; photonic crystals; effective medium; multiplexers; filters; modulators; slot waveguides; extreme skin-depth waveguides; 3D-printed ceramics
+
+### Detectors
+- Image: detectors.webp
+- Alt: Micrograph of a patch-array antenna detector on a silicon photonic chip
+- Caption: Electro-optic detector, from our collaboration with the [Cristina Benea-Chelmus group](https://www.epfl.ch/labs/hylab/) at EPFL
+- Text: Detectors convert terahertz radiation into measurable signals, and different physical mechanisms suit different needs. Electro-optic detectors exploit the Pockels effect to resolve both the amplitude and phase of the field. Bolometric detectors rely on the bolometric effect, where absorbed power heats a material and changes its properties. TeraFETs rectify plasma waves excited in a transistor channel, while Schottky diodes rectify through their nonlinear I–V characteristics. We work across these detector types in collaboration with various institutes.
+- Tags: electro-optic detectors; Pockels effect; bolometers; TeraFETs; plasma waves; Schottky diodes; nonlinear rectification
 
 ## Terahertz systems
 

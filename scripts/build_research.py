@@ -31,9 +31,12 @@ def rich(s):
 
 
 def cluster_card(c):
+    img = f'<img src="/assets/img/research/{html.escape(c["image"], quote=True)}" alt="{html.escape(c["alt"], quote=True)}" loading="lazy">'
+    if c.get("caption"):  # a captioned picture is shown whole, not cropped, with the note under it
+        img = f'<figure class="card-figure">{img}<figcaption>{rich(c["caption"])}</figcaption></figure>'
     rows = [
         '          <div class="card">',
-        f'            <img src="/assets/img/research/{html.escape(c["image"], quote=True)}" alt="{html.escape(c["alt"], quote=True)}" loading="lazy">',
+        f"            {img}",
         f'            <h3>{esc(c["title"])}</h3>',
         f'            <p>{rich(c["text"])}</p>',
     ]
@@ -80,7 +83,7 @@ def replace_region(text, name, new_inner, indent):
     return out
 
 
-clusters = read_cards("research-clusters.md", ("image", "alt", "text", "tags"), ("image", "alt", "text"))
+clusters = read_cards("research-clusters.md", ("image", "alt", "caption", "text", "tags"), ("image", "alt", "text"))
 gallery = read_cards("research-gallery.md", ("image", "alt"), ("image", "alt"))
 
 with open(PAGE, encoding="utf-8") as f:

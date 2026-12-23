@@ -5,6 +5,7 @@
     ### Card title
     - Image: file.webp             (inside assets/img/research/)
     - Alt: Description of the picture
+    - Caption: Note shown under the picture    (optional, research cards only)
     - Text: One paragraph, all on one line.
     - Tags: first tag; second tag    (optional, separated by ;)
 

@@ -161,7 +161,7 @@ for year, rows in peopledata.coursework_rows():
 
 # ---------------------------------------------------------------- research page and home logos
 for filename, fields, required in (
-    ("research-clusters.md", ("image", "alt", "text", "tags"), ("image", "alt", "text")),
+    ("research-clusters.md", ("image", "alt", "caption", "text", "tags"), ("image", "alt", "text")),
     ("research-gallery.md", ("image", "alt"), ("image", "alt")),
 ):
     for section in carddata.read_cards(filename, fields, required):

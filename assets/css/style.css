@@ -1221,3 +1221,9 @@ a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); c
 .person-dialog-close { width: 32px; height: 32px; font-size: 1.5rem; line-height: 1; color: var(--text-dim); background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
 .person-dialog-close:hover { color: var(--text); background: var(--line); }
 body:has(dialog[open]) { overflow: hidden; }
+/* research card picture with a note under it: shown whole, in the picture column */
+.card-grid.card-grid-rows .card > .card-figure { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
+.card-grid.card-grid-rows .card .card-figure img { width: 100%; height: auto; min-height: 0; max-height: none; margin: 0; }
+.card-figure figcaption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.45; color: var(--text-faint); }
+.card-figure figcaption a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 760px) { .card-grid.card-grid-rows .card > .card-figure { margin-bottom: 14px; } }
