@@ -53,11 +53,12 @@ def clusters_html(sections):
     blocks = []
     for sec in sections:
         blocks.append(
-            '      <div class="cluster-group">\n'
-            f'        <h2>{esc(sec["heading"])}</h2>\n'
-            '        <div class="card-grid card-grid-compact card-grid-rows">\n'
+            '  <section class="block cluster-group">\n'
+            '    <div class="wrap-wide">\n'
+            f'      <h2>{esc(sec["heading"])}</h2>\n'
+            '      <div class="card-grid card-grid-compact card-grid-rows">\n'
             + "\n".join(cluster_card(c) for c in sec["cards"])
-            + "\n        </div>\n      </div>"
+            + "\n      </div>\n    </div>\n  </section>"
         )
     return "\n\n".join(blocks)
 
@@ -88,7 +89,7 @@ gallery = read_cards("research-gallery.md", ("image", "alt"), ("image", "alt"))
 
 with open(PAGE, encoding="utf-8") as f:
     text = f.read()
-text = replace_region(text, "CLUSTERS", clusters_html(clusters), "      ")
+text = replace_region(text, "CLUSTERS", clusters_html(clusters), "  ")
 text = replace_region(text, "GALLERY", "\n".join(gallery_card(c) for sec in gallery for c in sec["cards"]), "        ")
 with open(PAGE, "w", encoding="utf-8", newline="\n") as f:
     f.write(text)

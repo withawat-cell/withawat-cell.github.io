@@ -939,9 +939,7 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
 }
 
 /* research / topic cards */
-.cluster-group { margin-bottom: 44px; }
-.cluster-group:last-child { margin-bottom: 0; }
-section.block .cluster-group > h2 { margin-bottom: 20px; }
+section.cluster-group h2 { margin-bottom: 20px; }
 .card-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
