@@ -32,15 +32,15 @@ After editing, run: python scripts/build_all.py
 - Image: detectors.webp
 - Alt: Micrograph of a patch-array antenna detector on a silicon photonic chip
 - Caption: Electro-optic detector, from our collaboration with the [Cristina Benea-Chelmus group](https://www.epfl.ch/labs/hylab/) at EPFL
-- Text: Detectors convert terahertz radiation into measurable signals, and different physical mechanisms suit different needs. Electro-optic detectors exploit the Pockels effect to resolve both the amplitude and phase of the field. Bolometric detectors rely on the bolometric effect, where absorbed power heats a material and changes its properties. TeraFETs rectify plasma waves excited in a transistor channel, while Schottky diodes rectify through their nonlinear I–V characteristics. We work across these detector types in collaboration with various institutes.
-- Tags: electro-optic detectors; Pockels effect; bolometers; TeraFETs; plasma waves; Schottky diodes; nonlinear rectification
+- Text: Detectors convert terahertz radiation into measurable signals. We work across several detector types in collaboration with various institutes, as different physical mechanisms suit different needs. Electro-optic detectors exploit the Pockels effect to resolve both the amplitude and phase of the field. In bolometric detectors, absorbed power heats a material and changes its properties. TeraFETs rectify plasma waves excited in a transistor channel, while Schottky barrier diodes and resonant tunnelling diodes rectify through their nonlinear I–V characteristics, with the negative differential resistance of the latter enhancing sensitivity.
+- Tags: electro-optic detectors; Pockels effect; bolometers; TeraFETs; plasma waves; Schottky barrier diodes; resonant tunnelling diodes; nonlinear rectification
 
 ## Terahertz systems
 
 ### Quadrature homodyne radar
 - Image: homodyne.webp
 - Alt: Quadrature homodyne radar system
-- Text: Our terahertz sensing architectures provide robustness, high-sensitivity, and real-time response. Quadrature homodyne detection is central to this approach, suppressing phase noise while recovering both amplitude and phase responses of the target. The same coherent radar architecture supports micro-Doppler vibrometry down to the nanometre scale, reflectometry of active semiconductor devices, and stepped-frequency ranging of layered materials and liquids inside containers.
+- Text: Our terahertz sensing architectures provide robustness, high sensitivity, and real-time response. Quadrature homodyne detection is central to this approach, suppressing phase noise while recovering both amplitude and phase responses of the target. The same coherent radar architecture supports micro-Doppler vibrometry down to the nanometre scale, reflectometry of active semiconductor devices, and stepped-frequency ranging of layered materials and liquids inside containers.
 - Tags: quadrature homodyne; micro-Doppler; vibrometry; reflectometry; SFCW; phase noise suppression; self-homodyne; acoustic sensing
 
 ## Terahertz applications
@@ -54,7 +54,7 @@ After editing, run: python scripts/build_all.py
 ### Non-destructive evaluation
 - Image: nde.webp
 - Alt: Non-destructive evaluation imaging setup
-- Text: Terahertz waves penetrate dry, non-metallic materials, such as plastics, paper, cloth, and building materials, with millimetre spatial and depth resolution. We apply terahertz imaging techniques for quality control, security screening, gesture recognition, and medical diagnosis, across sectors including agriculture, wine, healthcare, and defence. Our systems include confocal imaging with chromatic metasurfaces for 3D see-through inspection, dark-field imaging of low-contrast features, and Risley-prism beam steering that replaces raster scanning.
+- Text: Terahertz waves penetrate plastics, paper, cloth, building materials, and other dry, non-metallic media with millimetre spatial and depth resolution. We apply terahertz imaging techniques for quality control, security screening, and medical diagnosis, across sectors including agriculture, wine, healthcare, and defence. Our systems include confocal imaging with chromatic metasurfaces for 3D see-through inspection, dark-field imaging of low-contrast features, and Risley-prism beam steering that replaces raster scanning.
 - Tags: terahertz imaging; dark-field imaging; confocal imaging; coherence tomography; composites; agriculture; semiconductor inspection; security screening; synthetic aperture radar
 
 ### Spectroscopy

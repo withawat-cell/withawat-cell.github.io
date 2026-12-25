@@ -48,7 +48,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Sebastian James Cox | 2024 | Imaging |  |  |
 | Darcy Joseph | 2024 | Radar |  |  |
 | Yuexi Ma | 2024–2025 | Communications |  |  |
-| Marlon Kha | 2024–2025 | Communications |  | Developed the "End-to-End Wireless Communication Chain Simulator", see [Codes](/publications/codes.html) |
+| Marlon Kha | 2024–2025 | Communications |  | Developed the "End-to-end wireless communication chain simulator", see [Codes](/publications/codes.html) |
 | Hai Ha Nguyen | 2024–2025 | Sensing |  |  |
 | Adib Mohammad | 2024–2025 | Sensing |  | Current PhD student, see [Researchers](/people/researchers.html) |
 | Bojun Wu | 2024–2025 | Sensing |  |  |
