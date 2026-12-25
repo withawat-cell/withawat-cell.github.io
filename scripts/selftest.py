@@ -432,11 +432,13 @@ def _drop_last_cell(sb, rel):
 
 
 def _dup_doi(sb):
-    text = sb.read(JOURNAL)
-    t = md_tables(text)[0]
-    i = t["header"].index("DOI / Link")
-    with_doi = [n for n, (_li, cells) in enumerate(t["rows"]) if cells[i].startswith("http")]  # a row may have no DOI yet
-    set_cell(sb, JOURNAL, "DOI / Link", t["rows"][with_doi[0]][1][i], row=with_doi[1])
+    tables = md_tables(sb.read(JOURNAL))
+    found = []  # (table, row, DOI) in every year: the newest year may hold a single paper, and a row may have no DOI yet
+    for k, t in enumerate(tables):
+        i = t["header"].index("DOI / Link")
+        found += [(k, n, cells[i]) for n, (_li, cells) in enumerate(t["rows"]) if cells[i].startswith("http")]
+    table, row, _doi = found[1]
+    set_cell(sb, JOURNAL, "DOI / Link", found[0][2], row=row, table=table)
 
 
 if __name__ == "__main__":
