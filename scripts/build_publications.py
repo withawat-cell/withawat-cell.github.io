@@ -338,18 +338,18 @@ year_filter_options = "\n".join(
     f'          <option value="{y}">{y}</option>' for y in journal_years
 )
 
-def alumni_papers_names():
-    """Thesis PDF -> the author's name as written in the journal citations, both taken from
-    the Thesis and Papers lines of the alumni page, so nothing is typed twice."""
-    names = {}
+def alumni_by_thesis():
+    """Thesis PDF -> that person's entry on the PhD alumni page, for the link to their card
+    and for their name as written in the journal citations (nothing is typed twice)."""
+    people = {}
     for section in peopledata.read_people("people-alumni.md")["sections"]:
         for p in section["people"]:
-            m = re.search(r"/assets/theses/([^)\s\"\\]+)", json.dumps(p))
-            if m and p.get("papers"):
-                names[m.group(1)] = p["papers"].replace('"', "").strip()
-    return names
+            tid = peopledata.thesis_id(p)
+            if tid:
+                people[tid + ".pdf"] = p
+    return people
 
-papers_names = alumni_papers_names()
+alumni = alumni_by_thesis()
 theses_entries = []
 for n, row in enumerate(read_flat_table("publications-theses.md"), 1):
     title = html.escape(row["title"], quote=False)
@@ -371,17 +371,24 @@ for n, row in enumerate(read_flat_table("publications-theses.md"), 1):
         )
         abstract_html = f'\n        <div class="pub-abstract thesis-abstract" id="{abs_id}" hidden>{paragraphs}</div>'
     papers = ""
-    if row["file"] in papers_names:
-        name = papers_names[row["file"]]
+    author = html.escape(row["author"], quote=False)
+    entry_id = ""
+    person = alumni.get(row["file"]) if row["file"] else None
+    if person:
+        tid = row["file"][:-4]
+        entry_id = f' id="{tid}"'
+        author = f'<a href="/people/alumni.html#{tid}">{author}</a>'
+    if person and person.get("papers"):
+        name = person["papers"].replace('"', "").strip()
         href = peopledata.JOURNAL_SEARCH_URL + urllib.parse.quote_plus(f'"{name}"')
         papers = f' &middot; <a href="{html.escape(href, quote=True)}">Papers by {html.escape(name, quote=False)}</a>'
     tags = "".join(f'<span class="tag">{html.escape(t.strip(), quote=False)}</span>' for t in row["tags"].split(";") if t.strip())
     tags_html = f'\n          <div class="tag-row">{tags}</div>' if tags else ""
-    theses_entries.append(f'''        <li class="pub-entry">
+    theses_entries.append(f'''        <li class="pub-entry"{entry_id}>
         {thumb}
         <div class="entry-body">
           <p class="entry-title">{title}{abstract_btn}</p>
-          <p class="thesis-by">{html.escape(row["author"], quote=False)}, {html.escape(row["year"])}{papers}</p>{tags_html}
+          <p class="thesis-by">{author}, {html.escape(row["year"])}{papers}</p>{tags_html}
         </div>{abstract_html}
         </li>''')
 theses_html = '      <ul class="pub-list theses-list">\n' + "\n".join(theses_entries) + "\n      </ul>"
@@ -512,7 +519,7 @@ out = page(
     "phd-theses", "PhD Theses",
     "PhD theses completed at the Terahertz Engineering Laboratory, Adelaide University, with full-text PDFs for download.",
     "Publications", "PhD theses",
-    "Doctoral theses completed at the Terahertz Engineering Laboratory.",
+    'Doctoral theses completed at the Terahertz Engineering Laboratory. See <a href="/people/alumni.html">PhD alumni</a> for the people behind them.',
     theses_html,
     extra_hero=theses_hero_stats,
 )

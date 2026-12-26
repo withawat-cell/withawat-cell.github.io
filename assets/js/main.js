@@ -238,6 +238,11 @@
     });
   });
 
+  // arriving from an "Abstract" link on the PhD alumni page: open that thesis's abstract
+  var linked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  var linkedBtn = linked && linked.matches(".theses-list .pub-entry") && linked.querySelector(".abstract-toggle-btn");
+  if (linkedBtn) linkedBtn.click();
+
   // "Roles & awards" pop-up on a person card: a native <dialog> (Escape and keyboard focus come for free);
   // a click on the dimmed area outside the box closes it too
   document.addEventListener("click", function (e) {

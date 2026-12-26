@@ -317,6 +317,7 @@ def scenarios(sb, quick):
     must_fail("a heading level that jumps (h1 to h4)", lambda: sb.edit("contact.html", "<h1>Contact</h1>", "<h1>Contact</h1><h4>x</h4>"), "heading level jumps")
     must_fail("an image without an alt attribute", lambda: sb.edit("contact.html", "<h1>Contact</h1>", '<h1>Contact</h1><img src="/assets/img/brand/favicon.png">'), "no alt attribute")
     must_fail("a coursework row with the wrong number of cells", lambda: _drop_last_cell(sb, COURSE), "expected 5 cells")
+    must_fail("a link to a part of a page that isn't there", lambda: sb.edit("contact.html", "<h1>Contact</h1>", '<h1>Contact</h1><a href="/people/alumni.html#nobody">x</a>'), "nothing on that page has that id")
     must_fail("a coursework note linking to a missing page", lambda: set_cell(sb, COURSE, "Notes", "See [x](/nowhere.html)"), "doesn't exist")
     must_fail("a missing research card image", lambda: sb.write("content-raw/research-clusters.md", re.sub(r"- Image: \S+", "- Image: no-such.webp", sb.read("content-raw/research-clusters.md"), count=1)), "does not exist")
     must_fail("a missing home logo file", lambda: set_cell(sb, "content-raw/home-logos.md", "Logo", "no-such.svg"), "does not exist")

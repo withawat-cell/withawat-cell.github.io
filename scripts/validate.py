@@ -234,6 +234,17 @@ for code in sorted({cc.lower() for cc in collab.countries} | set(config["country
 LINK_ATTR_RE = re.compile(r'(?:href|src)="(/[^"#?]*)')
 
 
+FRAGMENT_RE = re.compile(r'href="(/[^"#?]*\.html)#([^"]+)"')
+page_ids = {}
+
+
+def ids_of(page):
+    if page not in page_ids:
+        with open(os.path.join(ROOT, page.lstrip("/")), encoding="utf-8") as f:
+            page_ids[page] = set(re.findall(r'\bid="([^"]+)"', f.read()))
+    return page_ids[page]
+
+
 page_paths = shell.page_files()
 for path in page_paths:
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
@@ -248,6 +259,9 @@ for path in page_paths:
             continue
         if not site_has(target):
             err(f"{rel}: links to {target}, which doesn't exist")
+    for target, frag in sorted(set(FRAGMENT_RE.findall(text))):
+        if site_has(target) and frag not in ids_of(target):
+            err(f"{rel}: links to {target}#{frag}, but nothing on that page has that id")
     if re.search(r"\?v=x\b", text):
         err(f"{rel}: has a placeholder ?v=x (run stamp_pages.py)")
 

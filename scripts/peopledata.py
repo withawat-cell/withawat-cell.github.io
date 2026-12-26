@@ -32,6 +32,8 @@ import os
 import re
 import urllib.parse
 
+from pubdata import read_flat_table
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # the Journal articles page opens with its search box filled in from ?q=
@@ -131,23 +133,43 @@ def read_people(filename):
     return page
 
 
+THESES_URL = "/publications/phd-theses.html"
+_thesis_ids = None
+
+
+def thesis_id(p):
+    """The id shared by a person's card and their entry on the PhD theses page (the PDF's name,
+    e.g. "quader-2026"), so the two pages can link to each other; "" if they have no thesis listed."""
+    global _thesis_ids
+    if _thesis_ids is None:
+        _thesis_ids = {r["file"][:-4] for r in read_flat_table("publications-theses.md") if r["file"].endswith(".pdf")}
+    for kind, value in p["lines"]:
+        m = re.search(r"\(/assets/theses/([^)]+)\.pdf\)", value) if kind == "info" else None
+        if m and m.group(1) in _thesis_ids:
+            return m.group(1)
+    return ""
+
+
 def card_html(p):
     # optional "Roles & awards" pop-up: a text button after the role line, and the dialog itself
     dlg = "pd-" + re.sub(r"[^a-z0-9]+", "-", p["name"].lower()).strip("-")
     more_button = (f' <span class="note-sep">&middot;</span> <button type="button" class="person-more-btn" '
                    f'data-person-dialog="{dlg}" aria-haspopup="dialog">Roles &amp; awards</button>'
                    if p.get("roles") or p.get("recognition") else "")
+    tid = thesis_id(p)
     name = html.escape(p["name"], quote=False)
     name_html = f'<a href="{html.escape(p["profile"], quote=True)}">{name}</a>' if p.get("profile") else name
     rows = [
-        '        <div class="person">',
+        f'        <div class="person" id="{tid}">' if tid else '        <div class="person">',
         f'          <img class="person-photo" src="/assets/img/people/{html.escape(p["photo"], quote=True)}" alt="{html.escape(p["name"], quote=True)}" loading="lazy">',
         f'          <p class="person-name">{name_html}</p>',
         f'          <p class="person-role">{inline_html(p["role"])}{more_button}</p>',
     ]
     for kind, value in p["lines"]:
         if kind == "info":
-            rows.append(f'          <p class="person-meta">{inline_html(value)}</p>')
+            more = (f' (<a href="{THESES_URL}#{tid}">abstract</a>)'
+                    if tid and f"/assets/theses/{tid}.pdf" in value else "")
+            rows.append(f'          <p class="person-meta">{inline_html(value)}{more}</p>')
         else:
             notes = [f'<span class="tag-note">{inline_html(a.strip())}</span>' for a in value.split(";") if a.strip()]
             rows.append('          <p class="person-meta">' + ' <span class="note-sep">&bull;</span> '.join(notes) + "</p>")
