@@ -490,6 +490,13 @@ a.stat.on .stat-num { color: var(--link); }
 .pub-abstract[hidden] { display: none; }
 .thesis-abstract p { margin: 0; }
 .thesis-abstract p + p { margin-top: 0.7em; }
+/* thesis list: same entries as the journal list, with a larger picture and title */
+.theses-list .pub-entry { grid-template-columns: 176px minmax(0, 1fr); column-gap: 24px; }
+.theses-list .pub-entry .pub-thumb, .theses-list .pub-entry .pub-thumb-empty { width: 176px; flex-basis: 176px; margin-top: 0; }
+.theses-list .pub-entry .entry-title { font-size: 1.05rem; font-weight: 600; }
+.thesis-by { margin: 6px 0 0; color: var(--text-dim); font-size: 0.92rem; }
+.thesis-by a { color: inherit; border-bottom: 1px solid var(--link-underline); white-space: nowrap; }
+.thesis-by a:hover { color: var(--link); border-bottom-color: var(--link); }
 
 section.block .year-heading {
   font-family: var(--mono);
@@ -663,7 +670,7 @@ table.data.cols-4 col.c1 { width: 22%; }
 table.data.cols-4 col.c2 { width: 13%; }
 table.data.cols-4 col.c3 { width: 21%; }
 table.data.cols-4 col.c4 { width: 44%; }
-table.data.cols-4 td:nth-child(2), table.data.theses td:first-child { white-space: nowrap; }
+table.data.cols-4 td:nth-child(2) { white-space: nowrap; }
 tr.prize-row > td:first-child { box-shadow: inset 2px 0 0 var(--gold); padding-left: 10px; }
 
 /* below this width the fixed/percentage columns squeeze text into an
@@ -681,10 +688,6 @@ tr.prize-row > td:first-child { box-shadow: inset 2px 0 0 var(--gold); padding-l
   .stack-sm.cols-4 td:nth-child(2) { grid-column: 2; grid-row: 1; color: var(--text-dim); }
   .stack-sm.cols-4 td:nth-child(3) { grid-column: 1 / -1; color: var(--text-dim); font-size: 0.85rem; }
   .stack-sm.cols-4 td:nth-child(4) { grid-column: 1 / -1; margin-top: 4px; }
-  .stack-sm.theses tr { grid-template-columns: 3.2rem 1fr; }
-  .stack-sm.theses td:nth-child(1) { grid-column: 1; grid-row: 1; font-family: var(--mono); color: var(--text-faint); }
-  .stack-sm.theses td:nth-child(2) { grid-column: 2; grid-row: 1; font-weight: 600; }
-  .stack-sm.theses td:nth-child(3) { grid-column: 1 / -1; margin-top: 2px; }
   tr.prize-row > td:first-child { padding-left: 10px; }
 }
 
@@ -1127,6 +1130,11 @@ section.cluster-group h2 { margin-bottom: 20px; }
   .pub-entry { grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; }
   .pub-entry .pub-thumb, .pub-entry .pub-thumb-empty { width: 72px; flex: 0 0 72px; }
   .pub-entry > .pub-abstract { grid-column: 1 / -1; }
+  .theses-list .pub-entry { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; }
+  .theses-list .pub-entry .pub-thumb, .theses-list .pub-entry .pub-thumb-empty { width: 104px; flex-basis: 104px; }
+  /* tags run under the picture too (104px picture + 14px gap), so they do not stack one per line */
+  .theses-list .thesis-by { min-height: 44px; }  /* a one-line title still clears the picture */
+  .theses-list .tag-row { margin-left: -118px; gap: 6px; }
 }
 /* with the Menu label beside it the lab name no longer fits on one line on a phone: let it wrap onto two */
 @media (max-width: 430px) {

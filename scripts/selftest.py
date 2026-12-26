@@ -312,6 +312,7 @@ def scenarios(sb, quick):
     must_fail("a bad email address", lambda: sb.write("content-raw/people-researchers.md", re.sub(r"- Email: \S+", "- Email: not-an-address", sb.read("content-raw/people-researchers.md"), count=1)), "should be an address")
     must_fail("a Grid typo", lambda: sb.edit("content-raw/people-visitors.md", "Grid: wide", "Grid: tiny"), "grid must be")
     must_fail("a missing thesis PDF", lambda: set_cell(sb, THESES, "File", "no-such-thesis.pdf"), "does not exist")
+    must_fail("a missing thesis picture", lambda: set_cell(sb, THESES, "Image", "no-such-picture.webp"), "does not exist")
     must_fail("a broken internal link on a page", lambda: sb.edit("contact.html", "<h1>Contact</h1>", '<h1>Contact</h1><a href="/nope.html">x</a>'), "doesn't exist")
     must_fail("a heading level that jumps (h1 to h4)", lambda: sb.edit("contact.html", "<h1>Contact</h1>", "<h1>Contact</h1><h4>x</h4>"), "heading level jumps")
     must_fail("an image without an alt attribute", lambda: sb.edit("contact.html", "<h1>Contact</h1>", '<h1>Contact</h1><img src="/assets/img/brand/favicon.png">'), "no alt attribute")

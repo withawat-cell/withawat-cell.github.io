@@ -99,6 +99,8 @@ for row in pubdata.read_flat_table("publications-theses.md"):
         err(f"theses: bad year {row['year']!r} for {row['author']}")
     if row["file"] and not exists("assets/theses/" + row["file"]):
         err(f"theses: file assets/theses/{row['file']} does not exist ({row['author']})")
+    if row["image"] and not exists("assets/img/theses/" + row["image"]):
+        err(f"theses: image assets/img/theses/{row['image']} does not exist ({row['author']})")
 
 # ---------------------------------------------------------------- people
 # text of every journal article as the Journal page search sees it (accent-free, lower case)

@@ -8,7 +8,7 @@ Static site for the Terahertz Engineering Laboratory (Adelaide University), rebu
 |---|---|---|
 | A journal article | `content-raw/publications-journal-articles.md` | One table row per paper, in the right year's table. The **Recognition** column makes the gold chips and is what the stats count. `Notes` is plain text (special issues, supplementary material), `Status` is added in brackets after the citation (e.g. `Accepted`), `Image` is a thumbnail filename inside `assets/img/publications/` (blank for none). |
 | A conference presentation | `content-raw/publications-conference-presentations.md` | Columns: Citation, Recognition (Invited, Keynote, ...), Status (e.g. `Online`). |
-| A PhD thesis | `content-raw/publications-theses.md` | Put the PDF in `assets/theses/` and name it in the File column. |
+| A PhD thesis | `content-raw/publications-theses.md` | Put the PDF in `assets/theses/` and name it in the File column. Add a 4:3 picture with `scripts/add_image.py` to `assets/img/theses/` and name it in the Image column. |
 | A code card | `content-raw/codes-cards.html` | Plain HTML: copy a whole `<div class="card">` block. |
 | A researcher, alumnus or visitor | `content-raw/people-researchers.md`, `people-alumni.md`, `people-visitors.md` | One `### Name` block with `- Photo:`, `- Role:`, `- Info:`, `- Awards:` and link lines. The field list is at the top of each file. |
 | A coursework student | `content-raw/people-coursework.md` | One row in the right year's table. **Awards** become gold chips (and are counted by the home-page award stats), **Notes** are plain text; separate several items with `;`. |

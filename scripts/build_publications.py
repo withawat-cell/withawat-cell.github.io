@@ -2,8 +2,10 @@ import re
 import os
 import json
 import html
+import urllib.parse
 
 import build_stats
+import peopledata
 import shell
 from pubdata import TOPIC_LABELS, read_tables, read_flat_table, has_recognition
 from textutil import md_inline
@@ -336,11 +338,27 @@ year_filter_options = "\n".join(
     f'          <option value="{y}">{y}</option>' for y in journal_years
 )
 
-theses_rows = []
+def alumni_papers_names():
+    """Thesis PDF -> the author's name as written in the journal citations, both taken from
+    the Thesis and Papers lines of the alumni page, so nothing is typed twice."""
+    names = {}
+    for section in peopledata.read_people("people-alumni.md")["sections"]:
+        for p in section["people"]:
+            m = re.search(r"/assets/theses/([^)\s\"\\]+)", json.dumps(p))
+            if m and p.get("papers"):
+                names[m.group(1)] = p["papers"].replace('"', "").strip()
+    return names
+
+papers_names = alumni_papers_names()
+theses_entries = []
 for n, row in enumerate(read_flat_table("publications-theses.md"), 1):
     title = html.escape(row["title"], quote=False)
     if row["file"]:
         title = f'<a href="/assets/theses/{html.escape(row["file"], quote=True)}">{title}</a>'
+    thumb = (
+        f'<img class="pub-thumb" src="/assets/img/theses/{html.escape(row["image"], quote=True)}?v=x" alt="" loading="lazy">'
+        if row["image"] else '<span class="pub-thumb-empty" aria-hidden="true"></span>'
+    )
     abstract_btn = abstract_html = ""
     if row["abstract"]:
         abs_id = f"thesis-abs-{n}"
@@ -351,21 +369,22 @@ for n, row in enumerate(read_flat_table("publications-theses.md"), 1):
             f'<svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="3" '
             f'stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button></span>'
         )
-        abstract_html = f'<div class="pub-abstract thesis-abstract" id="{abs_id}" hidden>{paragraphs}</div>'
-    theses_rows.append(
-        f'          <tr><td>{html.escape(row["year"])}</td><td>{html.escape(row["author"], quote=False)}</td>'
-        f'<td>{title}{abstract_btn}{abstract_html}</td></tr>'
-    )
-theses_html = '''      <div class="table-scroll">
-      <table class="data theses stack-sm">
-        <thead>
-          <tr><th>Year</th><th>Author</th><th>Thesis title</th></tr>
-        </thead>
-        <tbody>
-''' + "\n".join(theses_rows) + '''
-        </tbody>
-      </table>
-      </div>'''
+        abstract_html = f'\n        <div class="pub-abstract thesis-abstract" id="{abs_id}" hidden>{paragraphs}</div>'
+    papers = ""
+    if row["file"] in papers_names:
+        name = papers_names[row["file"]]
+        href = peopledata.JOURNAL_SEARCH_URL + urllib.parse.quote_plus(f'"{name}"')
+        papers = f' &middot; <a href="{html.escape(href, quote=True)}">Papers by {html.escape(name, quote=False)}</a>'
+    tags = "".join(f'<span class="tag">{html.escape(t.strip(), quote=False)}</span>' for t in row["tags"].split(";") if t.strip())
+    tags_html = f'\n          <div class="tag-row">{tags}</div>' if tags else ""
+    theses_entries.append(f'''        <li class="pub-entry">
+        {thumb}
+        <div class="entry-body">
+          <p class="entry-title">{title}{abstract_btn}</p>
+          <p class="thesis-by">{html.escape(row["author"], quote=False)}, {html.escape(row["year"])}{papers}</p>{tags_html}
+        </div>{abstract_html}
+        </li>''')
+theses_html = '      <ul class="pub-list theses-list">\n' + "\n".join(theses_entries) + "\n      </ul>"
 
 with open(os.path.join(ROOT, "content-raw", "codes-cards.html"), encoding="utf-8") as f:
     codes_html = re.sub(r"^<!--.*?-->\n", "", f.read(), count=1, flags=re.S).rstrip("\n")
