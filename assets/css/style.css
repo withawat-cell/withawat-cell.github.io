@@ -158,7 +158,7 @@ p, li { text-wrap: pretty; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
-.small { font-size: 0.875rem; color: var(--text-dim); }
+.small { font-size: 0.88rem; color: var(--text-dim); }
 .stat-footnote { margin-top: 10px; }
 .section-intro { margin-bottom: 24px; }
 .pub-lists { margin-top: 24px; }
@@ -467,7 +467,7 @@ a.stat.on .stat-num { color: var(--link); }
   cursor: pointer;
   color: var(--text-faint);
   font-family: var(--mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.5px;
   gap: 3px;
@@ -493,8 +493,8 @@ a.stat.on .stat-num { color: var(--link); }
 /* thesis list: same entries as the journal list, with a larger picture and title */
 .theses-list .pub-entry { grid-template-columns: 176px minmax(0, 1fr); column-gap: 24px; }
 .theses-list .pub-entry .pub-thumb, .theses-list .pub-entry .pub-thumb-empty { width: 176px; flex-basis: 176px; margin-top: 0; }
-.theses-list .pub-entry .entry-title { font-size: 1.05rem; font-weight: 600; }
-.thesis-by { margin: 6px 0 0; color: var(--text-dim); font-size: 0.92rem; }
+.theses-list .pub-entry .entry-title { font-size: 1rem; font-weight: 600; }
+.thesis-by { margin: 6px 0 0; color: var(--text-dim); font-size: 0.85rem; }
 .thesis-by a { color: inherit; border-bottom: 1px solid var(--link-underline); white-space: nowrap; }
 /* the two pages link to each other's entries: stop below the sticky header, and mark the one asked for */
 .person[id], .theses-list .pub-entry[id] { scroll-margin-top: 110px; }
@@ -674,6 +674,7 @@ table.data.cols-4 col.c1 { width: 22%; }
 table.data.cols-4 col.c2 { width: 13%; }
 table.data.cols-4 col.c3 { width: 21%; }
 table.data.cols-4 col.c4 { width: 44%; }
+table.data td.small { font-size: inherit; }  /* notes match the rest of the row */
 table.data.cols-4 td:nth-child(2) { white-space: nowrap; }
 tr.prize-row > td:first-child { box-shadow: inset 2px 0 0 var(--gold); padding-left: 10px; }
 
@@ -1234,6 +1235,6 @@ body:has(dialog[open]) { overflow: hidden; }
 /* research card picture with a note under it: shown whole, in the picture column */
 .card-grid.card-grid-rows .card > .card-figure { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
 .card-grid.card-grid-rows .card .card-figure img { width: 100%; height: auto; min-height: 0; max-height: none; margin: 0; }
-.card-figure figcaption { margin-top: 8px; font-size: 0.8125rem; line-height: 1.45; color: var(--text-faint); }
+.card-figure figcaption { margin-top: 8px; font-size: 0.78rem; line-height: 1.45; color: var(--text-faint); }
 .card-figure figcaption a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 760px) { .card-grid.card-grid-rows .card > .card-figure { margin-bottom: 14px; } }
