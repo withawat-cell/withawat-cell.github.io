@@ -13,14 +13,14 @@
   var selectedYears = [];          // years picked in the Year menu (several allowed); none picked = all years
   var refreshYearMenu = null;      // set by the year menu below
 
-  // lower-case, accent-free text of every entry (citation and abstract), for the search box
+  // lower-case, accent-free text of every entry (citation and abstract) plus its co-authors' institutions, for the search box
   function plain(text) {
     return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   }
   var haystack = new Map();
   entries.forEach(function (entry) {
     // the page shows the hyphen in S.-L. as a non-breaking one (U+2011), so treat it as a plain hyphen
-    haystack.set(entry, plain(entry.textContent).replace(/\s+/g, " ").replace(/\u2011/g, "-"));
+    haystack.set(entry, plain(entry.textContent + " ; " + (entry.getAttribute("data-affiliations") || "")).replace(/\s+/g, " ").replace(/\u2011/g, "-"));
   });
 
   // The search box takes plain words (every word must appear somewhere in the entry) and

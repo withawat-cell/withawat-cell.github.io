@@ -6,6 +6,7 @@ Warnings are worth a look but don't fail the build.
 
 External URLs are not fetched here; run scripts/check_links.py for those.
 """
+import html
 import json
 import os
 import re
@@ -211,6 +212,15 @@ for name in collab.unused_overrides:
 if collab.missing_dois:
     warn(f"collaborators: {len(collab.missing_dois)} journal article(s) are not in the affiliation lookup yet, so their "
          f"co-authors are missing from the map (run: python scripts/fetch_collaborators.py)")
+# every institution that links to its papers must find as many of them on the journal page as it says
+with open(os.path.join(ROOT, "publications", "journal-articles.html"), encoding="utf-8") as f:
+    on_page = [s for a in re.findall(r'data-affiliations="([^"]*)"', f.read()) for s in html.unescape(a).split("; ")]
+with open(os.path.join(ROOT, "people", "collaborators.html"), encoding="utf-8") as f:
+    affiliation_links = re.findall(r'class="inst"[^>]*aria-label="([^"]*): (\d+) joint', f.read())
+for s, n in affiliation_links:
+    s = html.unescape(s)
+    if on_page.count(s) != int(n):
+        err(f"collaborators.html: the link for {s!r} says {n} joint paper(s), but the journal page lists {on_page.count(s)}")
 for cc in collab.countries:
     if cc not in collab.names:
         err(f"collaborators: country code {cc} has no name in site-config.json country_iso")

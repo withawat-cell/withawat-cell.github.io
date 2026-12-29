@@ -66,7 +66,7 @@ people/
 assets/
   css/style.css               Design system (dark, minimal, academic)
   js/main.js                  Nav toggle/dropdown, footer year, photo lightbox, copy buttons, abstract toggles
-  js/publications-filter.js   Journal articles search box + topic/year filter (mirrored into ?q=...&topic=...&year=...)
+  js/publications-filter.js   Journal articles search box + topic/year filter (mirrored into ?q=...&topic=...&year=...); the search also covers co-authors' institutions, which is how the Collaborators page links here
   fonts/                      Inter and IBM Plex Mono (woff2, self-hosted; see fonts/README.txt for the licence)
   img/                        All images, already resized/compressed for the web (img/flags/ = the small flag icons)
   theses/                     PhD thesis PDFs (in Git LFS), linked from phd-theses and alumni

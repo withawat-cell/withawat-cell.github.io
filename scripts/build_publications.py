@@ -5,10 +5,12 @@ import html
 import urllib.parse
 
 import build_stats
+import collabdata
 import peopledata
 import shell
 from pubdata import TOPIC_LABELS, read_tables, read_flat_table, has_recognition
 from textutil import md_inline
+from fetch_collaborators import doi_of
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -246,6 +248,7 @@ def citation_to_bibtex(citation, used_keys):
 def build_journal():
     year_blocks = read_tables("publications-journal-articles.md")
     used_bibtex_keys = set()
+    paper_insts = collabdata.load().paper_insts        # which institutions each paper was written with, for the search box
 
     sections = []
     global_idx = 0
@@ -294,7 +297,9 @@ def build_journal():
             abstract_html = (
                 f'<p class="pub-abstract" id="{abs_id}" hidden>{html.escape(abstract)}</p>'
             ) if abstract else ""
-            entries.append(f'''      <li class="pub-entry" data-topics="{topics}">
+            insts = "; ".join(paper_insts.get(doi_of(doi), []))
+            affiliations = f' data-affiliations="{html.escape(insts)}"' if insts else ""
+            entries.append(f'''      <li class="pub-entry" data-topics="{topics}"{affiliations}>
         {thumb}
         <div class="entry-body">
           <p class="entry-title">{citation_html} <span class="entry-tools">{copy_btn}{bibtex_btn}{abs_btn}</span></p>
@@ -481,7 +486,7 @@ journal_body = f'''      <div class="topic-filter" role="group" aria-label="Filt
           <option value="all">All years</option>
 {year_filter_options}
         </select>
-        <input type="search" id="journal-search" class="pub-search" placeholder="Search articles" aria-label="Search journal articles by title, author, venue or abstract" autocomplete="off">
+        <input type="search" id="journal-search" class="pub-search" placeholder="Search articles" aria-label="Search journal articles by title, author, affiliation, venue or abstract" autocomplete="off">
         <button type="button" id="journal-reset" class="filter-reset" hidden>Reset filters</button>
         <span id="journal-search-status" class="search-status" aria-live="polite"></span>
       </div>

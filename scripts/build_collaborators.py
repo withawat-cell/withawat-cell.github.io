@@ -12,6 +12,7 @@ import json
 import math
 import os
 import re
+import urllib.parse
 
 import collabdata
 import mapgeom
@@ -117,9 +118,15 @@ for _i, _p in enumerate(c.places):
 
 
 def inst_span(name):
+    """The institution's name, linking to the journal articles written with it."""
     i = PLACE_OF.get(name)
     if i is None:
         return html.escape(name)
+    n = c.inst_papers.get(name)
+    if n:
+        label = html.escape(f'{name}: {n} joint paper{"s" if n != 1 else ""}')
+        return f'<a class="inst" data-place="{i}" href="/publications/journal-articles.html?q={urllib.parse.quote_plus(chr(34) + name + chr(34))}" aria-label="{label}">{html.escape(name)}</a>'
+    # added by hand in collaborators.md: only a number of papers is known, not which ones
     return f'<span class="inst" data-place="{i}" tabindex="0">{html.escape(name)}</span>'
 
 
@@ -163,6 +170,7 @@ def map_region():
         </aside>
       </div>
       <h2>Institutions by country</h2>
+      <p class="small">Select an institution to see the joint papers. Affiliations are those listed on each paper.</p>
       <ul class="country-list">
           {country_list()}
       </ul>

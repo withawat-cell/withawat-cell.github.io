@@ -212,6 +212,13 @@ def scenarios(sb, quick):
     check("journal search: the box, its status line and its no-results message exist, and the script reads ?q=",
           all(f'id="{i}"' in jhtml for i in ("journal-search", "journal-search-status", "journal-no-results")) and 'params.get("q")' in sb.read("assets/js/publications-filter.js"))
 
+    chtml = sb.read("people/collaborators.html")
+    links = re.findall(r'class="inst"[^>]*href="/publications/journal-articles\.html\?q=%22[^"&]+%22"', chtml)
+    check("collaborators: every institution links to a search for its papers, and labs merged into a parent count each paper once",
+          len(links) > 20 and len(links) == chtml.count('class="inst"') and len(re.findall(r'data-affiliations="[^"]*Université de Lille', jhtml)) == 1
+          and 'aria-label="Université de Lille: 1 joint paper"' in chtml
+          and "data-affiliations" in sb.read("assets/js/publications-filter.js"))
+
     # image width/height come from the file itself and follow it when the file is replaced
     def png(w, h):
         return b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", w, h) + b"\x08\x06\x00\x00\x00\x00\x00\x00\x00"

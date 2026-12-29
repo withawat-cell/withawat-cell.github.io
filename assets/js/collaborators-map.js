@@ -83,7 +83,8 @@
       var dot = wrap.querySelector('.map-side [data-i="' + i + '"]') || wrap.querySelector('.map-main [data-i="' + i + '"]');
       if (dot) show(dot, i);
     }
-    name.addEventListener("mouseenter", on);
+    // mouse only: a tap should simply follow the link
+    name.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") on(); });
     name.addEventListener("focus", on);
     name.addEventListener("mouseleave", hide);
     name.addEventListener("blur", hide);

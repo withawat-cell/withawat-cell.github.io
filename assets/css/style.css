@@ -1172,7 +1172,7 @@ section.cluster-group h2 { margin-bottom: 20px; }
 #collab-tip em { display: block; margin-top: 4px; color: var(--text-faint); font-style: normal; }
 .collab-map h2 { margin-top: 36px; }
 .country-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px 24px; }
-.country-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.country-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; align-content: start; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
 .country-list img { display: inline-block; vertical-align: -1px; margin-right: 8px; }
 .country-list .c-name { color: var(--text); font-weight: 600; font-size: 1rem; }
 .country-list .c-n { font-size: 0.85rem; color: var(--text-dim); }
@@ -1201,8 +1201,9 @@ a.tag:hover { border-color: var(--accent); border-bottom-color: var(--accent); c
 /* a lit dot (hovered, or its institution hovered in the list) grows a little */
 .collab-map .map .dot, .collab-map .map .hub { transform-box: fill-box; transform-origin: center; transition: transform 0.15s ease-out; }
 .collab-map .map .dot.on, .collab-map .map .hub.on { transform: scale(1.5); }
-.country-list .inst { cursor: default; border-bottom: 1px dotted transparent; outline: none; }
-.country-list .inst:hover, .country-list .inst:focus { color: var(--text); border-bottom-color: var(--text-faint); }
+.country-list .inst { color: inherit; border-bottom: 1px solid var(--link-underline); }
+.country-list a.inst:hover, .country-list a.inst:focus-visible { color: var(--link); border-bottom-color: var(--link); }
+@media (max-width: 760px) { .country-list .c-sub { line-height: 2.1; } }
 @media (prefers-reduced-motion: reduce) { .collab-map .map .dot, .collab-map .map .hub { transition: none; } }
 
 /* the year menu picks several years: each row has a tick box, and the list stays open while you pick */

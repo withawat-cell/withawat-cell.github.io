@@ -95,6 +95,7 @@ def load():
         return places.setdefault(k, {"city": city, "cc": cc, "lat": lat, "lon": lon, "papers": collections.defaultdict(set),
                                      "manual": 0, "insts": collections.Counter(), "notes": []})
 
+    paper_insts = collections.defaultdict(set)        # doi -> institutions, after folding labs into their parent
     for doi in journal_dois():
         for i in cache.get(doi) or []:
             name, cc, city, lat, lon = i["name"], i["cc"], i["city"], i["lat"], i["lon"]
@@ -111,9 +112,13 @@ def load():
                 city, lat, lon = override[name]
                 used_overrides.add(name)
             p = place_for(cc, city, lat, lon)
-            p["papers"][doi].add(name)
-            p["insts"][name] += 1
+            if name not in p["papers"][doi]:              # a paper counts once, however many of the parent's labs are on it
+                p["papers"][doi].add(name)
+                p["insts"][name] += 1
+            paper_insts[doi].add(name)
 
+    c.paper_insts = {doi: sorted(names) for doi, names in paper_insts.items()}
+    c.inst_papers = collections.Counter(n for names in c.paper_insts.values() for n in names)
     c.unused_overrides = sorted(set(override) - used_overrides)
     c.bad_manual = []
     for r in secs["Add by hand"]:
