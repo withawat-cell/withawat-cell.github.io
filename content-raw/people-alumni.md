@@ -52,7 +52,7 @@ Grid: wide
 - Info: Supervisors: Withawat, [Daniel Headland](https://researchers.adelaide.edu.au/profile/daniel.headland)
 - Info: Thesis: [All-dielectric Terahertz Waveguides, Devices, and Techniques](/assets/theses/harrison-lees-2025.pdf)
 - Awards: 2026 Humboldt Research Fellowship; 2025 University Doctoral Research Medal; 2025 Dean's Commendation for Doctoral Thesis Excellence; 2023 IRMMW-THz Outstanding Student Paper Runner Up; 2023 NMI Measurement Award Finalist; 2022 IEEE MTT Graduate Fellowship; 2022 Australian Wine Industry Technical Conference People's Choice & Judge's Choice Awards
-- Info: Now: Humboldt Postdoctoral Fellow, [University of Duisburg-Essen](https://www.uni-due.org/en/)
+- Info: Now: [Humboldt Postdoctoral Fellow](https://www.humboldt-foundation.de/en/connect/explore-the-humboldt-network/singleview/1262628/dr-harrison-lees), [University of Duisburg-Essen](https://www.uni-due.org/en/)
 - Papers: H. Lees
 - LinkedIn: https://au.linkedin.com/in/harrison-lees-7ba57b225
 
@@ -62,7 +62,7 @@ Grid: wide
 - Info: Supervisors: Withawat, [Christophe Fumeaux](https://eecs.uq.edu.au/profile/9475/christophe-fumeaux)
 - Info: Thesis: [Planar Antennas and Lenses for Terahertz Source Integration](/assets/theses/stephen-li-2024.pdf)
 - Awards: Adelaide Graduate Research Scholarship; 2023 IEEE AP-S Fellowship; 2023 IEEE ComSoc Student Competition Honorary Mention; Dean's Commendation for Doctoral Thesis Excellence
-- Info: Now: Postdoctoral Researcher, Shanghai Jiao Tong University
+- Info: Now: [Postdoctoral Researcher, Shanghai Jiao Tong University](https://sites.gc.sjtu.edu.cn/chonghan/research-group/mingxiang-li/)
 - Papers: M. Li
 - LinkedIn: https://www.linkedin.com/in/mingxiang-stephen-li-203167202/
 
@@ -90,7 +90,7 @@ Grid: wide
 - Info: Supervisors: Withawat, [Christophe Fumeaux](https://eecs.uq.edu.au/profile/9475/christophe-fumeaux)
 - Info: Thesis: [Effective-Medium-Clad Dielectric Components Towards Terahertz Integrated Platform](/assets/theses/weijie-gao-2022.pdf)
 - Awards: 2021 APMC Student Prize; Dean's Commendation for Doctoral Thesis Excellence; 2022 University Doctoral Research Medal; 2022 Gertrude Rohan Memorial Prize; 2025 IEEE AP-S Fellowship
-- Info: Now: Assistant Professor, Tohoku University
+- Info: Now: [Assistant Professor, Tohoku University](https://www.riec.tohoku.ac.jp/en/organization/section1/nano-photoelectronics/)
 - Papers: W. Gao
 - LinkedIn: https://www.linkedin.com/in/weijie-gao-999703117/
 
