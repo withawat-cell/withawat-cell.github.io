@@ -229,7 +229,7 @@ stats_html = f"""      <div class="stats-row">
         </a>
         <a class="stat" href="/people/collaborators.html">
           <span class="stat-num">{len(INTL_COLLAB_COUNTRIES)}</span>
-          <span class="stat-label">Coauthor Countries</span>
+          <span class="stat-label">Coauthor Countries/<wbr>Regions</span>
           <span class="stat-flags">{intl_collab_flags}</span>
         </a>
       </div>
@@ -302,7 +302,7 @@ visitors_stats_html = f"""      <div class="stats-row">
         </div>
         <div class="stat">
           <span class="stat-num">{len(VISITOR_COUNTRIES)}</span>
-          <span class="stat-label">Visitor Countries</span>
+          <span class="stat-label">Countries/<wbr>Regions</span>
           <span class="stat-flags">{visitor_flags}</span>
         </div>
       </div>"""

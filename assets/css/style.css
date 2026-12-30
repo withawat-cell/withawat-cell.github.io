@@ -389,13 +389,13 @@ section.block h2 {
 
 .stats-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 128px));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 136px));
   justify-content: start;
   gap: 12px;
   margin-top: 28px;
   max-width: 68ch;
 }
-.stat { display: block; min-height: 120px; border: 1px solid var(--line-strong); padding: 12px 8px; text-align: center; transition: border-color 0.15s ease; }
+.stat { display: block; min-height: 96px; border: 1px solid var(--line-strong); padding: 12px 8px; text-align: center; transition: border-color 0.15s ease; }
 /* The global a:hover colours the bottom line of every link; a chip has a full border, so keep that line as it was unless
    the chip is really highlighted. The hover highlight is switched off after a touch (main.js sets data-input="touch"
    on <html>): on a touch screen :hover sticks to the last chip tapped and looks like it is still on. */
@@ -413,9 +413,9 @@ a.stat.on .stat-num { color: var(--link); }
   color: var(--accent);
   line-height: 1.1;
 }
-.stat-label { display: block; font-size: 0.8rem; color: var(--text-dim); margin-top: 4px; text-wrap: balance; }
+.stat-label { display: block; font-size: 0.8rem; line-height: 1.35; color: var(--text-dim); margin-top: 4px; text-wrap: balance; }
 .stat-sub { display: block; font-size: 0.72rem; color: var(--gold); margin-top: 3px; }
-.stat-flags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 8px auto 0; max-width: 100px; }
+.stat-flags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 6px auto 0; max-width: 100px; }
 .stat-flags:has(img:nth-child(7):last-child) { max-width: 84px; }
 .stat-flags img { display: block; border-radius: 2px; }
 
@@ -1129,7 +1129,7 @@ section.cluster-group h2 { margin-bottom: 20px; }
   .coursework-photos { grid-template-columns: repeat(4, 1fr); }
   .card-grid .card { padding: 14px; }
   .stats-row { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); max-width: none; gap: 8px; }
-  .stat { padding: 10px 4px; }
+  .stat { padding: 10px 2px; }
   .stat-label { font-size: 0.72rem; }
   .lightbox-overlay { padding: 64px 8px 24px; }
 

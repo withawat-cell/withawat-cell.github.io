@@ -428,13 +428,13 @@ def scenarios(sb, quick):
     # collaborators map: a hand-added institution, and a fold rule
     code, out = sb.build()
     b4 = sb.read("people/collaborators.html")
-    n_inst, n_city, n_ctry = stat(b4, "Collaborating Institutions"), stat(b4, "Cities"), stat(b4, "Coauthor Countries")
+    n_inst, n_city, n_ctry = stat(b4, "Collaborating Institutions"), stat(b4, "Cities"), stat(b4, "Coauthor Countries/<wbr>Regions")
     sb.edit(COLLAB, HAND_TABLE, HAND_TABLE + "| Test University | Testville | JP | 2 | 35.0 | 135.0 | A test note |\n")
     code, out = sb.build()
     af = sb.read("people/collaborators.html")
     check("a hand-added collaborator adds an institution and a city, appears in the Japan list and its pop-up, and leaves the country count alone",
-          code == 0 and (stat(af, "Collaborating Institutions"), stat(af, "Cities"), stat(af, "Coauthor Countries")) == (n_inst + 1, n_city + 1, n_ctry)
-          and "Test University" in af and "A test note" in af and stat(sb.read("index.html"), "Coauthor Countries") == n_ctry, out[-300:])
+          code == 0 and (stat(af, "Collaborating Institutions"), stat(af, "Cities"), stat(af, "Coauthor Countries/<wbr>Regions")) == (n_inst + 1, n_city + 1, n_ctry)
+          and "Test University" in af and "A test note" in af and stat(sb.read("index.html"), "Coauthor Countries/<wbr>Regions") == n_ctry, out[-300:])
     sb.reset()
     sb.edit(COLLAB, "| Virginia Diodes (United States) |", "| RMIT University |  |  |\n| Virginia Diodes (United States) |")
     code, out = sb.build()

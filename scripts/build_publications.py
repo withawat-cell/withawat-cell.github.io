@@ -465,7 +465,7 @@ topic_filter_buttons = "\n".join(
 
 # Journal articles
 journal_hero_stats = f'''
-      <p class="small">Most recent first. Excludes journal publications prior to the lab's establishment and those in the microwave and optics domains outside terahertz. Coauthor countries are counted by each coauthor's affiliation as listed on the paper.</p>
+      <p class="small">Most recent first. Excludes journal publications prior to the lab's establishment and those in the microwave and optics domains outside terahertz. Coauthor countries/regions are counted by each coauthor's affiliation as listed on the paper.</p>
       <div class="stats-row">
         <a class="stat" href="/publications/journal-articles.html" data-chip="all">
           <span class="stat-num">{journal_total}</span>
@@ -478,7 +478,7 @@ journal_hero_stats = f'''
         </a>
         <a class="stat" href="/people/collaborators.html">
           <span class="stat-num">{len(build_stats.INTL_COLLAB_COUNTRIES)}</span>
-          <span class="stat-label">Coauthor Countries</span>
+          <span class="stat-label">Coauthor Countries/<wbr>Regions</span>
           <span class="stat-flags">{build_stats.intl_collab_flags}</span>
         </a>
       </div>'''

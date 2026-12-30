@@ -169,7 +169,7 @@ def map_region():
           {panels}
         </aside>
       </div>
-      <h2>Institutions by country</h2>
+      <h2>Institutions by country/region</h2>
       <p class="small">Select an institution to see the joint papers. Affiliations are those listed on each paper.</p>
       <ul class="country-list">
           {country_list()}
@@ -183,7 +183,7 @@ def stats_block():
     def chip(n, label):
         return f'        <div class="stat">\n          <span class="stat-num">{n}</span>\n          <span class="stat-label">{label}</span>\n        </div>'
     return ('      <div class="stats-row">\n' + "\n".join([
-        chip(len(c.abroad), "Coauthor Countries"), chip(c.n_cities, "Cities"), chip(c.n_institutions, "Collaborating Institutions")]) + "\n      </div>")
+        chip(len(c.abroad), "Coauthor Countries/<wbr>Regions"), chip(c.n_cities, "Cities"), chip(c.n_institutions, "Collaborating Institutions")]) + "\n      </div>")
 
 
 def replace(text, start, end, block, indent):
