@@ -941,10 +941,16 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
 .year-menu-list li:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
 .year-menu-list li[aria-selected="true"] { color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
 @media (pointer: coarse) { .year-menu-list li { padding: 11px 12px; } }
-.year-filter:hover, .topic-filter-btn:hover, .pub-search:hover, .filter-reset:hover { border-color: var(--text-faint); }
-.filter-reset { padding: 0 12px; }
+.year-filter:hover, .topic-filter-btn:hover, .pub-search:hover { border-color: var(--text-faint); }
+.filter-reset {
+  padding: 0 12px;
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+  font-weight: 500;
+}
 .filter-reset::before { content: "\00d7"; margin-right: 6px; font-size: 1.05em; }
-.filter-reset:hover { color: var(--text); }
+.filter-reset:hover { color: var(--bg); background: var(--text-dim); border-color: var(--text-dim); }
 .filter-reset[hidden] { display: none; }
 /* the search box is the last chip in the row: same height, border and type size */
 .pub-search { padding: 0 14px; width: 210px; cursor: text; color: var(--text); -webkit-appearance: none; appearance: none; }

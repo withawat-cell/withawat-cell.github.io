@@ -169,6 +169,35 @@ def scenarios(sb, quick):
     code, out = sb.build()
     check("a clean build passes", code == 0, out)
     check("committed pages equal a fresh build (nothing is stale)", not sb.changed(), "\n".join(sb.changed()))
+    coursework = sb.read("people/coursework.html")
+    doi_links = re.findall(
+        r'<a href="(/publications/journal-articles\.html\?q=[^"]+)">journal paper in ',
+        coursework,
+    )
+    source_dois = re.findall(r"https://doi\.org/\S+?(?=[\s)\]]|$)", sb.read(COURSE))
+    awards_idx = md_tables(sb.read(COURSE))[0]["header"].index("Awards")
+    expected_ieee_awards = sum(
+        "IEEE" in item and "journal paper" not in item
+        for table in md_tables(sb.read(COURSE))
+        for _line, cells in table["rows"]
+        for item in cells[awards_idx].split(";")
+    )
+    check("coursework journal-paper descriptions link to filtered journal entries",
+          len(doi_links) == len(source_dois) and all(
+              link.startswith("/publications/journal-articles.html?q=") for link in doi_links
+          ) and ">DOI</a>" not in coursework
+          and "Steerable%20terahertz%20high-gain%20antenna" in coursework
+          and stat(coursework, "IEEE AP/MTT Grants") == expected_ieee_awards)
+    filter_js = sb.read("assets/js/publications-filter.js")
+    check("journal search normalizes nonbreaking hyphens in queries and article text",
+          r'replace(/\u2011/g, "-")' in filter_js and "searchTerms(value)" in filter_js
+          and "plain(value)" in filter_js and "plain(entry.textContent" in filter_js)
+    journal = sb.read("publications/journal-articles.html")
+    carter_doi = journal.find("10.1007/s10762-023-00940-3")
+    carter_entry = journal[journal.rfind('<li class="pub-entry"', 0, carter_doi):journal.find("</li>", carter_doi)]
+    check("journal BibTeX handles double-issue number ranges",
+          carter_doi >= 0 and 'class="copy-btn copy-btn-sm bibtex-btn"' in carter_entry
+          and "@article{Carter2023" in carter_entry and "number = {11--12}" in carter_entry)
     sb.git("add", "-A"); sb.git("commit", "-qm", "built", "--allow-empty")
     code, out = sb.build()
     check("a second build changes nothing", code == 0 and not sb.changed(), "\n".join(sb.changed()))

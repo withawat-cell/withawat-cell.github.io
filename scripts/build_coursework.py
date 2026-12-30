@@ -1,9 +1,11 @@
 import re
 import os
 import html
+from urllib.parse import quote, unquote
 
 import shell
 from peopledata import coursework_rows, split_items
+from pubdata import read_tables
 from textutil import md_inline
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,13 +14,40 @@ OUT = os.path.join(ROOT, "people", "coursework.html")
 
 year_blocks = coursework_rows()
 
+DOI_RE = re.compile(r"https://doi\.org/\S+?(?=[\s)\]]|$)")
+
+
+def doi_key(url):
+    return unquote(re.sub(r"^https?://doi\.org/", "", url, flags=re.I)).rstrip(".,;").lower()
+
+
+JOURNAL_FILTER_URLS = {}
+for _year, _rows in read_tables("publications-journal-articles.md"):
+    for _row in _rows:
+        _title = re.search(r'"([^"]+)"', _row["citation"])
+        if _row["doi"] and _title:
+            JOURNAL_FILTER_URLS[doi_key(_row["doi"])] = (
+                "/publications/journal-articles.html?q="
+                + quote(f'"{_title.group(1)}"', safe="")
+            )
+
+
+def journalize_dois(text):
+    def filtered_link(match):
+        doi = match.group(0)
+        url = JOURNAL_FILTER_URLS.get(doi_key(doi))
+        if not url:
+            raise ValueError(f"Coursework DOI {doi} does not match a journal article")
+        return url
+
+    return DOI_RE.sub(filtered_link, text)
+
+
 def format_notes(awards, notes):
     """Award items become gold chips, Notes items plain text; all separated by bullets."""
-    out = [f'<span class="tag-note">{md_inline(c)}</span>' for c in split_items(awards)]
-    out += [md_inline(c) for c in split_items(notes)]
+    out = [f'<span class="tag-note">{md_inline(journalize_dois(c))}</span>' for c in split_items(awards)]
+    out += [md_inline(journalize_dois(c)) for c in split_items(notes)]
     return ' <span class="note-sep">&bull;</span> '.join(out)
-
-DOI_RE = re.compile(r"https://doi\.org/\S+?(?=[\s)\]]|$)")
 
 PHOTO_DIR = os.path.join(ROOT, "assets", "img", "people", "coursework")
 
@@ -44,7 +73,7 @@ for year, rows in year_blocks:
         # as awards), not actual IEEE awards, so they're excluded here even
         # though the journal's own name happens to contain "IEEE"
         for item in split_items(awards):
-            if "IEEE" in item and "author of a journal paper" not in item:
+            if "IEEE" in item and "journal paper" not in item:
                 ieee_award_count += 1
         # one Ingenuity prize is often shared by a team, so count each distinct
         # prize (the year is part of the award text) once, not once per winner

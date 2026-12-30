@@ -144,7 +144,7 @@ def nbsp_authors(citation_html):
 
 BIBTEX_TAIL_RE = re.compile(
     r"^(?:,\s*vol\.\s*(?P<volume>[\w.]+))?"
-    r"(?:,\s*no\.\s*(?P<number>\d+))?"
+    r"(?:,\s*no\.\s*(?P<number>\d+(?:[–\-]\d+)?))?"
     r"(?:,\s*art\.\s*no\.\s*(?P<artno>[\w.]+))?"
     r"(?:,\s*pp\.\s*(?P<pages>\d+[–\-]\d+))?"
     r",\s*(?P<year>(?:19|20)\d{2})\.?\s*$"
@@ -224,6 +224,9 @@ def citation_to_bibtex(citation, used_keys):
     journal = m.group("journal").strip()
     year = tail_m.group("year")
     pages = tail_m.group("pages")
+    number = tail_m.group("number")
+    if number:
+        number = re.sub(r"[–\-]+", "--", number)
     if pages:
         pages = re.sub(r"[–\-]+", "--", pages)
 
@@ -236,8 +239,8 @@ def citation_to_bibtex(citation, used_keys):
     ]
     if tail_m.group("volume"):
         fields.append(("volume", tail_m.group("volume")))
-    if tail_m.group("number"):
-        fields.append(("number", tail_m.group("number")))
+    if number:
+        fields.append(("number", number))
     if tail_m.group("artno"):
         fields.append(("eid", tail_m.group("artno")))
     if pages:

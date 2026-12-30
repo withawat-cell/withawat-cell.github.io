@@ -41,9 +41,9 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Chuntian Zhang | 2024 | Antennas |  |  |
 | Aaron Hamilton | 2024 | Imaging |  |  |
 | Taine Murray | 2024–2025 | Transformation optics |  |  |
-| Matthew Larsson | 2024–2025 | Antennas | 2026 Co-first author of a journal paper in *IEEE Transactions on Terahertz Science and Technology* ([DOI](https://doi.org/10.1109/TTHZ.2026.3708770)) |  |
-| Tin Chu Ng | 2024 | Antennas | 2026 Co-author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2026.3681952)) |  |
-| Junwei Liang | 2024 | Antennas | 2024 IEEE Antennas and Propagation Society (APS) Undergraduate Summer Research Scholarship; 2026 First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2026.3681952)) |  |
+| Matthew Larsson | 2024–2025 | Antennas | 2026 Co-first author of a [journal paper in *IEEE Transactions on Terahertz Science and Technology*](https://doi.org/10.1109/TTHZ.2026.3708770) |  |
+| Tin Chu Ng | 2024 | Antennas | 2026 Co-author of a [journal paper in *IEEE Antennas and Wireless Propagation Letters*](https://doi.org/10.1109/LAWP.2026.3681952) |  |
+| Junwei Liang | 2024 | Antennas | 2024 IEEE Antennas and Propagation Society (APS) Undergraduate Summer Research Scholarship; 2026 First author of a [journal paper in *IEEE Antennas and Wireless Propagation Letters*](https://doi.org/10.1109/LAWP.2026.3681952) |  |
 | Seung Hyun Lee | 2024 | Antennas |  |  |
 | Sebastian James Cox | 2024 | Imaging |  |  |
 | Darcy Joseph | 2024 | Radar |  |  |
@@ -72,7 +72,7 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Adam Rice | 2022 | FPGA |  |  |
 | Hugh Holfeld | 2022 | (no area listed) |  |  |
 | Chenchu Ma | 2022–2023 | Components |  |  |
-| Jade Carter | 2022–2023 | Spectroscopy | 2023 First author of a journal paper in *Journal of Infrared, Millimeter, and Terahertz Waves* ([DOI](https://doi.org/10.1007/s10762-023-00940-3)) |  |
+| Jade Carter | 2022–2023 | Spectroscopy | 2023 First author of a [journal paper in *Journal of Infrared, Millimeter, and Terahertz Waves*](https://doi.org/10.1007/s10762-023-00940-3) |  |
 | Ruiqi Nie | 2022 | Non-destructive evaluation |  |  |
 | Haotian Zhang | 2022 | Non-destructive evaluation |  |  |
 | Chung Yin Tam (James) | 2022 | Components |  | Current PhD student, see [Researchers](/people/researchers.html) |
@@ -114,12 +114,12 @@ One table per year, newest first. Columns: Name | Year(s) | Area | Awards | Note
 | Yingzhe Guo | 2019–2020 | 3D printing |  |  |
 | Fan Zhang | 2019–2020 | 3D printing |  |  |
 | Stephen Li | 2019 | Flat optics |  | PhD alumnus, see [Alumni](/people/alumni.html) |
-| Jie Liang | 2019–2020 | Antennas | Summer Research Scholarship; 2020 Ingenuity Best Sensing and Security Exhibit (team); 2021 First author of a journal paper in *IEEE Antennas and Wireless Propagation Letters* ([DOI](https://doi.org/10.1109/LAWP.2021.3094310)) |  |
+| Jie Liang | 2019–2020 | Antennas | Summer Research Scholarship; 2020 Ingenuity Best Sensing and Security Exhibit (team); 2021 First author of a [journal paper in *IEEE Antennas and Wireless Propagation Letters*](https://doi.org/10.1109/LAWP.2021.3094310) |  |
 
 ## 2018
 | Name | Year(s) | Area | Awards | Notes |
 |---|---|---|---|---|
-| Harrison Lees | 2018–2020 | Spectroscopy, waveguides | Summer Research Scholarships; 2020 Ingenuity Best Sensing and Security Exhibit (team); 2020 DSTG Surveillance Systems Undergraduate Prize; 2021 First author of a journal paper in *Optics Letters* ([DOI](https://doi.org/10.1364/OL.436039)) | PhD graduate, see [Alumni](/people/alumni.html) |
+| Harrison Lees | 2018–2020 | Spectroscopy, waveguides | Summer Research Scholarships; 2020 Ingenuity Best Sensing and Security Exhibit (team); 2020 DSTG Surveillance Systems Undergraduate Prize; 2021 First author of a [journal paper in *Optics Letters*](https://doi.org/10.1364/OL.436039) | PhD graduate, see [Alumni](/people/alumni.html) |
 | Jorge Lopez Fernandez | 2018–2019 | Imaging, radar | Summer Research Scholarship; 2019 DSTG Surveillance Systems Undergraduate Prize |  |
 | Phillip Panek | 2018–2019 | Imaging |  |  |
 
