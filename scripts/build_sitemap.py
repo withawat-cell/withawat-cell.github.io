@@ -27,6 +27,7 @@ def url_for(href):
 
 
 pages = {"/" + os.path.relpath(p, ROOT).replace(os.sep, "/") for p in shell.page_files()}
+pages.discard("/404.html")  # the error page is not something to index
 ordered = [h for h in menu_hrefs() if h in pages]
 ordered += sorted(pages - set(ordered))  # pages that are not in the menu go last
 

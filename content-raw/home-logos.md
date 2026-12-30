@@ -14,7 +14,7 @@ After editing, run: python scripts/build_all.py
 | Name | Link | Logo |
 |---|---|---|
 | Institute for Photonics and Advanced Sensing | https://adelaide.edu.au/research/institute-for-photonics-advanced-sensing-and-quantum-technologies/ | ipas.svg |
-| Tuwhiri | https://tuwhiri.ac.nz/ | tuwhiri.svg |
+| Tūwhiri | https://tuwhiri.ac.nz/ | tuwhiri.svg |
 
 ## patrons
 
@@ -32,7 +32,7 @@ After editing, run: python scripts/build_all.py
 | Center for Integrated Nanotechnologies, Los Alamos National Laboratory | https://cint.lanl.gov/ | cint.svg | Equipment, facilities and services |
 | NVIDIA Academic GPU Seeding | https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/ | nvidia.svg | Equipment, facilities and services |
 | Japan Society for the Promotion of Science Alumni Association Australia | https://www.science.org.au/supporting-science/other-initiatives/japan-society-promotion-science-alumni-association-australia | jspsaaa.svg | Funding |
-| Keysight Technologies | http://www.keysight.com/find/education | keysight.svg | Equipment, facilities and services |
+| Keysight Technologies | https://www.keysight.com/find/education | keysight.svg | Equipment, facilities and services |
 | Grains Research and Development Corporation | https://grdc.com.au/ | grdc.svg | Funding |
 | Royal Society Te Apārangi, New Zealand | https://www.royalsociety.org.nz/ | royalsoc-nz.svg | Funding |
 | The Royal Society, UK | https://royalsociety.org/ | royalsoc-uk.webp | Funding |

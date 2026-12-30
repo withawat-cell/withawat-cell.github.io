@@ -66,6 +66,18 @@
 }
 /* FONTS:END */
 
+/* Arial scaled to Inter's proportions, shown until Inter has loaded so text doesn't reflow. */
+@font-face {
+  font-family: "Inter Fallback"; font-weight: 400 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 107.06%; ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback"; font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 107.06%; ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0%;
+}
+
 /* ==========================================================================
    Terahertz Engineering Laboratory — design system
    Dark, minimal, academic. No gradients, no shadow-cards, no rounded chrome.
@@ -88,7 +100,7 @@
   --map-land: #30343b;
   --map-land-line: #484d56;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --measure: 780px;
   --measure-wide: 1040px;

@@ -207,7 +207,7 @@ def add_skip_link(html):
     return html
 
 
-SHARE_IMAGE_ALT = "Members of the Terahertz Engineering Laboratory"
+SHARE_IMAGE_ALT = "A researcher at work in the Terahertz Engineering Laboratory"
 SHARE_IMAGE_RE = re.compile(
     r'(<meta property="og:image" content="https://thz-el\.org(/assets/[^"?#]+)">\n)'
     r'(?:[ \t]*<meta property="og:image:(?:width|height|alt)"[^>]*>\n)*'

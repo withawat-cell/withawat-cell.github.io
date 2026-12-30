@@ -29,7 +29,7 @@ Grid: wide
 ### Dr. Ngo Hoai Nguyen
 - Photo: v-ngo.webp
 - Role: Researcher, 2023
-- Info: [Nagatsuma Laboratory](http://ipg-osaka.com/en/index.html), Osaka University, Japan
+- Info: [Nagatsuma Laboratory](https://ipg-osaka.com/en/index.html), Osaka University, Japan
 
 ### Prof. Dr.-Ing. Jan C. Balzer
 - Photo: v-balzer.webp

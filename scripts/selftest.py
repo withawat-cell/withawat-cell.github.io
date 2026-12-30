@@ -184,7 +184,7 @@ def scenarios(sb, quick):
         hdr = re.search(r'<header class="site-header">.*?</header>', h, re.S).group(0)
         ftr = re.search(r'<footer class="site-footer">.*?</footer>', h, re.S).group(0)
         marks = re.findall(r'aria-current="page"', hdr)
-        current_ok &= len(marks) == 1
+        current_ok &= len(marks) == (0 if p == "404.html" else 1)  # the error page is not in the menu
         headers.add(hdr.replace(' aria-current="page"', ""))
         footers.add(ftr)
     check(f"all {len(pages)} pages share one header and one footer, each marking its own page once", len(headers) == 1 and len(footers) == 1 and current_ok)
@@ -276,7 +276,7 @@ def scenarios(sb, quick):
     code, out = sb.build()
     sm = sb.read("sitemap.xml")
     check("sitemap: lists every page, including a brand-new one", code == 0 and "https://thz-el.org/zz-test-page.html" in sm and "https://thz-el.org/</loc>" in sm and all(
-        ("https://thz-el.org/" + ("" if p == "index.html" else p) + "</loc>") in sm for p in pages), sm[-300:])
+        ("https://thz-el.org/" + ("" if p == "index.html" else p) + "</loc>") in sm for p in pages if p != "404.html") and "404.html" not in sm, sm[-300:])
     sb.reset()
 
     # ---------------------------------------------------------- asset versions

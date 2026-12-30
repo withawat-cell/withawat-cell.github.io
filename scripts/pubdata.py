@@ -29,7 +29,7 @@ COLUMNS = {
 # Journal topic filters: the slugs allowed in the Topics column, and their button labels.
 TOPIC_LABELS = [
     ("antennas", "Antennas & Beamforming"),
-    ("metasurfaces", "Metasurfaces & Polarization Control"),
+    ("metasurfaces", "Metasurfaces & Polarisation Control"),
     ("integration", "Integrated Platforms & Waveguides"),
     ("comms", "Communications & 6G"),
     ("detectors", "Detectors"),

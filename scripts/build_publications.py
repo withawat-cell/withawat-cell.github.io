@@ -290,7 +290,7 @@ def build_journal():
             abs_id = f"abs-{global_idx}"
             abs_btn = (
                 f'<button type="button" class="abstract-toggle-btn" aria-expanded="false" '
-                f'aria-controls="{abs_id}" aria-label="Show abstract" title="Show abstract">ABS'
+                f'aria-controls="{abs_id}" aria-label="ABS (abstract)" title="Show abstract">ABS'
                 f'<svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="3" '
                 f'stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>'
             ) if abstract else ""
@@ -370,7 +370,7 @@ for n, row in enumerate(read_flat_table("publications-theses.md"), 1):
         paragraphs = "".join(f"<p>{html.escape(p.strip(), quote=False)}</p>" for p in row["abstract"].split("¶") if p.strip())
         abstract_btn = (
             f' <span class="entry-tools"><button type="button" class="abstract-toggle-btn" aria-expanded="false" '
-            f'aria-controls="{abs_id}" aria-label="Show abstract" title="Show abstract">ABS'
+            f'aria-controls="{abs_id}" aria-label="ABS (abstract)" title="Show abstract">ABS'
             f'<svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="3" '
             f'stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button></span>'
         )

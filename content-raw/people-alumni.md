@@ -109,7 +109,7 @@ Grid: wide
 - Role: Postdoctoral Researcher & Area Manager, 2017–2021 · Founding member
 - Info: Thesis: [Terahertz Metasurfaces for Wideband Polarisation Control](/assets/theses/wendy-lee-2018.pdf)
 - Awards: Dean's Commendation for Doctoral Thesis Excellence
-- Info: Now: [Senior Lecturer (Level C), UNSW](https://research.unsw.edu.au/people/dr-wendy-lee)
+- Info: Now: [Senior Lecturer (Level C), UNSW](https://www.unsw.edu.au/staff/wendy-lee)
 - Papers: W. S.-L. Lee
 - LinkedIn: https://www.linkedin.com/in/wendysllee/
 

@@ -319,7 +319,7 @@ with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as f:
 for path in page_paths:
     rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
     url = "https://thz-el.org/" + ("" if rel == "index.html" else rel)
-    if f"<loc>{url}</loc>" not in sitemap:
+    if rel != "404.html" and f"<loc>{url}</loc>" not in sitemap:
         warn(f"sitemap.xml does not list {url}")
 
 # ---------------------------------------------------------------- report

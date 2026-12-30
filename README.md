@@ -53,6 +53,7 @@ index.html                  Home
 research.html                Research clusters + gallery of experiments (cards generated)
 opportunities.html
 contact.html
+404.html                     "Page not found" page (hand-written, left out of the sitemap)
 publications/                Generated from content-raw (do not edit by hand)
   journal-articles.html       Search box, topic + year filters (state kept in the URL), collapsible abstracts
   conference-presentations.html
