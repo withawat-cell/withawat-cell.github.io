@@ -115,6 +115,9 @@ FOOTER_RE = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
 ASSET_RE = re.compile(
     r'(["\'])(/assets/[^"\'?#\s]+\.(?:css|js|webp|png|jpe?g|gif|svg|ico|woff2))(?:\?v=[0-9A-Za-z]*)?\1'
 )
+# local image URLs inside srcset="..." (e.g. "/assets/img/flags/jp@2x.png 2x")
+SRCSET_ATTR_RE = re.compile(r'(\ssrcset=")([^"]+)(")')
+SRCSET_URL_RE = re.compile(r'(/assets/[^\s,?]+\.(?:webp|png|jpe?g|gif|svg))(?:\?v=[0-9A-Za-z]*)?')
 
 # Fonts are self-hosted (see scripts/fetch_fonts.py). Every page preloads the two files all text
 # uses, so text appears without waiting for the stylesheet to discover them. Any leftover Google
@@ -242,11 +245,18 @@ def stamp_html(html, relpath):
         url = m.group(2) + (f"?v={v}" if v else "")
         return f"{m.group(1)}{url}{m.group(1)}"
 
+    def version_srcset(m):
+        def one(u):
+            v = asset_version(u.group(1))
+            return u.group(1) + (f"?v={v}" if v else "")
+        return m.group(1) + SRCSET_URL_RE.sub(one, m.group(2)) + m.group(3)
+
     html = GOOGLE_FONT_LINK_RE.sub("", html)
     html = FONT_PRELOAD_RE.sub("", html)
     preload = "".join(f'<link rel="preload" href="{p}" as="font" type="font/woff2" crossorigin>\n' for p in PRELOAD_FONTS)
     html = STYLESHEET_LINK_RE.sub(lambda m: preload + m.group(0), html, count=1)
     html = ASSET_RE.sub(version, html)
+    html = SRCSET_ATTR_RE.sub(version_srcset, html)
     html = size_images(html)
     html = add_skip_link(html)
     html = add_share_image_details(html)

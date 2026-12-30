@@ -58,6 +58,7 @@ publications/                Generated from content-raw (do not edit by hand)
   journal-articles.html       Search box, topic + year filters (state kept in the URL), collapsible abstracts
   conference-presentations.html
   phd-theses.html
+  in-the-news.html
   codes.html
 people/
   researchers.html            Hand-written intro + team photos; the cards are generated
@@ -73,9 +74,11 @@ assets/
   theses/                     PhD thesis PDFs (in Git LFS), linked from phd-theses and alumni
 content-raw/                 The data the build reads (see the table above)
   publications-journal-articles.md, publications-conference-presentations.md,
-  publications-theses.md, codes-cards.html, people-researchers.md, people-alumni.md,
-  people-visitors.md, people-coursework.md, research-clusters.md, research-gallery.md,
-  home-logos.md, journal-notes-links.json, site-config.json
+  publications-theses.md, publications-news.md, codes-cards.html,
+  people-researchers.md, people-alumni.md, people-visitors.md, people-coursework.md,
+  research-clusters.md, research-gallery.md, home-logos.md,
+  journal-notes-links.json, collaborators.md, collaborators-cache.json,
+  map-outlines.json, site-config.json
 scripts/
   build_all.py                Runs every build step in order, then validates (use this)
   build_publications.py       Journal, conference, theses and codes pages

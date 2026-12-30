@@ -150,6 +150,9 @@
   if (lightboxLinks.length) {
     var overlay = document.createElement("div");
     overlay.className = "lightbox-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Image preview");
     overlay.hidden = true;
     var overlayImg = document.createElement("img");
     overlay.appendChild(overlayImg);
@@ -160,24 +163,30 @@
     closeBtn.textContent = "×";
     document.body.appendChild(overlay);
     document.body.appendChild(closeBtn);
+    var lastFocused = null;
 
-    function openLightbox(href, alt) {
+    function openLightbox(href, alt, trigger) {
+      lastFocused = trigger || document.activeElement;
       overlayImg.src = href;
       overlayImg.alt = alt || "";
       overlay.hidden = false;
       closeBtn.hidden = false;
+      closeBtn.focus();
     }
     function closeLightbox() {
+      if (overlay.hidden) return;
       overlay.hidden = true;
       closeBtn.hidden = true;
       overlayImg.src = "";
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      lastFocused = null;
     }
 
     lightboxLinks.forEach(function (link) {
       link.addEventListener("click", function (e) {
         e.preventDefault();
         var img = link.querySelector("img");
-        openLightbox(link.getAttribute("href"), img ? img.alt : "");
+        openLightbox(link.getAttribute("href"), img ? img.alt : "", link);
       });
     });
     overlay.addEventListener("click", closeLightbox);
@@ -222,6 +231,10 @@
           btn.style.width = "";
           btn.style.height = "";
         }, 1500);
+      }).catch(function () {
+        var prevTitle = btn.title;
+        btn.title = "Copy failed";
+        setTimeout(function () { btn.title = prevTitle; }, 1500);
       });
     });
   });

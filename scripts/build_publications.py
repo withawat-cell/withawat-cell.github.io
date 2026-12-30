@@ -412,7 +412,6 @@ def page(slug, title, description, eyebrow, h1, lead, body, extra_head="", extra
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache">
 <title>{title} | Terahertz Engineering Laboratory</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="https://thz-el.org/publications/{slug}.html">
@@ -499,7 +498,7 @@ journal_body = f'''      <div class="topic-filter" role="group" aria-label="Filt
       </div>'''
 out = page(
     "journal-articles", "Journal Articles",
-    "Peer-reviewed journal articles from the Terahertz Engineering Laboratory, Adelaide University, on terahertz antennas, metasurfaces, integrated platforms, communications, detectors, and non-destructive evaluation.",
+    "Peer-reviewed journal articles from the Terahertz Engineering Laboratory on antennas, metasurfaces, integrated platforms, 6G, and sensing.",
     "Publications", "Journal articles",
     "Peer-reviewed journal articles from the Terahertz Engineering Laboratory.",
     journal_body,
@@ -576,7 +575,7 @@ news_html = NL.join(
 )
 out = page(
     "in-the-news", "In the News",
-    "Media coverage of terahertz research from the Terahertz Engineering Laboratory, Adelaide University: university releases and news stories on chips, 6G communications, and sensing.",
+    "Media coverage of the Terahertz Engineering Laboratory at Adelaide University: university releases and news on chips, 6G, and sensing.",
     "Publications", "In the news",
     "How the laboratory's research has been reported by universities and the media.",
     news_html,
@@ -587,7 +586,7 @@ with open(os.path.join(pub_dir, "in-the-news.html"), "w", encoding="utf-8", newl
 # Codes
 out = page(
     "codes", "Codes",
-    "Research software from the Terahertz Engineering Laboratory, Adelaide University: a wireless communication chain simulator, CST simulation scripts for substrateless terahertz waveguides, and a modal-index notebook for perforated silicon slabs.",
+    "Research software from the Terahertz Engineering Laboratory: a 6G link simulator, CST waveguide scripts, and a perforated-silicon notebook.",
     "Publications", "Codes",
     "Research software developed at the Terahertz Engineering Laboratory.",
     codes_html,
