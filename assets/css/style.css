@@ -1068,7 +1068,8 @@ section.cluster-group h2 { margin-bottom: 20px; }
 .site-footer a { color: var(--text-dim); position: relative; }
 .site-footer a:hover { color: var(--link); }
 .site-footer span { text-wrap: balance; }
-.hero-eyebrow a { position: relative; }
+.hero-eyebrow a { position: relative; color: inherit; border-bottom-color: var(--link-underline); }
+.hero-eyebrow a:hover { color: var(--text); border-bottom-color: var(--text); }
 .acknowledgement {
   max-width: 42.9rem;
   margin: 28px 0 0;
