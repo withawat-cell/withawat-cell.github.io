@@ -939,7 +939,7 @@ a.lightbox-link:hover img, a.lightbox-link:focus-visible img { filter: brightnes
 .year-menu-list li:hover, .year-menu-list li:focus { color: var(--text); background: var(--line-soft); outline: none; }
 .year-menu-list li:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
 .year-menu-list li[aria-selected="true"] { color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
-@media (pointer: coarse) { .year-menu-list li { padding: 11px 12px; } }
+@media (pointer: coarse) { .year-menu-list li { padding: 7px 10px; } }
 .year-filter:hover, .topic-filter-btn:hover, .pub-search:hover { border-color: var(--text-faint); }
 .filter-reset {
   padding: 0 12px;
