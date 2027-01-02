@@ -40,7 +40,7 @@ def linkify_known(notes):
     label_word = r"[A-Z][A-Za-z0-9&.\-']*"
     notes = re.sub(rf"((?:{label_word}\s+)*{label_word})\s*\((https?://[^\s()]+)\)", r"[\1](\2)", notes)
     # phrasal titles in "Label: url" style notes (special issues, etc.)
-    notes = re.sub(r'([A-Za-z][A-Za-z0-9 .,&/\'"-]*?):\s*(https?://[^\s;,()]+)', r"[\1](\2)", notes)
+    notes = re.sub(r'([A-Za-z][A-Za-z0-9 .,&/\'"\u2013-]*?):\s*(https?://[^\s;,()]+)', r"[\1](\2)", notes)
     # remaining known labels with no adjacent URL of their own (a Google
     # Sites "smart chip" on the live page) fall back to the scraped href
     for item in KNOWN_LINKS:
@@ -470,7 +470,7 @@ journal_hero_stats = f'''
         <a class="stat" href="/publications/journal-articles.html" data-chip="all">
           <span class="stat-num">{journal_total}</span>
           <span class="stat-label">Journal Articles</span>
-          <span class="stat-sub">{journal_recognitions} Recognitions</span>
+          <span class="stat-sub">{journal_recognitions} with recognitions</span>
         </a>
         <a class="stat" href="/publications/journal-articles.html?q=invited" data-chip="invited">
           <span class="stat-num">{journal_invited}</span>

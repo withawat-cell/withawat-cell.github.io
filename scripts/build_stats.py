@@ -201,7 +201,7 @@ stats_html = f"""      <div class="stats-row">
         <a class="stat" href="/publications/journal-articles.html">
           <span class="stat-num">{journal_total}<sup>*</sup></span>
           <span class="stat-label">Journal Articles</span>
-          <span class="stat-sub">{journal_recognitions} Recognitions</span>
+          <span class="stat-sub">{journal_recognitions} with recognitions</span>
         </a>
         <a class="stat" href="/publications/conference-presentations.html">
           <span class="stat-num">{conf_invited_keynote}</span>
