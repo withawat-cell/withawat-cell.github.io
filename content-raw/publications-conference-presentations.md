@@ -11,7 +11,7 @@ One table per year, newest year first: keep each `## YEAR` heading, a blank line
 | W. Withayachumnankul, "3D-printed antennas: Addressing unique challenges in the terahertz band," *Young Professionals Symposium - International Workshop for Future Antennas (YPS-IWFA)*, Auckland, 2026. | Keynote |  |
 | D. Headland, "Compact all-dielectric antennas based on dielectric slot couplers," *Young Professionals Symposium - International Workshop for Future Antennas (YPS-IWFA)*, Sydney, 2026. | Invited; Best Young Professional Paper Award |  |
 | N. Amnuayphol, H. Lees, B. Chung, M. Baumert, and W. Withayachumnankul, "Self-homodyne terahertz systems for vital sign detection," *BrainLink X-Lab Day: Advanced Terahertz Technologies for Biomedical and Pharmaceutical Applications*, Incheon, 2026. | [Keynote](https://www.asiae.co.kr/en/article/2026121509543806693) |  |
-| K. Iqbal, C. Y. Tam, T. Haggren, H. H. Tan, D. Headland, and W. Withayachumnankul, "Optically controlled InGaAs thin-film terahertz-wave modulator," *International Conference on Nanomaterials and Atomaterials Science and Applications (ICNASA)*, Melbourne, 2026. | [Invited](https://icnasac.com/) |  |
+| K. Iqbal, C. Y. Tam, T. Haggren, H. H. Tan, D. Headland, and W. Withayachumnankul, "Optically controlled InGaAs thin-film terahertz-wave modulator," *International Conference on Nanomaterials and Atomaterials Science and Applications (ICNASA)*, Melbourne, 2026. | [Keynote](https://icnasac.com/) |  |
 | E. E. Yildiz, T. Kubiczek, H. Lees, L. Häring, J. C. Balzer, and W. Withayachumnankul, "Computational 3D terahertz imaging: Eliminating optics and coherence requirements," *13th International Symposium on Terahertz-Related Devices and Technologies (TeraTech)*, Tokyo, 2026. | Invited |  |
 | L. Chen, D. Headland, Y. Kawamoto, T. Nagatsuma, W. Gao, C. Fumeaux, and W. Withayachumnankul, "Terahertz Dielectric Filter with Tunable Passband," *Asia-Pacific Microwave Conference (APMC)*, Fukuoka, 2026. | Invited |  |
 | T. Noh, B. Chung, W. Withayachumnankul, and D. Headland, "Terahertz 3D-printed mechanical azimuth beamsteering using a contoured dielectric disk as a variable-deflection prism," *2026 International Symposium on Antennas and Propagation (ISAP)*, Chengdu, 2026. | Invited |  |
@@ -27,6 +27,7 @@ One table per year, newest year first: keep each `## YEAR` heading, a blank line
 | M. Abdullah, M. Larsson, M. S. Li, and W. Withayachumnankul, ["Multi-source direction of arrival estimation in terahertz communications using convolutional neural networks,"](https://doi.org/10.1109/irmmw-thz61557.2025.11319767) *50th International Conference on Infrared, Millimeter, and Terahertz Waves (IRMMW-THz)*, Espoo, 2025. | Keynote |  |
 | W. Gao, W. Withayachumnankul, and M. Fujita, "Terahertz integration enabled by effective medium," *16th International Conference on Information Optics and Photonics (CIOP)*, Xi'an, 2025. | Keynote |  |
 | W. Withayachumnankul, "Substrateless platform: A promising route to terahertz integration," *IEEE MTT-S International Microwave Symposium*, San Francisco, 2025. | Invited |  |
+| W. Withayachumnankul, "Terahertz antennas: From concept to applications," *International Workshop for Future Antennas (IWFA)*, Perth, 2025. | Keynote |  |
 
 ## 2024
 
@@ -38,6 +39,7 @@ One table per year, newest year first: keep each `## YEAR` heading, a blank line
 | B. Chung, D. Headland, M. Ibrahim, and W. Withayachumnankul, ["3D-printed quasi-optics for sub-terahertz range,"](https://doi.org/10.1109/irmmw-thz60956.2024.10697738) *49th International Conference on Infrared, Millimeter and Terahertz Waves (IRMMW-THz)*, Perth, 2024. | Keynote |  |
 | N. H. Ngo, W. Gao, M. (Stephen) Li, W. Withayachumnankul, and M. Fujita, ["Terahertz slot waveguide for taperless interfacing,"](https://doi.org/10.1109/irmmw-thz60956.2024.10697908) *49th International Conference on Infrared, Millimeter and Terahertz Waves (IRMMW-THz)*, Perth, 2024. | Keynote |  |
 | H. Lees, D. Joseph, Y. Yarom, and W. Withayachumnankul, "Terahertz waves for sensing acoustic vibrations," *Asia-Pacific Microwave Conference (APMC)*, Bali, 2024. | Invited |  |
+| W. Withayachumnankul, "Substrateless integrated platform for terahertz communications and sensing," *International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET)*, Indonesia, 2024. | [Keynote](https://conference.brin.go.id/icramet2024/) | Online |
 | X. You, R.-T. Ako, S. Sriram, and W. Withayachumnankul, ["Experimental realization of terahertz 3D imaging with chromatic metasurface,"](https://doi.org/10.1109/apmc60911.2024.10867464) *Asia-Pacific Microwave Conference (APMC)*, Bali, 2024. | Invited |  |
 | W. Gao, W. Withayachumnankul, and M. Fujita, "Silicon-based terahertz integration: Driving 6G communications," *15th International Conference on Information Optics and Photonics (CIOP)*, Xi'an, 2024. | Invited |  |
 | P. Dechwechprasit, H. Lees, D. Headland, C. Fumeaux, and W. Withayachumnankul, ["Photoexcited multiport terahertz integrated switches with demonstration of multi-beam antennas,"](https://doi.org/10.1117/12.3016591) *SPIE Photonics Europe: Terahertz Photonics III*, Strasbourg, 2024. | Invited |  |
@@ -61,6 +63,7 @@ One table per year, newest year first: keep each `## YEAR` heading, a blank line
 | H. Lees, D. Headland, and W. Withayachumnankul, ["Integrated, broadband, arbitrary-ratio power division based on air-silicon effective mediums,"](https://doi.org/10.1109/irmmw-thz50927.2022.9895565) *IRMMW-THz*, Delft, 2022. | Keynote |  |
 | H. Lees, D. Headland, and W. Withayachumnankul, "Substrateless terahertz integrated platform: Low-cross-talk waveguide crossing," *International Symposium on Future Trends of Terahertz Semiconductor Technologies (TST)*, Kyoto, 2022. | [Invited](https://www.kyoto-thz-tst2022.com/) | Online |
 | W. Withayachumnankul, "Systematically designed broadband terahertz metasurfaces," *5th IEEE Workshop on Recent Advances in Photonics*, Mumbai, 2022. | Invited | Online |
+| S. Atakaramians, H. Li, M. T. A. Khan, Q. Wang, S. D. A. Shah, R. T. Ako, M. Bhaskaran, S. Sriram, W. Withayachumnankul, A. Blanco-Redondo, and B. T. Kuhlmey, ["Terahertz waveguide: The fundamental component for sustainable world connectivity,"](https://doi.org/10.1117/12.2625233) *SPIE Photonics Europe: Terahertz Photonics II*, Strasbourg, 2022. | Invited |  |
 
 ## 2021
 
